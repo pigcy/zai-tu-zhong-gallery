@@ -1,0 +1,1 @@
+var e=`cubic-bezier(.77, 0, .175, 1)`,t={opacity:1,clipPath:`inset(0)`};function n(e){let t={opacity:1,clipPath:`inset(0 100% 0 0)`},n={opacity:1,clipPath:`inset(0 0 0 100%)`};return e>0?[n,t]:[t,n]}export{n,e as r,t};

@@ -1,0 +1,1 @@
+function e(){let e=Number.parseFloat(getComputedStyle(document.documentElement).zoom);return Number.isFinite(e)&&e>0?e:1}function t(t){let n=t.getBoundingClientRect(),r=e();return{left:n.left/r,top:n.top/r,right:n.right/r,bottom:n.bottom/r,width:n.width/r,height:n.height/r}}export{e as n,t};

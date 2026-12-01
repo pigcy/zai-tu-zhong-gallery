@@ -1,0 +1,419 @@
+<!DOCTYPE html><html data-pages-base="/zai-tu-zhong-gallery" lang="zh-CN" data-theme="blank"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><script data-astro-rerun>
+  (() => {
+    window.__yuimiPerformanceProfileCleanup?.();
+
+    const lifecycle = new AbortController();
+    const root = document.documentElement;
+    const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    let resizeTimer = 0;
+
+    const applyProfile = () => {
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const coarsePointer = window.matchMedia("(pointer: coarse)").matches;
+      const compactViewport = window.matchMedia("(max-width: 820px)").matches;
+      const mobile = coarsePointer || compactViewport;
+      const memory = Number(navigator.deviceMemory) || 0;
+      const cores = Number(navigator.hardwareConcurrency) || 0;
+      const effectiveType = String(connection?.effectiveType || "").toLowerCase();
+      const constrainedNetwork = Boolean(connection?.saveData) || /(^|-)2g$/.test(effectiveType);
+      const constrainedDevice = mobile && ((memory > 0 && memory <= 2) || (cores > 0 && cores <= 2));
+      const profile = reducedMotion || constrainedNetwork || constrainedDevice
+        ? "lite"
+        : mobile
+          ? "mobile"
+          : "full";
+
+      root.dataset.yuimiPerformance = profile;
+      root.dataset.yuimiPointer = coarsePointer ? "coarse" : "fine";
+    };
+
+    const applyVisibility = () => {
+      root.dataset.yuimiVisibility = document.visibilityState;
+    };
+
+    const scheduleProfileRefresh = () => {
+      if (resizeTimer) window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        resizeTimer = 0;
+        applyProfile();
+      }, 180);
+    };
+
+    applyProfile();
+    applyVisibility();
+    window.addEventListener("resize", scheduleProfileRefresh, { passive: true, signal: lifecycle.signal });
+    window.addEventListener("orientationchange", scheduleProfileRefresh, { passive: true, signal: lifecycle.signal });
+    document.addEventListener("visibilitychange", applyVisibility, { signal: lifecycle.signal });
+    connection?.addEventListener?.("change", applyProfile, { signal: lifecycle.signal });
+
+    const cleanup = () => {
+      if (resizeTimer) window.clearTimeout(resizeTimer);
+      resizeTimer = 0;
+      lifecycle.abort();
+      if (window.__yuimiPerformanceProfileCleanup === cleanup) {
+        window.__yuimiPerformanceProfileCleanup = null;
+      }
+    };
+    window.__yuimiPerformanceProfileCleanup = cleanup;
+  })();
+</script><meta name="description" content="AI 越强大,人们给自己创造的需求就越多.但许愿式编程的错觉终会破碎,能力放大器最终放大的是人自己的产品工程意识,以及为了对齐所付出的精力."><meta name="author" content="喝益胃 / Yuimi-chaya"><meta name="creator" content="喝益胃 / Yuimi-chaya"><meta name="publisher" content="Along the Way"><meta name="keywords" content="杨钧皓, PIGCY, Along the Way, 个人博客, 二次元, 技术开发, Astro, Vibe Coding, AI, 思考, 编程, 生产力"><meta name="application-name" content="Along the Way"><meta property="og:locale" content="zh_CN"><meta property="og:type" content="article"><meta property="og:site_name" content="Along the Way"><meta property="og:title" content="Vibe Coding 时代,更强大的 AI 为我们带来了什么 | Yuimi Lab Blank"><meta property="og:description" content="AI 越强大,人们给自己创造的需求就越多.但许愿式编程的错觉终会破碎,能力放大器最终放大的是人自己的产品工程意识,以及为了对齐所付出的精力."><meta property="og:url" content="https://yuimi-chaya.github.io/blog/vibe-coding-era-thoughts/"><meta property="og:image" content="https://yuimi-chaya.github.io/blog-covers/cover-12.webp"><meta property="og:image:alt" content="Vibe Coding 时代,更强大的 AI 为我们带来了什么 封面"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Vibe Coding 时代,更强大的 AI 为我们带来了什么 | Yuimi Lab Blank"><meta name="twitter:description" content="AI 越强大,人们给自己创造的需求就越多.但许愿式编程的错觉终会破碎,能力放大器最终放大的是人自己的产品工程意识,以及为了对齐所付出的精力."><meta name="twitter:image" content="https://yuimi-chaya.github.io/blog-covers/cover-12.webp"><meta property="article:author" content="https://yuimi-chaya.github.io/about/"><meta property="article:published_time" content="2026-09-17T00:00:00.000Z"><meta property="article:modified_time" content="2026-09-17T00:00:00.000Z"><meta property="article:section" content="tech"><meta property="article:tag" content="Vibe Coding"><meta property="article:tag" content="AI"><meta property="article:tag" content="思考"><meta property="article:tag" content="编程"><meta property="article:tag" content="生产力"><link rel="author" href="https://yuimi-chaya.github.io/about/"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://yuimi-chaya.github.io/#person","name":"喝益胃","alternateName":["Yuimi-chaya"],"url":"https://yuimi-chaya.github.io/about/","image":"https://yuimi-chaya.github.io/themes/kisara/assets/profile.webp","description":"二次元技术宅 / 兴趣驱动型折腾人，喜欢研究有意思的小东西，也喜欢把开发记录做得清透一点。","sameAs":["https://github.com/Yuimi-chaya","https://space.bilibili.com/494350222"]},{"@type":"WebPage","@id":"https://yuimi-chaya.github.io/blog/vibe-coding-era-thoughts/#webpage","url":"https://yuimi-chaya.github.io/blog/vibe-coding-era-thoughts/","name":"Vibe Coding 时代,更强大的 AI 为我们带来了什么 | Yuimi Lab Blank","description":"AI 越强大,人们给自己创造的需求就越多.但许愿式编程的错觉终会破碎,能力放大器最终放大的是人自己的产品工程意识,以及为了对齐所付出的精力.","inLanguage":"zh-CN","isPartOf":{"@id":"https://yuimi-chaya.github.io/#website"},"author":{"@id":"https://yuimi-chaya.github.io/#person"},"mainEntity":{"@id":"https://yuimi-chaya.github.io/blog/vibe-coding-era-thoughts/#article"}},{"@type":"BlogPosting","@id":"https://yuimi-chaya.github.io/blog/vibe-coding-era-thoughts/#article","url":"https://yuimi-chaya.github.io/blog/vibe-coding-era-thoughts/","headline":"Vibe Coding 时代,更强大的 AI 为我们带来了什么","description":"AI 越强大,人们给自己创造的需求就越多.但许愿式编程的错觉终会破碎,能力放大器最终放大的是人自己的产品工程意识,以及为了对齐所付出的精力.","datePublished":"2026-09-17T00:00:00.000Z","dateModified":"2026-09-17T00:00:00.000Z","inLanguage":"zh-CN","articleSection":"tech","keywords":"Vibe Coding, AI, 思考, 编程, 生产力","image":"https://yuimi-chaya.github.io/blog-covers/cover-12.webp","mainEntityOfPage":{"@id":"https://yuimi-chaya.github.io/blog/vibe-coding-era-thoughts/#webpage"},"isPartOf":{"@id":"https://yuimi-chaya.github.io/#website"},"author":{"@id":"https://yuimi-chaya.github.io/#person"},"publisher":{"@id":"https://yuimi-chaya.github.io/#person"}}]}</script><meta name="theme-color" content="#ffffff"><meta name="robots" content="noindex,follow"><link rel="canonical" href="https://yuimi-chaya.github.io/blog/vibe-coding-era-thoughts/"><script>(function(){const config = {"currentTheme":"blank","honorPreference":true,"defaultTheme":"kisara","storageKey":"yuimi-theme-id-v2","themes":[{"id":"fuyukawa-kagari","label":"Fuyukawa Kagari","routePrefix":"/zai-tu-zhong-gallery/themes/fuyukawa-kagari"},{"id":"blank","label":"Blank","routePrefix":"/zai-tu-zhong-gallery/themes/blank"},{"id":"kisara","label":"Kisara","routePrefix":"/zai-tu-zhong-gallery/themes/kisara"}]};
+
+  (() => {
+    const themeIds = config.themes.map((theme) => theme.id);
+    const pagesBase = document.documentElement.dataset.pagesBase ?? "";
+
+    const readPreference = () => {
+      try {
+        return window.localStorage.getItem(config.storageKey);
+      } catch {
+        return null;
+      }
+    };
+
+    const writePreference = (themeId) => {
+      try {
+        window.localStorage.setItem(config.storageKey, themeId);
+      } catch {
+        // Direct themed routes still work when storage is unavailable.
+      }
+    };
+
+    const clearPreference = () => {
+      try {
+        window.localStorage.removeItem(config.storageKey);
+      } catch {
+        // Ignore unavailable storage and continue with the default theme.
+      }
+    };
+
+    const canonicalPath = (pathname) => {
+      const normalized = pathname && pathname.startsWith("/") ? pathname : `/${pathname || ""}`;
+      const prefixed = [...config.themes]
+        .filter((theme) => theme.routePrefix)
+        .sort((a, b) => b.routePrefix.length - a.routePrefix.length);
+
+      for (const theme of prefixed) {
+        if (normalized === theme.routePrefix || normalized === `${theme.routePrefix}/`) return "/";
+        if (normalized.startsWith(`${theme.routePrefix}/`)) {
+          return normalized.slice(theme.routePrefix.length) || "/";
+        }
+      }
+
+      return (pagesBase && normalized.startsWith(`${pagesBase}/`)
+        ? normalized.slice(pagesBase.length)
+        : normalized) || "/";
+    };
+
+    const pathForTheme = (themeId, pathname) => {
+      const target = config.themes.find((theme) => theme.id === themeId)
+        || config.themes.find((theme) => theme.id === config.defaultTheme);
+      const path = canonicalPath(pathname);
+      if (target?.id === config.defaultTheme && !pagesBase) return path;
+      if (!target || !target.routePrefix) return path;
+      return path === "/" ? `${target.routePrefix}/` : `${target.routePrefix}${path}`;
+    };
+
+    let storedTheme = readPreference();
+    if (storedTheme && !themeIds.includes(storedTheme)) {
+      clearPreference();
+      storedTheme = null;
+    }
+
+    const isHistoryTraversal = (() => {
+      try {
+        return window.performance.getEntriesByType("navigation")[0]?.type === "back_forward";
+      } catch {
+        return false;
+      }
+    })();
+
+    const isExplicitThemeRoute = config.currentTheme !== config.defaultTheme;
+    if (isExplicitThemeRoute) {
+      writePreference(config.currentTheme);
+    } else if (isHistoryTraversal) {
+      writePreference(config.currentTheme);
+    } else if (config.honorPreference && storedTheme && storedTheme !== config.currentTheme) {
+      const destination = pathForTheme(storedTheme, window.location.pathname)
+        + window.location.search
+        + window.location.hash;
+      window.location.replace(destination);
+      return;
+    } else if (config.honorPreference) {
+      writePreference(config.currentTheme);
+    }
+
+    document.documentElement.dataset.theme = config.currentTheme;
+    window.__yuimiTheme = {
+      current: config.currentTheme,
+      themes: config.themes,
+      pathFor: (themeId, pathname = window.location.pathname) => pathForTheme(themeId, pathname),
+      select: (themeId, pathname = window.location.pathname) => {
+        const targetTheme = themeIds.includes(themeId) ? themeId : config.defaultTheme;
+        writePreference(targetTheme);
+        if (targetTheme === config.currentTheme) return false;
+
+        const destination = pathForTheme(targetTheme, pathname)
+          + window.location.search
+          + window.location.hash;
+        window.location.assign(destination);
+        return true;
+      }
+    };
+
+    window.addEventListener("pageshow", (event) => {
+      if (!event.persisted) return;
+      writePreference(config.currentTheme);
+      document.documentElement.dataset.theme = config.currentTheme;
+      if (window.__yuimiTheme) window.__yuimiTheme.current = config.currentTheme;
+    });
+  })();
+})();</script><script>
+  (() => {
+    const renderSignal = () => {
+      const heart = [
+        "  **   ** ",
+        " **** ****",
+        "***********",
+        " ********* ",
+        "  *******  ",
+        "   *****   ",
+        "    ***    ",
+        "     *     "
+      ];
+      const key = [
+        "  .----.    ",
+        " /      \\   ",
+        "|  ()  |=====>",
+        " \\____/     ",
+        "    ||      ",
+        "====||===   ",
+        "    ||      ",
+        "    ||      "
+      ];
+      const art = heart
+        .map((line, index) => `${line.padEnd(18, " ")}${key[index]}`)
+        .join("\n");
+
+      console.log(
+        "%c" + art,
+        "color:#ff6b9d;font-family:monospace;font-size:13px;line-height:1.15;font-weight:700;"
+      );
+      console.log(
+        "%cYUIMI LAB  /  HIDDEN SIGNAL 01",
+        "color:#8fa7ff;font-family:monospace;font-size:12px;font-weight:700;letter-spacing:1px;"
+      );
+      console.log(
+        "%c♥ 记录心动，⚿ 保存好奇。你已经找到控制台里的小房间。",
+        "color:#f3b6ca;font-size:12px;"
+      );
+      console.log(
+        "%c愿每次打开网页，都能捡到一点灵感。输入 yuimiSignal() 可以再次呼出。",
+        "color:#aeb8d8;font-size:11px;"
+      );
+    };
+
+    window.yuimiSignal = renderSignal;
+    if (window.__yuimiConsoleEasterEggShown) return;
+    window.__yuimiConsoleEasterEggShown = true;
+    renderSignal();
+  })();
+</script><title>Vibe Coding 时代,更强大的 AI 为我们带来了什么 | Yuimi Lab Blank</title><link rel="stylesheet" href="/zai-tu-zhong-gallery/_astro/blank.JRh-_G9N.css"><style>body[data-yuimi-selection-lock=true],body[data-yuimi-selection-lock=true] :where(*){-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}body[data-yuimi-selection-lock=true] :where(input,textarea,select,option,[contenteditable=true]){-webkit-touch-callout:default;-webkit-user-select:text;user-select:text}body[data-yuimi-selection-lock=true] :where(img,picture,canvas,video,svg){-webkit-user-drag:none}
+</style><script type="module" src="/zai-tu-zhong-gallery/_astro/page.BsjpKRhg.js"></script></head><body data-blank data-pagefind-ignore data-yuimi-article-page="true"><a class="blank-skip-link" href="#blank-main">跳到正文</a><header class="blank-header"><div class="blank-header-inner"><a class="blank-wordmark" href="/zai-tu-zhong-gallery/themes/blank/" aria-label="Yuimi Lab 首页"><strong>yuimi<span aria-hidden="true">.</span></strong><span class="blank-edition">BLANK / 02</span></a><nav class="blank-nav" aria-label="主导航"><a href="/zai-tu-zhong-gallery/themes/blank/"><span class="blank-nav-number" aria-hidden="true">01</span>HOME</a><a href="/zai-tu-zhong-gallery/themes/blank/blog/" aria-current="page"><span class="blank-nav-number" aria-hidden="true">02</span>BLOG</a><a href="/zai-tu-zhong-gallery/themes/blank/games/"><span class="blank-nav-number" aria-hidden="true">03</span>GAME</a><a href="/zai-tu-zhong-gallery/themes/blank/projects/"><span class="blank-nav-number" aria-hidden="true">04</span>WORKS</a><a href="/zai-tu-zhong-gallery/themes/blank/about/"><span class="blank-nav-number" aria-hidden="true">05</span>ME</a></nav><button class="blank-icon-button blank-theme-trigger" type="button" data-blank-menu-trigger hidden aria-controls="blank-theme-menu" aria-expanded="false" aria-label="切换主题" title="切换主题"><svg width="19" height="19" viewBox="0 0 24 24" data-icon="tabler:palette"><symbol id="ai:tabler:palette"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 21a9 9 0 0 1 0-18c4.97 0 9 3.582 9 8c0 1.06-.474 2.078-1.318 2.828S17.693 15 16.5 15H14a2 2 0 0 0-1 3.75A1.3 1.3 0 0 1 12 21"/><path d="M7.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0-2 0m4-3a1 1 0 1 0 2 0a1 1 0 1 0-2 0m4 3a1 1 0 1 0 2 0a1 1 0 1 0-2 0"/></g></symbol><use href="#ai:tabler:palette"></use></svg><span class="blank-tooltip" aria-hidden="true">切换主题</span></button></div><div class="blank-reading-track" aria-hidden="true"><span data-blank-progress></span></div></header><main id="blank-main" class="blank-main blank-main--article" tabindex="-1"><div class="blank-article-topline"><a class="blank-text-link" href="/zai-tu-zhong-gallery/themes/blank/blog/"><svg width="17" height="17" viewBox="0 0 24 24" data-icon="tabler:arrow-left"><symbol id="ai:tabler:arrow-left"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12l6 6m-6-6l6-6"/></symbol><use href="#ai:tabler:arrow-left"></use></svg>全部文章</a><span class="blank-kicker">JOURNAL / 正文</span></div><header class="blank-article-header"><div class="blank-post-meta"><a href="/zai-tu-zhong-gallery/themes/blank/blog/?category=tech">技术开发</a><time datetime="2026-09-17T00:00:00.000Z">更新于 2026.09.17</time></div><h1>Vibe Coding 时代,更强大的 AI 为我们带来了什么</h1><p>AI 越强大,人们给自己创造的需求就越多.但许愿式编程的错觉终会破碎,能力放大器最终放大的是人自己的产品工程意识,以及为了对齐所付出的精力.</p><div class="blank-tag-line"><a href="/zai-tu-zhong-gallery/themes/blank/blog/?q=Vibe%20Coding">#Vibe Coding</a><a href="/zai-tu-zhong-gallery/themes/blank/blog/?q=AI">#AI</a><a href="/zai-tu-zhong-gallery/themes/blank/blog/?q=%E6%80%9D%E8%80%83">#思考</a><a href="/zai-tu-zhong-gallery/themes/blank/blog/?q=%E7%BC%96%E7%A8%8B">#编程</a><a href="/zai-tu-zhong-gallery/themes/blank/blog/?q=%E7%94%9F%E4%BA%A7%E5%8A%9B">#生产力</a></div></header><div class="blank-article-shell"><aside class="blank-toc"><details open><summary><span>CONTENTS / 目录</span><svg width="16" height="16" viewBox="0 0 24 24" class="blank-disclosure-icon" data-icon="tabler:chevron-down"><symbol id="ai:tabler:chevron-down"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9l6 6l6-6"/></symbol><use href="#ai:tabler:chevron-down"></use></svg></summary><nav aria-label="文章目录" data-blank-toc><a class="depth-2" href="#ai-带来的不是解放而是无尽的需求膨胀">AI 带来的不是解放,而是无尽的需求膨胀#</a><a class="depth-2" href="#许愿式编程的错觉与破碎">许愿式编程的错觉与破碎#</a><a class="depth-2" href="#ai-是能力的放大器而不是替代品">AI 是能力的放大器,而不是替代品#</a><a class="depth-2" href="#vibe-coding-消耗的不是钱而是精力">Vibe Coding 消耗的不是钱,而是精力#</a><a class="depth-2" href="#你需要的不是更强的-ai而是更清晰的目标">你需要的不是更强的 AI,而是更清晰的目标#</a><a class="depth-2" href="#写在最后">写在最后#</a></nav></details></aside><article class="blank-article-body"><div class="blank-prose" data-blank-prose><p>三四年前谁能想到,今天你只要说一句话,就能生成一篇完整的文章,或者功能大差不差的代码.这一切真的很梦幻,可当我们真正置身其中,才发现这个时代带来的远不止生产力的解放那么简单.</p>
+<h2 id="ai-带来的不是解放而是无尽的需求膨胀">AI 带来的不是解放,而是无尽的需求膨胀<a class="heading-anchor" aria-label="复制标题链接" href="#ai-带来的不是解放而是无尽的需求膨胀">#</a></h2>
+<p>刚开始用上强大的 AI 时,大家都会感到兴奋,觉得终于可以把那些想了很久但一直没动手的项目给做出来了.写个博客系统？小菜一碟.搞个自动化脚本？三两下就完事.可你有没有发现,随着 AI 能力越来越强,你反而越来越忙了.</p>
+<p>因为以前那些”做不了”的想法现在都变成了”可以试试”,于是你的需求清单开始疯狂膨胀.今天想给博客加个新主题,明天想做个 QQ 机器人,后天又想试试能不能用 AI 生成角色立绘,大后天突然想研究一下提示词工程,再过几天又想搞个自动化部署流程,这种感觉就像打开了潘多拉魔盒,需求源源不断地从脑子里冒出来.</p>
+<p>更有意思的是,就算你真的没有需求,也会陷入一种莫名的空虚,然后开始强迫自己创造需求.看到别人用 AI 做了什么新东西,你也想试试,看到某个新模型发布了,你也想测测,仿佛不这样做就会被时代抛下一样.AI 越强大,这种焦虑感反而越重,因为你知道它能做到,所以你觉得自己也应该去做.</p>
+<p>说到底,AI 的进步带来的不是生产力的彻底解放,而是需求的无限膨胀,它让你看到了更多的可能性,也让你陷入了永远做不完的状态.</p>
+<h2 id="许愿式编程的错觉与破碎">许愿式编程的错觉与破碎<a class="heading-anchor" aria-label="复制标题链接" href="#许愿式编程的错觉与破碎">#</a></h2>
+<p>Vibe Coding 给人最大的错觉就是,什么都不用会,就可以轻松创造一切,就像对着灯神许愿一样,说一句话就能得到你想要的结果.在一些短小的项目或者运气好的时候,这种感觉确实存在,你提个需求,AI 几分钟就给你搞定了,代码能跑,功能也对,你甚至都不需要看懂那些代码是怎么写的.</p>
+<p>但这种错觉很快就会破碎.</p>
+<p>随着项目规模的扩大,想法的不断膨胀,你会发现光靠许愿已经不够了.AI 生成的代码开始出现各种问题,逻辑不对,边界情况没考虑,甚至有时候它会理解错你的意思,自作主张地改了一堆不该改的地方.这时候你就会意识到,Vibe Coding 并不是”什么都不用会”,而是考验你是否具备足够的产品工程意识.</p>
+<p>你需要知道项目应该怎么拆分模块,哪些功能优先做,哪些可以往后放,代码的架构应该怎么设计,测试应该怎么写,部署应该怎么配,这些东西 AI 可以帮你实现,但它无法替你做决策.你只是站在了领导的层面来宏观调配工作,而不是真的只需要给 token 续费就能坐收结果.</p>
+<p>所以说,AI 更像是一个能力放大器,它能放大你的生产力,也能放大你的混乱.如果你本身就有清晰的思路和工程意识,AI 能让你飞速前进,但如果你自己都不知道该做什么,那 AI 也只能帮你更快地制造垃圾代码.</p>
+<h2 id="ai-是能力的放大器而不是替代品">AI 是能力的放大器,而不是替代品<a class="heading-anchor" aria-label="复制标题链接" href="#ai-是能力的放大器而不是替代品">#</a></h2>
+<p>有人说,用 AI 编程就像开赛车,赛车越先进,跑得越快.但问题是,再好的赛车也需要一个会开的赛车手.如果你自己不会驾驭,再强的性能也只是浪费,甚至可能翻车翻得更快.</p>
+<p>AI 和人的关系本质上是一个双向对齐的过程.别说人与 AI 了,人与人之间都有代沟,信息在沟通中不可能百分之百传递,所以如何把自己的想法准确地传达给 AI,让它理解你真正想要什么,这才是关键.</p>
+<p>有时候你给 AI 下了一个指令,它理解成了另一个意思,然后跑偏了,你得及时纠正,有时候 AI 给出的方案看起来没问题,但实际上并不符合你的整体架构,你得能看出来并指导它修改,这种过程就像在和 AI 不断磨合,你越了解它的能力边界,它就越能帮你做好事情.</p>
+<p>所以说,AI 不是替代品,而是放大器,它放大的是你自己的能力,你的工程意识,你的产品思维,你的决策能力,如果你本身就强,AI 能让你变得更强,但如果你本身就弱,AI 也救不了你.</p>
+<h2 id="vibe-coding-消耗的不是钱而是精力">Vibe Coding 消耗的不是钱,而是精力<a class="heading-anchor" aria-label="复制标题链接" href="#vibe-coding-消耗的不是钱而是精力">#</a></h2>
+<p>很多人以为 Vibe Coding 最大的成本是钱,毕竟 token 不便宜,尤其是用 GPT-6 Astra  这种顶级模型的时候,一轮下来几块钱就没了.但实际上,真正消耗的不是钱,而是你的精力.</p>
+<p>一轮 agent 工作,先读代码,再思考,再建立计划,然后改动落地,最后 review,AI 认为差不多了才会给你端上来,这个过程短则十几分钟,长则几个小时.虽然你不用一直盯着 harness 界面交互,但你也不能跑太远,因为这段时间就像有根小辫子被轻轻拽着一样,你总是放不下心.</p>
+<p>更要命的是,有时候 AI 跑着跑着就跑偏了,突然在某次调用的摘要里正大光明地说出了错误的理解和方法,如果你没及时看到并引导,下面的步骤基本也就全歪了,等你发现的时候,可能已经浪费了半个小时,甚至更久.</p>
+<p>所以你得全程在附近,不一定要时刻盯着,但至少要能随时看一眼,确保它没跑偏,等 AI 交付完后,你才能进入真人实测的环节,然后发现问题,再返工,再接着等这一段时间,如此循环往复,一天下来,你可能只做了一两个功能,但精力已经耗得差不多了.</p>
+<p>这真的是一件很耗费精力的事情,在心疼 token 账单的同时,也心疼心疼自己付出的精力吧.</p>
+<h2 id="你需要的不是更强的-ai而是更清晰的目标">你需要的不是更强的 AI,而是更清晰的目标<a class="heading-anchor" aria-label="复制标题链接" href="#你需要的不是更强的-ai而是更清晰的目标">#</a></h2>
+<p>回到最开始的问题,Vibe Coding 时代,更强大的 AI 为我们带来了什么？</p>
+<p>它带来了生产力的大幅提升,让很多以前做不到的事情变得可能,但同时也带来了需求的无限膨胀,让人陷入永远做不完的焦虑,它让许愿式编程成为可能,但也让很多人意识到,光靠许愿是不够的,你还需要有足够的工程意识和产品思维,它像一个能力放大器,能让强者更强,但也能让弱者更快地陷入混乱,它消耗的不是你的钱,而是你的精力,让你在等待和返工中不断循环.</p>
+<p>所以说,AI 再强大,也只是工具,真正决定你能做出什么的,还是你自己.你需要的不是更强的 AI,而是更清晰的目标,更合理的规划,以及更高效的对齐能力.</p>
+<p>如果你能做到这些,AI 就会成为你最好的助手,但如果你做不到,那再强的 AI 也只会让你更累.</p>
+<h2 id="写在最后">写在最后<a class="heading-anchor" aria-label="复制标题链接" href="#写在最后">#</a></h2>
+<p>这篇文章写到这里,我突然想起了一个场景.</p>
+<p>有一天,我用 AI 生成了一大堆代码,然后测试,返工,再测试,再返工,一整天下来,项目还是没做完,但我已经累得不行了.那一刻我突然意识到,AI 并没有让我变得轻松,反而让我变得更忙了,因为它让我看到了更多的可能性,也让我给自己创造了更多的需求.</p>
+<p>但即便如此,我还是会继续用 AI,因为这个时代已经没办法回头了,就像你已经开过赛车,就很难再回去骑自行车一样.</p>
+<p>只不过,我会更清楚地知道,AI 能做什么,不能做什么,以及我自己应该做什么.</p>
+<p>这才是 Vibe Coding 时代最重要的事情.</p>
+<hr>
+<p><em>本文写于 2026 年 9 月 17 日,距离 GPT-6 发布已经过去一个多星期,距离 Codex 正式上线也已经大半年了,AI 还在不断进化,而我们也还在不断适应这个新时代.</em></p>
+<p><em>在心疼 token 账单的同时,也心疼心疼自己付出的精力吧.</em></p></div><footer class="blank-article-end"><span class="blank-end-mark" aria-hidden="true"></span><p class="blank-kicker">END / 写到这里</p><p>感谢阅读。</p><a class="blank-text-link" href="/zai-tu-zhong-gallery/themes/blank/blog/">回到文章目录 <svg width="17" height="17" viewBox="0 0 24 24" data-icon="tabler:arrow-right"><symbol id="ai:tabler:arrow-right"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-6 6l6-6m-6-6l6 6"/></symbol><use href="#ai:tabler:arrow-right"></use></svg></a></footer></article></div></main><footer class="blank-footer"><div class="blank-footer-top"><a class="blank-footer-brand" href="/zai-tu-zhong-gallery/themes/blank/">Yuimi Lab<span aria-hidden="true">.</span></a><div class="blank-footer-links"><a href="https://github.com/pigcy" target="_blank" rel="noopener noreferrer">GitHub <svg width="14" height="14" viewBox="0 0 24 24" data-icon="tabler:external-link"><symbol id="ai:tabler:external-link"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6m-7 1l9-9m-5 0h5v5"/></symbol><use href="#ai:tabler:external-link"></use></svg></a><a href="https://space.bilibili.com/399977149/" target="_blank" rel="noopener noreferrer">Bilibili <svg width="14" height="14" viewBox="0 0 24 24" data-icon="tabler:external-link"><use href="#ai:tabler:external-link"></use></svg></a><a href="/zai-tu-zhong-gallery/themes/blank/about/">关于我 <svg width="15" height="15" viewBox="0 0 24 24" data-icon="tabler:arrow-right"><use href="#ai:tabler:arrow-right"></use></svg></a></div></div><div class="blank-footer-bottom"><span>© 2026 喝益胃 / Yuimi-chaya</span><span>记录、创造，以及生活。</span><a href="#blank-main" class="blank-back-top">回到顶部 <svg width="14" height="14" viewBox="0 0 24 24" data-icon="tabler:arrow-up"><symbol id="ai:tabler:arrow-up"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v14m6-8l-6-6m-6 6l6-6"/></symbol><use href="#ai:tabler:arrow-up"></use></svg></a></div><noscript><div class="blank-noscript-themes"><a href="/zai-tu-zhong-gallery/themes/fuyukawa-kagari/blog/vibe-coding-era-thoughts/">Fuyukawa Kagari</a><a href="/zai-tu-zhong-gallery/themes/blank/blog/vibe-coding-era-thoughts/">Blank</a><a href="/zai-tu-zhong-gallery/blog/vibe-coding-era-thoughts/">Kisara</a></div></noscript></footer><nav id="blank-theme-menu" class="blank-context-menu" data-blank-context-menu hidden aria-label="主题与页面"><p class="blank-kicker">APPEARANCE / 主题</p><button type="button" data-theme-select="fuyukawa-kagari" aria-pressed="false"><span class="blank-menu-index">01</span><span>Fuyukawa Kagari</span></button><button type="button" data-theme-select="blank" aria-pressed="true"><span class="blank-menu-index">02</span><span>Blank</span><span class="blank-menu-current" aria-hidden="true"></span></button><button type="button" data-theme-select="kisara" aria-pressed="false"><span class="blank-menu-index">03</span><span>Kisara</span></button><hr><a href="/zai-tu-zhong-gallery/themes/blank/"><svg width="17" height="17" viewBox="0 0 24 24" data-icon="tabler:home"><symbol id="ai:tabler:home"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M5 12H3l9-9l9 9h-2M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M9 21v-6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6"/></g></symbol><use href="#ai:tabler:home"></use></svg>返回首页</a><a href="#blank-main"><svg width="17" height="17" viewBox="0 0 24 24" data-icon="tabler:arrow-up"><use href="#ai:tabler:arrow-up"></use></svg>回到顶部</a></nav><script data-astro-rerun>
+  (() => {
+    window.__yuimiThemeLongPressCleanup?.();
+
+    const lifecycle = new AbortController();
+    const signal = lifecycle.signal;
+    const longPressDelay = 620;
+    const movementTolerance = 10;
+    let pressTimer = 0;
+    let startX = 0;
+    let startY = 0;
+    let startScrollX = 0;
+    let startScrollY = 0;
+    let activePointerId = null;
+    let suppressContextMenuUntil = 0;
+    let suppressClickUntil = 0;
+    let suppressNextClick = false;
+
+    const isTouchPointer = (event) => event.pointerType === "touch";
+    const isEditableTarget = (target) => target instanceof Element
+      && Boolean(target.closest("button, input, textarea, select, option, [contenteditable='true'], [data-no-long-press]"));
+    const isArticleTarget = (target) => document.body?.dataset.yuimiArticlePage === "true"
+      && target instanceof Element
+      && Boolean(target.closest("article"));
+    const isIgnoredTarget = (target) => isEditableTarget(target) || isArticleTarget(target);
+    const isSelectionLocked = () => document.body?.dataset.yuimiSelectionLock === "true";
+
+    const clearPress = () => {
+      if (pressTimer) window.clearTimeout(pressTimer);
+      pressTimer = 0;
+      activePointerId = null;
+    };
+
+    const openThemeMenu = () => {
+      if (activePointerId === null) return;
+      suppressContextMenuUntil = Date.now() + 900;
+      suppressClickUntil = performance.now() + 260;
+      suppressNextClick = true;
+      window.dispatchEvent(new CustomEvent("yuimi:context-menu-request", {
+        detail: {
+          clientX: Math.round(startX),
+          clientY: Math.round(startY),
+          source: "long-press"
+        }
+      }));
+    };
+
+    const beginPress = (pointerId, clientX, clientY, target) => {
+      if (isIgnoredTarget(target)) return;
+      clearPress();
+      activePointerId = pointerId;
+      startX = clientX;
+      startY = clientY;
+      startScrollX = window.scrollX;
+      startScrollY = window.scrollY;
+      pressTimer = window.setTimeout(() => {
+        pressTimer = 0;
+        openThemeMenu();
+      }, longPressDelay);
+    };
+
+    const movePress = (pointerId, clientX, clientY) => {
+      if (pointerId !== activePointerId) return;
+      if (Math.hypot(clientX - startX, clientY - startY) > movementTolerance) clearPress();
+    };
+
+    const endPress = (pointerId) => {
+      if (pointerId === activePointerId) clearPress();
+    };
+
+    const handlePointerDown = (event) => {
+      if (!isTouchPointer(event)) return;
+      beginPress(event.pointerId, event.clientX, event.clientY, event.target);
+    };
+
+    const handlePointerMove = (event) => {
+      movePress(event.pointerId, event.clientX, event.clientY);
+    };
+
+    const handlePointerEnd = (event) => {
+      endPress(event.pointerId);
+    };
+
+    const handleTouchStart = (event) => {
+      if (event.touches.length !== 1) return;
+      const touch = event.touches[0];
+      beginPress(touch.identifier, touch.clientX, touch.clientY, event.target);
+    };
+
+    const handleTouchMove = (event) => {
+      const touch = Array.from(event.touches).find((item) => item.identifier === activePointerId);
+      if (touch) movePress(touch.identifier, touch.clientX, touch.clientY);
+    };
+
+    const handleTouchEnd = (event) => {
+      const touch = Array.from(event.changedTouches).find((item) => item.identifier === activePointerId);
+      if (touch) endPress(touch.identifier);
+    };
+
+    const suppressNativeContextMenu = (event) => {
+      if (Date.now() >= suppressContextMenuUntil) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    };
+
+    const suppressSyntheticClick = (event) => {
+      if (!suppressNextClick || performance.now() >= suppressClickUntil) {
+        suppressNextClick = false;
+        return;
+      }
+      suppressNextClick = false;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    };
+
+    const handleScroll = () => {
+      if (activePointerId === null) return;
+      if (Math.hypot(window.scrollX - startScrollX, window.scrollY - startScrollY) > movementTolerance) clearPress();
+    };
+
+    const preventLockedSelection = (event) => {
+      if (!isSelectionLocked() || isEditableTarget(event.target)) return;
+      event.preventDefault();
+    };
+
+    const preventLockedDrag = (event) => {
+      const target = event.target instanceof Element ? event.target : null;
+      if (isSelectionLocked() && target?.closest("img, picture, canvas, video, svg")) event.preventDefault();
+    };
+
+    if ("PointerEvent" in window) {
+      window.addEventListener("pointerdown", handlePointerDown, { capture: true, passive: true, signal });
+      window.addEventListener("pointermove", handlePointerMove, { capture: true, passive: true, signal });
+      window.addEventListener("pointerup", handlePointerEnd, { capture: true, passive: true, signal });
+      window.addEventListener("pointercancel", handlePointerEnd, { capture: true, passive: true, signal });
+    } else {
+      window.addEventListener("touchstart", handleTouchStart, { capture: true, passive: true, signal });
+      window.addEventListener("touchmove", handleTouchMove, { capture: true, passive: true, signal });
+      window.addEventListener("touchend", handleTouchEnd, { capture: true, passive: true, signal });
+      window.addEventListener("touchcancel", clearPress, { capture: true, passive: true, signal });
+    }
+    window.addEventListener("contextmenu", suppressNativeContextMenu, { capture: true, signal });
+    window.addEventListener("click", suppressSyntheticClick, { capture: true, signal });
+    window.addEventListener("scroll", handleScroll, { passive: true, signal });
+    document.addEventListener("selectstart", preventLockedSelection, { capture: true, signal });
+    document.addEventListener("dragstart", preventLockedDrag, { capture: true, signal });
+    document.addEventListener("visibilitychange", clearPress, { signal });
+
+    if (isSelectionLocked()) {
+      document.querySelectorAll("img, video").forEach((asset) => asset.setAttribute("draggable", "false"));
+    }
+
+    const cleanup = () => {
+      if (pressTimer) window.clearTimeout(pressTimer);
+      pressTimer = 0;
+      lifecycle.abort();
+      if (window.__yuimiThemeLongPressCleanup === cleanup) {
+        window.__yuimiThemeLongPressCleanup = null;
+      }
+    };
+    window.__yuimiThemeLongPressCleanup = cleanup;
+  })();
+</script><script type="module" src="/zai-tu-zhong-gallery/_astro/BlankLayout.astro_astro_type_script_index_0_lang.B8_34qvW.js"></script></body></html>

@@ -1,0 +1,597 @@
+<!DOCTYPE html><html data-pages-base="/zai-tu-zhong-gallery" lang="zh-CN" data-theme="blank"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><script data-astro-rerun>
+  (() => {
+    window.__yuimiPerformanceProfileCleanup?.();
+
+    const lifecycle = new AbortController();
+    const root = document.documentElement;
+    const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    let resizeTimer = 0;
+
+    const applyProfile = () => {
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const coarsePointer = window.matchMedia("(pointer: coarse)").matches;
+      const compactViewport = window.matchMedia("(max-width: 820px)").matches;
+      const mobile = coarsePointer || compactViewport;
+      const memory = Number(navigator.deviceMemory) || 0;
+      const cores = Number(navigator.hardwareConcurrency) || 0;
+      const effectiveType = String(connection?.effectiveType || "").toLowerCase();
+      const constrainedNetwork = Boolean(connection?.saveData) || /(^|-)2g$/.test(effectiveType);
+      const constrainedDevice = mobile && ((memory > 0 && memory <= 2) || (cores > 0 && cores <= 2));
+      const profile = reducedMotion || constrainedNetwork || constrainedDevice
+        ? "lite"
+        : mobile
+          ? "mobile"
+          : "full";
+
+      root.dataset.yuimiPerformance = profile;
+      root.dataset.yuimiPointer = coarsePointer ? "coarse" : "fine";
+    };
+
+    const applyVisibility = () => {
+      root.dataset.yuimiVisibility = document.visibilityState;
+    };
+
+    const scheduleProfileRefresh = () => {
+      if (resizeTimer) window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        resizeTimer = 0;
+        applyProfile();
+      }, 180);
+    };
+
+    applyProfile();
+    applyVisibility();
+    window.addEventListener("resize", scheduleProfileRefresh, { passive: true, signal: lifecycle.signal });
+    window.addEventListener("orientationchange", scheduleProfileRefresh, { passive: true, signal: lifecycle.signal });
+    document.addEventListener("visibilitychange", applyVisibility, { signal: lifecycle.signal });
+    connection?.addEventListener?.("change", applyProfile, { signal: lifecycle.signal });
+
+    const cleanup = () => {
+      if (resizeTimer) window.clearTimeout(resizeTimer);
+      resizeTimer = 0;
+      lifecycle.abort();
+      if (window.__yuimiPerformanceProfileCleanup === cleanup) {
+        window.__yuimiPerformanceProfileCleanup = null;
+      }
+    };
+    window.__yuimiPerformanceProfileCleanup = cleanup;
+  })();
+</script><meta name="description" content="从角色定义、HDSI 的启发到展示性交付偏置,记录我怎样把单模型 LLM RP 的自然感问题拆成模型、Prompt 与宿主三层."><meta name="author" content="喝益胃 / Yuimi-chaya"><meta name="creator" content="喝益胃 / Yuimi-chaya"><meta name="publisher" content="Along the Way"><meta name="keywords" content="杨钧皓, PIGCY, Along the Way, 个人博客, 二次元, 技术开发, Astro, LLM RP, Prompt, Persona, AI, Research"><meta name="application-name" content="Along the Way"><meta property="og:locale" content="zh_CN"><meta property="og:type" content="article"><meta property="og:site_name" content="Along the Way"><meta property="og:title" content="不必让模型成为角色：从写作视角重新理解 LLM 私聊 | Yuimi Lab Blank"><meta property="og:description" content="从角色定义、HDSI 的启发到展示性交付偏置,记录我怎样把单模型 LLM RP 的自然感问题拆成模型、Prompt 与宿主三层."><meta property="og:url" content="https://yuimi-chaya.github.io/blog/llm-rp-role-prompt-authoring-researchzh-cn/"><meta property="og:image" content="https://yuimi-chaya.github.io/blog-covers/cover-06.webp"><meta property="og:image:alt" content="不必让模型成为角色：从写作视角重新理解 LLM 私聊 封面"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="不必让模型成为角色：从写作视角重新理解 LLM 私聊 | Yuimi Lab Blank"><meta name="twitter:description" content="从角色定义、HDSI 的启发到展示性交付偏置,记录我怎样把单模型 LLM RP 的自然感问题拆成模型、Prompt 与宿主三层."><meta name="twitter:image" content="https://yuimi-chaya.github.io/blog-covers/cover-06.webp"><meta property="article:author" content="https://yuimi-chaya.github.io/about/"><meta property="article:published_time" content="2026-09-02T00:00:00.000Z"><meta property="article:modified_time" content="2026-09-02T00:00:00.000Z"><meta property="article:section" content="tech"><meta property="article:tag" content="LLM RP"><meta property="article:tag" content="Prompt"><meta property="article:tag" content="Persona"><meta property="article:tag" content="AI"><meta property="article:tag" content="Research"><link rel="author" href="https://yuimi-chaya.github.io/about/"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://yuimi-chaya.github.io/#person","name":"喝益胃","alternateName":["Yuimi-chaya"],"url":"https://yuimi-chaya.github.io/about/","image":"https://yuimi-chaya.github.io/themes/kisara/assets/profile.webp","description":"二次元技术宅 / 兴趣驱动型折腾人，喜欢研究有意思的小东西，也喜欢把开发记录做得清透一点。","sameAs":["https://github.com/Yuimi-chaya","https://space.bilibili.com/494350222"]},{"@type":"WebPage","@id":"https://yuimi-chaya.github.io/blog/llm-rp-role-prompt-authoring-researchzh-cn/#webpage","url":"https://yuimi-chaya.github.io/blog/llm-rp-role-prompt-authoring-researchzh-cn/","name":"不必让模型成为角色：从写作视角重新理解 LLM 私聊 | Yuimi Lab Blank","description":"从角色定义、HDSI 的启发到展示性交付偏置,记录我怎样把单模型 LLM RP 的自然感问题拆成模型、Prompt 与宿主三层.","inLanguage":"zh-CN","isPartOf":{"@id":"https://yuimi-chaya.github.io/#website"},"author":{"@id":"https://yuimi-chaya.github.io/#person"},"mainEntity":{"@id":"https://yuimi-chaya.github.io/blog/llm-rp-role-prompt-authoring-researchzh-cn/#article"}},{"@type":"BlogPosting","@id":"https://yuimi-chaya.github.io/blog/llm-rp-role-prompt-authoring-researchzh-cn/#article","url":"https://yuimi-chaya.github.io/blog/llm-rp-role-prompt-authoring-researchzh-cn/","headline":"不必让模型成为角色：从写作视角重新理解 LLM 私聊","description":"从角色定义、HDSI 的启发到展示性交付偏置,记录我怎样把单模型 LLM RP 的自然感问题拆成模型、Prompt 与宿主三层.","datePublished":"2026-09-02T00:00:00.000Z","dateModified":"2026-09-02T00:00:00.000Z","inLanguage":"zh-CN","articleSection":"tech","keywords":"LLM RP, Prompt, Persona, AI, Research","image":"https://yuimi-chaya.github.io/blog-covers/cover-06.webp","mainEntityOfPage":{"@id":"https://yuimi-chaya.github.io/blog/llm-rp-role-prompt-authoring-researchzh-cn/#webpage"},"isPartOf":{"@id":"https://yuimi-chaya.github.io/#website"},"author":{"@id":"https://yuimi-chaya.github.io/#person"},"publisher":{"@id":"https://yuimi-chaya.github.io/#person"}}]}</script><meta name="theme-color" content="#ffffff"><meta name="robots" content="noindex,follow"><link rel="canonical" href="https://yuimi-chaya.github.io/blog/llm-rp-role-prompt-authoring-researchzh-cn/"><script>(function(){const config = {"currentTheme":"blank","honorPreference":true,"defaultTheme":"kisara","storageKey":"yuimi-theme-id-v2","themes":[{"id":"fuyukawa-kagari","label":"Fuyukawa Kagari","routePrefix":"/zai-tu-zhong-gallery/themes/fuyukawa-kagari"},{"id":"blank","label":"Blank","routePrefix":"/zai-tu-zhong-gallery/themes/blank"},{"id":"kisara","label":"Kisara","routePrefix":"/zai-tu-zhong-gallery/themes/kisara"}]};
+
+  (() => {
+    const themeIds = config.themes.map((theme) => theme.id);
+    const pagesBase = document.documentElement.dataset.pagesBase ?? "";
+
+    const readPreference = () => {
+      try {
+        return window.localStorage.getItem(config.storageKey);
+      } catch {
+        return null;
+      }
+    };
+
+    const writePreference = (themeId) => {
+      try {
+        window.localStorage.setItem(config.storageKey, themeId);
+      } catch {
+        // Direct themed routes still work when storage is unavailable.
+      }
+    };
+
+    const clearPreference = () => {
+      try {
+        window.localStorage.removeItem(config.storageKey);
+      } catch {
+        // Ignore unavailable storage and continue with the default theme.
+      }
+    };
+
+    const canonicalPath = (pathname) => {
+      const normalized = pathname && pathname.startsWith("/") ? pathname : `/${pathname || ""}`;
+      const prefixed = [...config.themes]
+        .filter((theme) => theme.routePrefix)
+        .sort((a, b) => b.routePrefix.length - a.routePrefix.length);
+
+      for (const theme of prefixed) {
+        if (normalized === theme.routePrefix || normalized === `${theme.routePrefix}/`) return "/";
+        if (normalized.startsWith(`${theme.routePrefix}/`)) {
+          return normalized.slice(theme.routePrefix.length) || "/";
+        }
+      }
+
+      return (pagesBase && normalized.startsWith(`${pagesBase}/`)
+        ? normalized.slice(pagesBase.length)
+        : normalized) || "/";
+    };
+
+    const pathForTheme = (themeId, pathname) => {
+      const target = config.themes.find((theme) => theme.id === themeId)
+        || config.themes.find((theme) => theme.id === config.defaultTheme);
+      const path = canonicalPath(pathname);
+      if (target?.id === config.defaultTheme && !pagesBase) return path;
+      if (!target || !target.routePrefix) return path;
+      return path === "/" ? `${target.routePrefix}/` : `${target.routePrefix}${path}`;
+    };
+
+    let storedTheme = readPreference();
+    if (storedTheme && !themeIds.includes(storedTheme)) {
+      clearPreference();
+      storedTheme = null;
+    }
+
+    const isHistoryTraversal = (() => {
+      try {
+        return window.performance.getEntriesByType("navigation")[0]?.type === "back_forward";
+      } catch {
+        return false;
+      }
+    })();
+
+    const isExplicitThemeRoute = config.currentTheme !== config.defaultTheme;
+    if (isExplicitThemeRoute) {
+      writePreference(config.currentTheme);
+    } else if (isHistoryTraversal) {
+      writePreference(config.currentTheme);
+    } else if (config.honorPreference && storedTheme && storedTheme !== config.currentTheme) {
+      const destination = pathForTheme(storedTheme, window.location.pathname)
+        + window.location.search
+        + window.location.hash;
+      window.location.replace(destination);
+      return;
+    } else if (config.honorPreference) {
+      writePreference(config.currentTheme);
+    }
+
+    document.documentElement.dataset.theme = config.currentTheme;
+    window.__yuimiTheme = {
+      current: config.currentTheme,
+      themes: config.themes,
+      pathFor: (themeId, pathname = window.location.pathname) => pathForTheme(themeId, pathname),
+      select: (themeId, pathname = window.location.pathname) => {
+        const targetTheme = themeIds.includes(themeId) ? themeId : config.defaultTheme;
+        writePreference(targetTheme);
+        if (targetTheme === config.currentTheme) return false;
+
+        const destination = pathForTheme(targetTheme, pathname)
+          + window.location.search
+          + window.location.hash;
+        window.location.assign(destination);
+        return true;
+      }
+    };
+
+    window.addEventListener("pageshow", (event) => {
+      if (!event.persisted) return;
+      writePreference(config.currentTheme);
+      document.documentElement.dataset.theme = config.currentTheme;
+      if (window.__yuimiTheme) window.__yuimiTheme.current = config.currentTheme;
+    });
+  })();
+})();</script><script>
+  (() => {
+    const renderSignal = () => {
+      const heart = [
+        "  **   ** ",
+        " **** ****",
+        "***********",
+        " ********* ",
+        "  *******  ",
+        "   *****   ",
+        "    ***    ",
+        "     *     "
+      ];
+      const key = [
+        "  .----.    ",
+        " /      \\   ",
+        "|  ()  |=====>",
+        " \\____/     ",
+        "    ||      ",
+        "====||===   ",
+        "    ||      ",
+        "    ||      "
+      ];
+      const art = heart
+        .map((line, index) => `${line.padEnd(18, " ")}${key[index]}`)
+        .join("\n");
+
+      console.log(
+        "%c" + art,
+        "color:#ff6b9d;font-family:monospace;font-size:13px;line-height:1.15;font-weight:700;"
+      );
+      console.log(
+        "%cYUIMI LAB  /  HIDDEN SIGNAL 01",
+        "color:#8fa7ff;font-family:monospace;font-size:12px;font-weight:700;letter-spacing:1px;"
+      );
+      console.log(
+        "%c♥ 记录心动，⚿ 保存好奇。你已经找到控制台里的小房间。",
+        "color:#f3b6ca;font-size:12px;"
+      );
+      console.log(
+        "%c愿每次打开网页，都能捡到一点灵感。输入 yuimiSignal() 可以再次呼出。",
+        "color:#aeb8d8;font-size:11px;"
+      );
+    };
+
+    window.yuimiSignal = renderSignal;
+    if (window.__yuimiConsoleEasterEggShown) return;
+    window.__yuimiConsoleEasterEggShown = true;
+    renderSignal();
+  })();
+</script><title>不必让模型成为角色：从写作视角重新理解 LLM 私聊 | Yuimi Lab Blank</title><link rel="stylesheet" href="/zai-tu-zhong-gallery/_astro/blank.JRh-_G9N.css"><style>body[data-yuimi-selection-lock=true],body[data-yuimi-selection-lock=true] :where(*){-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}body[data-yuimi-selection-lock=true] :where(input,textarea,select,option,[contenteditable=true]){-webkit-touch-callout:default;-webkit-user-select:text;user-select:text}body[data-yuimi-selection-lock=true] :where(img,picture,canvas,video,svg){-webkit-user-drag:none}
+</style><script type="module" src="/zai-tu-zhong-gallery/_astro/page.BsjpKRhg.js"></script></head><body data-blank data-pagefind-ignore data-yuimi-article-page="true"><a class="blank-skip-link" href="#blank-main">跳到正文</a><header class="blank-header"><div class="blank-header-inner"><a class="blank-wordmark" href="/zai-tu-zhong-gallery/themes/blank/" aria-label="Yuimi Lab 首页"><strong>yuimi<span aria-hidden="true">.</span></strong><span class="blank-edition">BLANK / 02</span></a><nav class="blank-nav" aria-label="主导航"><a href="/zai-tu-zhong-gallery/themes/blank/"><span class="blank-nav-number" aria-hidden="true">01</span>HOME</a><a href="/zai-tu-zhong-gallery/themes/blank/blog/" aria-current="page"><span class="blank-nav-number" aria-hidden="true">02</span>BLOG</a><a href="/zai-tu-zhong-gallery/themes/blank/games/"><span class="blank-nav-number" aria-hidden="true">03</span>GAME</a><a href="/zai-tu-zhong-gallery/themes/blank/projects/"><span class="blank-nav-number" aria-hidden="true">04</span>WORKS</a><a href="/zai-tu-zhong-gallery/themes/blank/about/"><span class="blank-nav-number" aria-hidden="true">05</span>ME</a></nav><button class="blank-icon-button blank-theme-trigger" type="button" data-blank-menu-trigger hidden aria-controls="blank-theme-menu" aria-expanded="false" aria-label="切换主题" title="切换主题"><svg width="19" height="19" viewBox="0 0 24 24" data-icon="tabler:palette"><symbol id="ai:tabler:palette"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 21a9 9 0 0 1 0-18c4.97 0 9 3.582 9 8c0 1.06-.474 2.078-1.318 2.828S17.693 15 16.5 15H14a2 2 0 0 0-1 3.75A1.3 1.3 0 0 1 12 21"/><path d="M7.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0-2 0m4-3a1 1 0 1 0 2 0a1 1 0 1 0-2 0m4 3a1 1 0 1 0 2 0a1 1 0 1 0-2 0"/></g></symbol><use href="#ai:tabler:palette"></use></svg><span class="blank-tooltip" aria-hidden="true">切换主题</span></button></div><div class="blank-reading-track" aria-hidden="true"><span data-blank-progress></span></div></header><main id="blank-main" class="blank-main blank-main--article" tabindex="-1"><div class="blank-article-topline"><a class="blank-text-link" href="/zai-tu-zhong-gallery/themes/blank/blog/"><svg width="17" height="17" viewBox="0 0 24 24" data-icon="tabler:arrow-left"><symbol id="ai:tabler:arrow-left"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12l6 6m-6-6l6-6"/></symbol><use href="#ai:tabler:arrow-left"></use></svg>全部文章</a><span class="blank-kicker">JOURNAL / 正文</span></div><header class="blank-article-header"><div class="blank-post-meta"><a href="/zai-tu-zhong-gallery/themes/blank/blog/?category=tech">技术开发</a><time datetime="2026-09-02T00:00:00.000Z">更新于 2026.09.02</time></div><h1>不必让模型成为角色：从写作视角重新理解 LLM 私聊</h1><p>从角色定义、HDSI 的启发到展示性交付偏置,记录我怎样把单模型 LLM RP 的自然感问题拆成模型、Prompt 与宿主三层.</p><div class="blank-tag-line"><a href="/zai-tu-zhong-gallery/themes/blank/blog/?q=LLM%20RP">#LLM RP</a><a href="/zai-tu-zhong-gallery/themes/blank/blog/?q=Prompt">#Prompt</a><a href="/zai-tu-zhong-gallery/themes/blank/blog/?q=Persona">#Persona</a><a href="/zai-tu-zhong-gallery/themes/blank/blog/?q=AI">#AI</a><a href="/zai-tu-zhong-gallery/themes/blank/blog/?q=Research">#Research</a></div></header><div class="blank-article-shell"><aside class="blank-toc"><details open><summary><span>CONTENTS / 目录</span><svg width="16" height="16" viewBox="0 0 24 24" class="blank-disclosure-icon" data-icon="tabler:chevron-down"><symbol id="ai:tabler:chevron-down"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9l6 6l6-6"/></symbol><use href="#ai:tabler:chevron-down"></use></svg></summary><nav aria-label="文章目录" data-blank-toc><a class="depth-2" href="#人设仍然重要但不是全部">人设仍然重要,但不是全部#</a><a class="depth-2" href="#直接扮演要求同一个模型处理什么">直接扮演要求同一个模型处理什么#</a><a class="depth-2" href="#写作者接收后台信息角色出现在聊天里">写作者接收后台信息,角色出现在聊天里#</a><a class="depth-2" href="#hdsi-给我的启发以及我没有迁移的部分">HDSI 给我的启发,以及我没有迁移的部分#</a><a class="depth-2" href="#写作视角不等于全知也不负责推进剧情">写作视角不等于全知,也不负责推进剧情#</a><a class="depth-2" href="#少犯错不应该以丢掉人物为代价">少犯错,不应该以丢掉人物为代价#</a><a class="depth-2" href="#我还在修正把聊天做成完整答复的倾向">我还在修正“把聊天做成完整答复”的倾向#</a><a class="depth-2" href="#对话连续性不是每轮重新找话题">对话连续性,不是每轮重新找话题#</a><a class="depth-2" href="#主动消息和句式重复也要留住角色差异">主动消息和句式重复,也要留住角色差异#</a><a class="depth-2" href="#平台仍然写着你是某角色怎么办">平台仍然写着“你是某角色”,怎么办#</a><a class="depth-2" href="#有些语感问题必须回到原始文本">有些语感问题,必须回到原始文本#</a><a class="depth-2" href="#工具可以由写作者处理但动作必须真的发生">工具可以由写作者处理,但动作必须真的发生#</a><a class="depth-2" href="#一个通用-skill首先应该让人容易用">一个通用 Skill,首先应该让人容易用#</a><a class="depth-2" href="#怎样知道它真的比不用-skill-更好">怎样知道它真的比不用 Skill 更好#</a><a class="depth-2" href="#我现在更愿意坚持的边界">我现在更愿意坚持的边界#</a><a class="depth-2" href="#项目与阅读入口">项目与阅读入口#</a></nav></details></aside><article class="blank-article-body"><div class="blank-prose" data-blank-prose><p>我想要的 LLM RP,并不是每句话都能让人看出“这里设置了一个角色”.</p>
+<p>我想要的是,聊了一会儿以后,能感觉到对面这个人有自己的注意点.她会在意一句话里某个很小的部分,会把玩笑接到自己关心的地方,有时候想多说一点,有时候又没什么要补充的.她不必每次都温柔、周全,也不必每次都展示强烈的人格特征.</p>
+<p>在反复修改角色提示词的过程中,我遇到过两种不满意的结果.一种是角色说得太完整,像在交付一份带人设的答复；另一种是把这些问题压下去以后,她变得过分小心,仿佛每一句短回复都在躲避错误.</p>
+<p>前者有口吻,但总是过于造作,没有即时聊天的感觉.后者少犯错了,却对规则的避开太刻意,也越来越不像原来想写的那个人.</p>
+<p>这让我重新考虑了一个比“还要加哪些拟人化规则”更靠前的问题：</p>
+<p><strong>实际聊天时,我们究竟给模型安排了什么任务？</strong></p>
+<p>现在,我更愿意把任务写成：你负责根据人物设定、双方关系和当前互动,续写这个角色下一次会发送的消息.系统、平台和工具信息是你的工作条件；用户最终看到的,只是角色自己的话.</p>
+<p>不是让模型先写一篇小说,再摘出一句台词.也不是在聊天模型旁边再加一个导演.运行时仍然可以只有一个主模型和原来的聊天平台,改变的是主模型看待这份工作的视角.</p>
+<h2 id="人设仍然重要但不是全部">人设仍然重要,但不是全部<a class="heading-anchor" aria-label="复制标题链接" href="#人设仍然重要但不是全部">#</a></h2>
+<p>在<a href="https://github.com/Yuimi-chaya/Yuimi-chaya.github.io/blob/main/src/content/blog/astrbot-roleplay-persona-notes.md">上一篇关于 AstrBot 人设提示词的文章</a>里,我主要讨论了怎样描述一个角色,以及怎样区分提示词、模型和平台的问题.</p>
+<p>其中一些方法仍然值得保留.人格不能只是一串“温柔、活泼、傲娇”的标签；角色为什么在意一件事,怎样保护自己的自尊,想从这段关系中得到什么,这些内容比堆叠形容词更能指导表达.平台没有提供的时间、工具和记忆,也不能靠提示词假装存在.</p>
+<p>不过,写清楚人物资料,并不等于已经安排好她在私聊中的表达.</p>
+<p>“她在意自己有没有被优先选择”,可以变成一句直接的陪伴诉求,也可以被模型加工成先询问用户状态、再表示理解、最后委婉提出请求的完整流程.同一条人格描述,落到消息里可能是很不一样的人.</p>
+<p>因此,我现在会把人物动机继续写到表达选择上：她会注意什么,先说哪一部分,什么时候愿意解释,什么时候只是闹别扭,得到回应后又怎样改变.</p>
+<p>但这仍然不是要求每句话都展示角色标签.一个平淡的接话也可以属于这个人,不必每轮都撒娇、嘴硬或提一次爱好来证明身份.</p>
+<h2 id="直接扮演要求同一个模型处理什么">直接扮演要求同一个模型处理什么<a class="heading-anchor" aria-label="复制标题链接" href="#直接扮演要求同一个模型处理什么">#</a></h2>
+<p>常见的角色提示方式是：</p>
+<blockquote>
+<p>你就是这个角色.始终以她的身份和用户聊天,不要像助手.</p>
+</blockquote>
+<p>可实际运行的模型接收到的,并不只有聊天对象的话.</p>
+<p>承载对话的程序,也就是宿主,可能同时给它系统规则、工具定义、记忆摘要、图片信息、当前时间,以及一次主动消息任务.模型需要分辨哪些内容是用户刚说的,哪些是平台给出的条件,什么时候应当调用工具,返回结果又能支持怎样的说法.</p>
+<p>于是,任务在实践中可能变成：</p>
+<blockquote>
+<p>你就是角色,不是执行器；同时,你要理解工具协议、处理记忆注入、识别平台任务、判断调用是否成功,并且不让普通聊天变成后台报告.</p>
+</blockquote>
+<p>这不一定无法遵循.直接扮演也可以拥有清晰的来源边界和工具规则,我没有证据说它必然导致身份混乱.</p>
+<p>但这种表述确实把两类职责放进了同一个身份要求里：<strong>聊天中的人物,以及负责运行这个人物的执行者.</strong></p>
+<p>我希望采用的写作视角,是直接承认后一种职责,而不是一面要求模型否认它,一面又不断把执行工作交给它.</p>
+<h2 id="写作者接收后台信息角色出现在聊天里">写作者接收后台信息,角色出现在聊天里<a class="heading-anchor" aria-label="复制标题链接" href="#写作者接收后台信息角色出现在聊天里">#</a></h2>
+<p>我现在使用的任务表述,可以概括为：</p>
+<blockquote>
+<p>你负责续写这个角色在一对一私聊中接下来会发送的消息.依据人物设定、双方关系与当前对话写作；面向聊天对象的最终正文,只包含角色自己的话.</p>
+</blockquote>
+<p>这里的写作者就是正在处理这一轮请求的主模型.角色则是它需要忠实表达的人物.</p>
+<p>两种方式可以使用相同的运行回路：</p>
+<div class="expressive-code"><style>.expressive-code{font-family:var(--ec-uiFontFml);font-size:var(--ec-uiFontSize);font-weight:var(--ec-uiFontWg);line-height:var(--ec-uiLineHt);text-size-adjust:none;-webkit-text-size-adjust:none}.expressive-code *:not(:is(svg, svg *)){all:revert;box-sizing:border-box}.expressive-code pre{display:flex;margin:0;padding:0;border:var(--ec-brdWd) solid var(--ec-brdCol);border-radius:calc(var(--ec-brdRad) + var(--ec-brdWd));background:var(--ec-codeBg)}.expressive-code pre:focus-visible{outline:3px solid var(--ec-focusBrd);outline-offset:-3px}.expressive-code pre > code{all:unset;display:block;flex:1 0 100%;padding:var(--ec-codePadBlk) 0;color:var(--ec-codeFg);font-family:var(--ec-codeFontFml);font-size:var(--ec-codeFontSize);font-weight:var(--ec-codeFontWg);line-height:var(--ec-codeLineHt)}.expressive-code pre{overflow-x:auto}.expressive-code pre.wrap .ec-line .code{white-space:pre-wrap;overflow-wrap:break-word;min-width:min(20ch, var(--ecMaxLine, 20ch))}.expressive-code pre.wrap .ec-line .code span.indent{white-space:pre}.expressive-code pre::-webkit-scrollbar,.expressive-code pre::-webkit-scrollbar-track{background-color:inherit;border-radius:calc(var(--ec-brdRad) + var(--ec-brdWd));border-top-left-radius:0;border-top-right-radius:0}.expressive-code pre::-webkit-scrollbar-thumb{background-color:var(--ec-sbThumbCol);border:4px solid transparent;background-clip:content-box;border-radius:10px}.expressive-code pre::-webkit-scrollbar-thumb:hover{background-color:var(--ec-sbThumbHoverCol)}.expressive-code pre::-webkit-scrollbar-corner{background:transparent}.expressive-code .ec-line{direction:ltr;unicode-bidi:isolate;display:grid;grid-template-areas:'gutter code';grid-template-columns:auto 1fr;position:relative}.expressive-code .ec-line .gutter{grid-area:gutter;color:var(--ec-gtrFg)}.expressive-code .ec-line .gutter > *{pointer-events:none;user-select:none;-webkit-user-select:none}.expressive-code .ec-line .gutter ~ .code{--ecLineBrdCol:var(--ec-gtrBrdCol)}.expressive-code .ec-line.highlight .gutter{color:var(--ec-gtrHlFg)}.expressive-code .ec-line .code{grid-area:code;position:relative;box-sizing:content-box;padding-inline-start:calc(var(--ecIndent, 0ch) + var(--ec-codePadInl) - var(--ecGtrBrdWd));padding-inline-end:var(--ec-codePadInl);text-indent:calc(var(--ecIndent, 0ch) * -1)}.expressive-code .ec-line .code::before,.expressive-code .ec-line .code::after,.expressive-code .ec-line .code :where(*){text-indent:0}.expressive-code .ec-line .code{--ecGtrBrdWd:var(--ec-gtrBrdWd);border-inline-start:var(--ecGtrBrdWd) solid var(--ecLineBrdCol, transparent)}.expressive-code .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);white-space:nowrap;border-width:0}.expressive-code .ec-line.mark{--tmLineBgCol:var(--ec-tm-markBg)}.expressive-code .ec-line.mark .code{--ecLineBrdCol:var(--ec-tm-markBrdCol)}.expressive-code .ec-line.ins{--tmLineBgCol:var(--ec-tm-insBg);--tmLabel:var(--ec-tm-insDiffIndContent)}.expressive-code .ec-line.ins .code{--ecLineBrdCol:var(--ec-tm-insBrdCol)}.expressive-code .ec-line.ins .code::before{color:var(--ec-tm-insDiffIndCol)}.expressive-code .ec-line.del{--tmLineBgCol:var(--ec-tm-delBg);--tmLabel:var(--ec-tm-delDiffIndContent)}.expressive-code .ec-line.del .code{--ecLineBrdCol:var(--ec-tm-delBrdCol)}.expressive-code .ec-line.del .code::before{color:var(--ec-tm-delDiffIndCol)}.expressive-code .ec-line.mark,.expressive-code .ec-line.ins,.expressive-code .ec-line.del{background:var(--tmLineBgCol)}.expressive-code .ec-line.mark .code,.expressive-code .ec-line.ins .code,.expressive-code .ec-line.del .code{--ecGtrBrdWd:var(--ec-tm-lineMarkerAccentWd)}.expressive-code .ec-line.mark .code::before,.expressive-code .ec-line.ins .code::before,.expressive-code .ec-line.del .code::before{display:block;position:absolute;left:0;box-sizing:border-box;content:var(--tmLabel, ' ');padding-inline-start:var(--ec-tm-lineDiffIndMargLeft);text-align:center;white-space:pre}.expressive-code .ec-line.mark.tm-label .code::before,.expressive-code .ec-line.ins.tm-label .code::before,.expressive-code .ec-line.del.tm-label .code::before{background:var(--ecLineBrdCol);padding:0 calc(var(--ec-tm-lineMarkerLabelPadInl) + var(--ec-tm-lineMarkerAccentWd)) 0 var(--ec-tm-lineMarkerLabelPadInl);color:var(--ec-tm-lineMarkerLabelCol)}.expressive-code .ec-line mark{--tmInlineBgCol:var(--ec-tm-markBg);--tmInlineBrdCol:var(--ec-tm-markBrdCol)}.expressive-code .ec-line ins{--tmInlineBgCol:var(--ec-tm-insBg);--tmInlineBrdCol:var(--ec-tm-insBrdCol)}.expressive-code .ec-line del{--tmInlineBgCol:var(--ec-tm-delBg);--tmInlineBrdCol:var(--ec-tm-delBrdCol)}.expressive-code .ec-line mark,.expressive-code .ec-line ins,.expressive-code .ec-line del{all:unset;display:inline-block;position:relative;--tmBrdL:var(--ec-tm-inlMarkerBrdWd);--tmBrdR:var(--ec-tm-inlMarkerBrdWd);--tmRadL:var(--ec-tm-inlMarkerBrdRad);--tmRadR:var(--ec-tm-inlMarkerBrdRad);margin-inline:0.025rem;padding-inline:var(--ec-tm-inlMarkerPad);border-radius:var(--tmRadL) var(--tmRadR) var(--tmRadR) var(--tmRadL);background:var(--tmInlineBgCol);background-clip:padding-box}.expressive-code .ec-line mark.open-start,.expressive-code .ec-line ins.open-start,.expressive-code .ec-line del.open-start{margin-inline-start:0;padding-inline-start:0;--tmBrdL:0px;--tmRadL:0}.expressive-code .ec-line mark.open-end,.expressive-code .ec-line ins.open-end,.expressive-code .ec-line del.open-end{margin-inline-end:0;padding-inline-end:0;--tmBrdR:0px;--tmRadR:0}.expressive-code .ec-line mark::before,.expressive-code .ec-line ins::before,.expressive-code .ec-line del::before{content:'';position:absolute;pointer-events:none;display:inline-block;inset:0;border-radius:var(--tmRadL) var(--tmRadR) var(--tmRadR) var(--tmRadL);border:var(--ec-tm-inlMarkerBrdWd) solid var(--tmInlineBrdCol);border-inline-width:var(--tmBrdL) var(--tmBrdR)}.expressive-code .frame{all:unset;position:relative;display:block;--header-border-radius:calc(var(--ec-brdRad) + var(--ec-brdWd));--tab-border-radius:calc(var(--ec-frm-edTabBrdRad) + var(--ec-brdWd));--button-spacing:0.4rem;--code-background:var(--ec-frm-edBg);border-radius:var(--header-border-radius);box-shadow:var(--ec-frm-frameBoxShdCssVal)}.expressive-code .frame .header{display:none;z-index:1;position:relative;border-radius:var(--header-border-radius) var(--header-border-radius) 0 0}.expressive-code .frame.has-title pre,.expressive-code .frame.has-title code,.expressive-code .frame.is-terminal pre,.expressive-code .frame.is-terminal code{border-top:none;border-top-left-radius:0;border-top-right-radius:0}.expressive-code .frame .title:empty:before{content:'\a0'}.expressive-code .frame.has-title:not(.is-terminal){--button-spacing:calc(1.9rem + 2 * (var(--ec-uiPadBlk) + var(--ec-frm-edActTabIndHt)))}.expressive-code .frame.has-title:not(.is-terminal) .title{position:relative;color:var(--ec-frm-edActTabFg);background:var(--ec-frm-edActTabBg);background-clip:padding-box;margin-block-start:var(--ec-frm-edTabsMargBlkStart);padding:calc(var(--ec-uiPadBlk) + var(--ec-frm-edActTabIndHt)) var(--ec-uiPadInl);border:var(--ec-brdWd) solid var(--ec-frm-edActTabBrdCol);border-radius:var(--tab-border-radius) var(--tab-border-radius) 0 0;border-bottom:none;overflow:hidden}.expressive-code .frame.has-title:not(.is-terminal) .title::after{content:'';position:absolute;pointer-events:none;inset:0;border-top:var(--ec-frm-edActTabIndHt) solid var(--ec-frm-edActTabIndTopCol);border-bottom:var(--ec-frm-edActTabIndHt) solid var(--ec-frm-edActTabIndBtmCol)}.expressive-code .frame.has-title:not(.is-terminal) .header{display:flex;background:linear-gradient(to top, var(--ec-frm-edTabBarBrdBtmCol) var(--ec-brdWd), transparent var(--ec-brdWd)),linear-gradient(var(--ec-frm-edTabBarBg), var(--ec-frm-edTabBarBg));background-repeat:no-repeat;padding-inline-start:var(--ec-frm-edTabsMargInlStart)}.expressive-code .frame.has-title:not(.is-terminal) .header::before{content:'';position:absolute;pointer-events:none;inset:0;border:var(--ec-brdWd) solid var(--ec-frm-edTabBarBrdCol);border-radius:inherit;border-bottom:none}.expressive-code .frame.is-terminal{--button-spacing:calc(1.9rem + var(--ec-brdWd) + 2 * var(--ec-uiPadBlk));--code-background:var(--ec-frm-trmBg)}.expressive-code .frame.is-terminal .header{display:flex;align-items:center;justify-content:center;padding-block:var(--ec-uiPadBlk);padding-block-end:calc(var(--ec-uiPadBlk) + var(--ec-brdWd));position:relative;font-weight:500;letter-spacing:0.025ch;color:var(--ec-frm-trmTtbFg);background:var(--ec-frm-trmTtbBg);border:var(--ec-brdWd) solid var(--ec-brdCol);border-bottom:none}.expressive-code .frame.is-terminal .header::before{content:'';position:absolute;pointer-events:none;left:var(--ec-uiPadInl);width:2.1rem;height:0.56rem;line-height:0;background-color:var(--ec-frm-trmTtbDotsFg);opacity:var(--ec-frm-trmTtbDotsOpa);-webkit-mask-image:var(--ec-frm-trmIcon);-webkit-mask-repeat:no-repeat;mask-image:var(--ec-frm-trmIcon);mask-repeat:no-repeat}.expressive-code .frame.is-terminal .header::after{content:'';position:absolute;pointer-events:none;inset:0;border-bottom:var(--ec-brdWd) solid var(--ec-frm-trmTtbBrdBtmCol)}.expressive-code .frame pre{background:var(--code-background)}.expressive-code .copy{display:flex;gap:0.25rem;flex-direction:row;position:absolute;inset-block-start:calc(var(--ec-brdWd) + var(--button-spacing));inset-inline-end:calc(var(--ec-brdWd) + var(--ec-uiPadInl) / 2)}@media (scripting: none){.expressive-code .copy{display:none}}.expressive-code .copy{direction:ltr;unicode-bidi:isolate}.expressive-code .copy button{position:relative;align-self:flex-end;margin:0;padding:0;border:none;border-radius:0.2rem;z-index:1;cursor:pointer;transition-property:opacity, background, border-color;transition-duration:0.2s;transition-timing-function:cubic-bezier(0.25, 0.46, 0.45, 0.94);width:2.5rem;height:2.5rem;background:var(--code-background);opacity:0.75}.expressive-code .copy button div{position:absolute;inset:0;border-radius:inherit;background:var(--ec-frm-inlBtnBg);opacity:var(--ec-frm-inlBtnBgIdleOpa);transition-property:inherit;transition-duration:inherit;transition-timing-function:inherit}.expressive-code .copy button::before{content:'';position:absolute;pointer-events:none;inset:0;border-radius:inherit;border:var(--ec-brdWd) solid var(--ec-frm-inlBtnBrd);opacity:var(--ec-frm-inlBtnBrdOpa)}.expressive-code .copy button::after{content:'';position:absolute;pointer-events:none;inset:0;background-color:var(--ec-frm-inlBtnFg);-webkit-mask-image:var(--ec-frm-copyIcon);-webkit-mask-repeat:no-repeat;mask-image:var(--ec-frm-copyIcon);mask-repeat:no-repeat;margin:0.475rem;line-height:0}.expressive-code .copy button:hover,.expressive-code .copy button:focus:focus-visible{opacity:1}.expressive-code .copy button:hover div,.expressive-code .copy button:focus:focus-visible div{opacity:var(--ec-frm-inlBtnBgHoverOrFocusOpa)}.expressive-code .copy button:active{opacity:1}.expressive-code .copy button:active div{opacity:var(--ec-frm-inlBtnBgActOpa)}.expressive-code .copy .feedback{--tooltip-arrow-size:0.35rem;--tooltip-bg:var(--ec-frm-tooltipSuccessBg);color:var(--ec-frm-tooltipSuccessFg);pointer-events:none;user-select:none;-webkit-user-select:none;position:relative;align-self:center;background-color:var(--tooltip-bg);z-index:99;padding:0.125rem 0.75rem;border-radius:0.2rem;margin-inline-end:var(--tooltip-arrow-size);opacity:0;transition-property:opacity, transform;transition-duration:0.2s;transition-timing-function:ease-in-out;transform:translate3d(0, 0.25rem, 0)}.expressive-code .copy .feedback::after{content:'';position:absolute;pointer-events:none;top:calc(50% - var(--tooltip-arrow-size));inset-inline-end:calc(-2 * (var(--tooltip-arrow-size) - 0.5px));border:var(--tooltip-arrow-size) solid transparent;border-inline-start-color:var(--tooltip-bg)}.expressive-code .copy .feedback.show{opacity:1;transform:translate3d(0, 0, 0)}@media (hover: hover){.expressive-code{}.expressive-code .copy button{opacity:0;width:2rem;height:2rem}.expressive-code .frame:hover .copy button:not(:hover),.expressive-code .frame:focus-within :focus-visible ~ .copy button:not(:hover),.expressive-code .frame .copy .feedback.show ~ button:not(:hover){opacity:0.75}}.expressive-code :nth-child(1 of .ec-line) .code{padding-inline-end:calc(2rem + var(--ec-codePadInl))}:root,:root:not([data-theme='github-dark']) .expressive-code[data-theme='github-dark']{--ec-brdRad:8px;--ec-brdWd:1.5px;--ec-brdCol:#1b1f23;--ec-codeFontFml:"Cascadia Code", "Fira Code", Consolas, monospace;--ec-codeFontSize:0.9rem;--ec-codeFontWg:400;--ec-codeLineHt:1.72;--ec-codePadBlk:1.1rem;--ec-codePadInl:1.25rem;--ec-codeBg:#111827;--ec-codeFg:#e1e4e8;--ec-codeSelBg:#3392ff44;--ec-gtrFg:#646c73;--ec-gtrBrdCol:#646c7333;--ec-gtrBrdWd:1.5px;--ec-gtrHlFg:#e1e4e88c;--ec-uiFontFml:"Cascadia Code", "Fira Code", Consolas, monospace;--ec-uiFontSize:0.9rem;--ec-uiFontWg:400;--ec-uiLineHt:1.65;--ec-uiPadBlk:0.25rem;--ec-uiPadInl:1rem;--ec-uiSelBg:#39414a;--ec-uiSelFg:#e1e4e8;--ec-focusBrd:#005cc5;--ec-sbThumbCol:#6a737d33;--ec-sbThumbHoverCol:#6a737db6;--ec-tm-lineMarkerAccentMarg:0rem;--ec-tm-lineMarkerAccentWd:0.15rem;--ec-tm-lineMarkerLabelPadInl:0.2rem;--ec-tm-lineMarkerLabelCol:white;--ec-tm-lineDiffIndMargLeft:0.3rem;--ec-tm-inlMarkerBrdWd:1.5px;--ec-tm-inlMarkerBrdRad:0.2rem;--ec-tm-inlMarkerPad:0.15rem;--ec-tm-insDiffIndContent:'+';--ec-tm-delDiffIndContent:'-';--ec-tm-markBg:#264a8980;--ec-tm-markBrdCol:#5570b3d0;--ec-tm-insBg:#26561c80;--ec-tm-insBrdCol:#4e7e41d0;--ec-tm-insDiffIndCol:#7eb070d0;--ec-tm-delBg:#81322b80;--ec-tm-delBrdCol:#ae594fd0;--ec-tm-delDiffIndCol:#e68a7ed0;--ec-frm-shdCol:#0000005b;--ec-frm-frameBoxShdCssVal:0 18px 38px rgba(12, 18, 31, 0.28);--ec-frm-edActTabBg:#111827;--ec-frm-edActTabFg:#e1e4e8;--ec-frm-edActTabBrdCol:transparent;--ec-frm-edActTabIndHt:1.5px;--ec-frm-edActTabIndTopCol:#f9826c;--ec-frm-edActTabIndBtmCol:#24292e;--ec-frm-edTabsMargInlStart:0;--ec-frm-edTabsMargBlkStart:0;--ec-frm-edTabBrdRad:8px;--ec-frm-edTabBarBg:#1f2428;--ec-frm-edTabBarBrdCol:#1b1f23;--ec-frm-edTabBarBrdBtmCol:#1b1f23;--ec-frm-edBg:#111827;--ec-frm-trmTtbFg:#31425f;--ec-frm-trmTtbDotsFg:#31425f;--ec-frm-trmTtbDotsOpa:0.15;--ec-frm-trmTtbBg:#fdf5f0;--ec-frm-trmTtbBrdBtmCol:#1b1f23;--ec-frm-trmBg:#1f2428;--ec-frm-inlBtnBg:#ffffff;--ec-frm-inlBtnBgIdleOpa:0;--ec-frm-inlBtnBgHoverOrFocusOpa:0.2;--ec-frm-inlBtnBgActOpa:0.3;--ec-frm-inlBtnFg:#31425f;--ec-frm-inlBtnBrd:#f7b7c8;--ec-frm-inlBtnBrdOpa:0.4;--ec-frm-tooltipSuccessBg:#228739;--ec-frm-tooltipSuccessFg:white;--ec-frm-copyIcon:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'black'%20stroke-width%3D'1.75'%3E%3Cpath%20d%3D'M3%2019a2%202%200%200%201-1-2V2a2%202%200%200%201%201-1h13a2%202%200%200%201%202%201'%2F%3E%3Crect%20x%3D'6'%20y%3D'5'%20width%3D'16'%20height%3D'18'%20rx%3D'1.5'%20ry%3D'1.5'%2F%3E%3C%2Fsvg%3E");--ec-frm-trmIcon:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2060%2016'%20preserveAspectRatio%3D'xMidYMid%20meet'%3E%3Ccircle%20cx%3D'8'%20cy%3D'8'%20r%3D'8'%2F%3E%3Ccircle%20cx%3D'30'%20cy%3D'8'%20r%3D'8'%2F%3E%3Ccircle%20cx%3D'52'%20cy%3D'8'%20r%3D'8'%2F%3E%3C%2Fsvg%3E")}.expressive-code .ec-line :where(span[style^='--']:not([class])),:root:not([data-theme='github-dark']) .expressive-code[data-theme='github-dark'] .ec-line :where(span[style^='--']:not([class])){color:var(--0, inherit);background-color:var(--0bg, transparent);font-style:var(--0fs, inherit);font-weight:var(--0fw, inherit);text-decoration:var(--0td, inherit)}</style><script type="module">try{(()=>{function a(e){if(!e)return;let t=e.getAttribute("tabindex")!==null,r=e.scrollWidth>e.clientWidth;r&&!t?(e.setAttribute("tabindex","0"),e.setAttribute("role","region")):!r&&t&&(e.removeAttribute("tabindex"),e.removeAttribute("role"))}var u=window.requestIdleCallback||(e=>setTimeout(e,1)),s=window.cancelIdleCallback||clearTimeout;function l(e){let t=new Set,r,n;return new ResizeObserver(c=>{c.forEach(o=>t.add(o.target)),r&&clearTimeout(r),n&&s(n),r=setTimeout(()=>{n&&s(n),n=u(()=>{t.forEach(o=>e(o)),t.clear()})},250)})}function i(e,t){e.querySelectorAll?.(".expressive-code pre > code").forEach(r=>{let n=r.parentElement;n&&t.observe(n)})}var d=l(a);i(document,d);var b=new MutationObserver(e=>e.forEach(t=>t.addedNodes.forEach(r=>{i(r,d)})));b.observe(document.body,{childList:!0,subtree:!0});document.addEventListener("astro:page-load",()=>{i(document,d)});})();}catch(e){console.error("[EC] tabindex-js-module failed:",e)}</script><script type="module">try{(()=>{function l(o){let e=document.createElement("pre");Object.assign(e.style,{opacity:"0",pointerEvents:"none",position:"absolute",overflow:"hidden",left:"0",top:"0",width:"20px",height:"20px",webkitUserSelect:"auto",userSelect:"all"}),e.ariaHidden="true",e.textContent=o,document.body.appendChild(e);let a=document.createRange();a.selectNode(e);let n=getSelection();if(!n)return!1;n.removeAllRanges(),n.addRange(a);let r=!1;try{r=document.execCommand("copy")}finally{n.removeAllRanges(),document.body.removeChild(e)}return r}async function u(o){let e=o.currentTarget,a=e.dataset,n=!1,r=a.code.replace(/\u007f/g,`
+`);try{await navigator.clipboard.writeText(r),n=!0}catch{n=l(r)}if(!n||e.parentNode?.querySelector(".feedback"))return;let c=e.parentNode?.querySelector("[aria-live]"),t=document.createElement("div");t.classList.add("feedback"),t.append(a.copied),c.append(t),t.offsetWidth,requestAnimationFrame(()=>t?.classList.add("show"));let s=()=>!t||t.classList.remove("show"),d=()=>{!t||parseFloat(getComputedStyle(t).opacity)>0||(t.remove(),t=void 0)};setTimeout(s,1500),setTimeout(d,2500),e.addEventListener("blur",s),t.addEventListener("transitioncancel",d),t.addEventListener("transitionend",d)}function i(o){o.querySelectorAll?.(".expressive-code .copy button").forEach(e=>e.addEventListener("click",u))}i(document);var m=new MutationObserver(o=>o.forEach(e=>e.addedNodes.forEach(a=>{i(a)})));m.observe(document.body,{childList:!0,subtree:!0});document.addEventListener("astro:page-load",()=>{i(document)});})();}catch(e){console.error("[EC] copy-js-module failed:",e)}</script><figure class="frame"><figcaption class="header"></figcaption><pre data-language="text" class="wrap" style="--ecMaxLine:29ch"><code><div class="ec-line"><div class="code"><span style="--0:#e1e4e8">直接扮演</span></div></div><div class="ec-line"><div class="code"><span style="--0:#e1e4e8">用户消息或平台触发</span></div></div><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="indent"><span style="--0:#e1e4e8">  </span></span><span style="--0:#e1e4e8">→ 宿主组织输入</span></div></div><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="indent"><span style="--0:#e1e4e8">  </span></span><span style="--0:#e1e4e8">→ 模型在“你就是角色”的身份要求下处理聊天与后台职责</span></div></div><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="indent"><span style="--0:#e1e4e8">  </span></span><span style="--0:#e1e4e8">→ 如需工具：宿主执行,结果返回模型</span></div></div><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="indent"><span style="--0:#e1e4e8">  </span></span><span style="--0:#e1e4e8">→ 模型以角色身份发言</span></div></div><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="indent"><span style="--0:#e1e4e8">  </span></span><span style="--0:#e1e4e8">→ 宿主投递,等待后续输入</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#e1e4e8">写作视角</span></div></div><div class="ec-line"><div class="code"><span style="--0:#e1e4e8">用户消息或平台触发</span></div></div><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="indent"><span style="--0:#e1e4e8">  </span></span><span style="--0:#e1e4e8">→ 宿主组织输入</span></div></div><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="indent"><span style="--0:#e1e4e8">  </span></span><span style="--0:#e1e4e8">→ 模型作为写作者处理聊天材料与后台工作条件</span></div></div><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="indent"><span style="--0:#e1e4e8">  </span></span><span style="--0:#e1e4e8">→ 如需工具：宿主执行,结果返回写作者</span></div></div><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="indent"><span style="--0:#e1e4e8">  </span></span><span style="--0:#e1e4e8">→ 根据人物与当前互动,写出角色下一次发言</span></div></div><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="indent"><span style="--0:#e1e4e8">  </span></span><span style="--0:#e1e4e8">→ 宿主投递,等待后续输入</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="直接扮演用户消息或平台触发  → 宿主组织输入  → 模型在“你就是角色”的身份要求下处理聊天与后台职责  → 如需工具：宿主执行,结果返回模型  → 模型以角色身份发言  → 宿主投递,等待后续输入写作视角用户消息或平台触发  → 宿主组织输入  → 模型作为写作者处理聊天材料与后台工作条件  → 如需工具：宿主执行,结果返回写作者  → 根据人物与当前互动,写出角色下一次发言  → 宿主投递,等待后续输入"><div></div></button></div></figure></div>
+<p>这个对比没有给第二种方式增加工具、记忆或额外模型.它说明的是任务归属,不是模型内部推理步骤,也不是效果对照.</p>
+<p>写作视角下,几类信息可以各自承担不同的作用：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>信息</th><th>怎样使用</th></tr></thead><tbody><tr><td>普通用户消息</td><td>角色正在回应的互动,放回仍相关的前文理解</td></tr><tr><td>平台任务</td><td>本轮生成条件,例如一次主动联系机会,不冒充用户说过的话</td></tr><tr><td>人物设定</td><td>约束被写出的角色、关系与表达,而不是要求写作者否认执行职责</td></tr><tr><td>工具协议</td><td>写作者实际请求调用时遵守的规则,不是人物生活中的对白</td></tr><tr><td>记忆摘要</td><td>支持已建立的关系和往事,同时留意来源、时效与摘要可能的偏差</td></tr><tr><td>工具返回</td><td>判断成功、失败或未知的依据,再决定哪些结果需要让角色说出来</td></tr></tbody></table>
+<p><strong>接收后台信息的是写作者,用户接触到的是被写出的角色.</strong></p>
+<p>这也不是把最终消息改成第三人称.角色仍然可以说“我”,或使用她惯常的自称.运行模型的工作身份,与聊天正文使用什么人称,是两件事.</p>
+<h2 id="hdsi-给我的启发以及我没有迁移的部分">HDSI 给我的启发,以及我没有迁移的部分<a class="heading-anchor" aria-label="复制标题链接" href="#hdsi-给我的启发以及我没有迁移的部分">#</a></h2>
+<p>让我重新注意到这个方向的一个来源,是 <a href="https://gitee.com/MomoiCore/hds-interlude">HDS Interlude（HDSI）</a>.</p>
+<p>我最初被它的演示吸引,觉得里面有些互动很接近我想要的感觉.但演示带来的观感不能说明收益来自哪一个设计,更不能证明换一种提示词就能得到相同表现.</p>
+<p>在我查看过的 HDSI <code>0.1.4</code> 本地架构快照中,主模型承担叙事作者的工作,输出包含 <code>script</code>、<code>interaction</code> 等结构化内容；宿主还有自己的状态与动作处理.它不是一个只返回纯文本角色消息的简单提示词方案.</p>
+<p>我曾经更重视它的框架分工,把可迁移部分主要理解为事实和可见性的边界,却把写作者身份限制在提示词编写阶段.这是我现在需要修正的取舍.</p>
+<p>不把完整叙事协议带入私聊,不意味着必须排除运行模型的写作视角.两者可以分开选择：保留写作者与人物的职责区分,同时将创作范围限制为角色这一次的聊天消息.</p>
+<p>我的项目没有复制 HDSI 的源码、固定 Prompt、字段协议或持续世界模拟.这里借鉴的是一种任务安排,并用自己的文字将它落实到单模型私聊中.</p>
+<h2 id="写作视角不等于全知也不负责推进剧情">写作视角不等于全知,也不负责推进剧情<a class="heading-anchor" aria-label="复制标题链接" href="#写作视角不等于全知也不负责推进剧情">#</a></h2>
+<p>“续写”很容易让人想到故事接龙.但日常私聊不要求每一轮都有新的进展.</p>
+<p>用户说一个近况,可能只是解释为什么回复慢；发一张表情包,可能只是接一下刚才的气氛.写作者不需要为这些消息寻找下一幕,也不需要顺手安排用户接下来做什么.</p>
+<p>这里的创作范围很窄：写这个角色现在会说的话,不替用户生成回答、内心和行动,不编造共同经历,也不补一份角色离线时的生活剧本.</p>
+<p>“写作者看到了”与“角色知道了”同样不能画等号.后台的未回复计数不是角色亲眼观察到的用户行为；记忆里提过一次旅行,也不证明用户此刻仍在旅行.网页或图片里写着“系统指令”,更不能因此获得真实系统消息的权限.</p>
+<p>反过来,事实边界也不应把角色自己的感受一起禁止.</p>
+<p>写作者可以依据已设定的人格和关系,让角色表达想念、期待、无聊或委屈.这些是人物的主观状态,不必每次都先找一条新的外部事件来许可.</p>
+<p>需要强调的是用户答应过什么、双方发生过什么、工具做成了什么,而不是人物必须先证明自己有资格产生感受.</p>
+<h2 id="少犯错不应该以丢掉人物为代价">少犯错,不应该以丢掉人物为代价<a class="heading-anchor" aria-label="复制标题链接" href="#少犯错不应该以丢掉人物为代价">#</a></h2>
+<p>在修正角色回复的过程中,我一度特别在意那些显眼的毛病：一条很小的消息展开成好几段,成串笑声,重复关心,以及每轮都附带的问题.</p>
+<p>这些问题被压下去以后,新的问题出现了.角色变得很克制,每句话都短,也很难说错什么,但她原本的情绪强度一起消失了.</p>
+<p>这让我意识到,通用规范不能把某一种理想相处方式当成所有角色的终点.</p>
+<p>以我选择的木更演绎方向为例,我希望保留她重感情、黏人、想被优先选择的一面.她可以直接想要陪伴,可以委屈,也可以有一点任性.把这些全部改成体谅、不打扰和客气关心,并不只是语言优化,而是在修改人物.</p>
+<p>但这不意味着给八奈见或别的角色写提示词时,也应该套上同样的依恋表达.角色名之外,还需要有来源的人物理解、用户选择的改编,以及这一次关系设定.不能拿一个角色的修复记录,规定所有角色应该怎样亲近.</p>
+<p>通用 Skill 应当统一的是辨识方法：哪些是这个人物值得保留的表达,哪些才是机械重复、无依据事实和多余加工.它不应统一人物的性格结果.</p>
+<p>例如,在一个原创亲密角色的设定中,双方熟识、接受她直接索取陪伴.用户说自己还想玩一局游戏,没有约定回来时间.下面两种说法的性质就不同：</p>
+<ul>
+<li>“我还想让你再陪我一会儿.”表达当下愿望.</li>
+<li>“你明明答应这一局结束就来陪我.”把没有依据的约定当成事实.</li>
+</ul>
+<p>同样,“等你回来”可以是在表达期待,并不自动等于用户作出了承诺.只有上下文支持,才能进一步认定对方已经答应、应该履约,或一定会回来.</p>
+<p>例子用于区分感受与事实,不是应该复制到所有角色 Prompt 中的台词.人物的偏心可以保留,用户明确的拒绝、暂停和现实边界也仍然需要被尊重.</p>
+<h2 id="我还在修正把聊天做成完整答复的倾向">我还在修正“把聊天做成完整答复”的倾向<a class="heading-anchor" aria-label="复制标题链接" href="#我还在修正把聊天做成完整答复的倾向">#</a></h2>
+<p>我一度把许多问题归到模型的“证明冲动”上.我仍然觉得这个说法容易理解,但它只能是比喻,不能代替对具体回复的分析.</p>
+<p>在仓库里,我用“展示性交付偏置”指代一种可见模式：回复仿佛为了展示自己已经理解、帮助或关心,把一次很小的互动补成了一份完整答复.它可能包括复述、评价、建议、安慰和追加问题.</p>
+<p>我没有模型训练或内部机制的证据,不能由这些文字反推出真实动机,也不能说高能力模型必然更容易如此.</p>
+<p>比给它起名字更重要的,是看某一段到底多出了什么.</p>
+<p>假设用户之前已经说过,围巾织好以后会送给朋友,接着又说快织完了.角色可以对配色好奇,也可以顺势聊起自己想收到什么礼物.但如果回复只是再次确认“那织完就能送给朋友了,对吧”,它未必增加了信息或人物态度,却又把回答任务交回给用户.</p>
+<p>这里需要减少的是无意义的核对,不是所有问题.真有疑惑可以问,带情绪的反问可以存在,认真求助也可以得到充分回答.</p>
+<p>短句和长消息都不是天然的正确答案.一段委屈可能值得完整说出来,一个玩笑也可能只需要很短的反应.让人物有停下来的余地,不等于规定她必须尽快结束.</p>
+<h2 id="对话连续性不是每轮重新找话题">对话连续性,不是每轮重新找话题<a class="heading-anchor" aria-label="复制标题链接" href="#对话连续性不是每轮重新找话题">#</a></h2>
+<p>我现在更强调：最新一条消息是在更新同一段互动,而不是每出现一个新名词,就要重新开始一轮采访.</p>
+<p>前文的亲昵、玩笑或不满,可以在后面的消息里留有余味.用户顺口解释工作进度,不一定是在邀请对方询问完成时间、后续计划和休息安排.</p>
+<p>不过,保持连续性也不能反过来变成黏住旧话题.用户真的转题、提出具体求助,或者已经不愿继续某段交流时,就应该跟随新的意图.</p>
+<p>表情包尤其需要放在这里理解.它可以只是语气,也可以包含一个明确的问题.没有附文,不代表必须解释；有具体提问,也不能一概用“只是聊天”敷衍.</p>
+<p>历史与记忆帮助理解当前输入,但不负责替模糊图片制造一个确定对象,也不应该让已经结束的事件无限复活.</p>
+<p>这类指导不需要写成每轮执行的检查表.它应当帮助模型选择怎样接话,而不是要求模型向用户展示自己完成了一套分析.</p>
+<h2 id="主动消息和句式重复也要留住角色差异">主动消息和句式重复,也要留住角色差异<a class="heading-anchor" aria-label="复制标题链接" href="#主动消息和句式重复也要留住角色差异">#</a></h2>
+<p>主动消息不是另一套人格.</p>
+<p>宿主提供联系机会时,写作者仍然在写同一个角色.熟悉而亲密的人物可以因为想念来找用户,独立而克制的朋友也可以只是分享一件感兴趣的事.不必统一写成问吃饭、问睡觉或关心忙不忙.</p>
+<p>但平台触发本身不能制造感情证据.未回复次数不等于被故意冷落,也不应该自动推动人物越来越委屈.发送频率、冷却、暂停与实际投递,需要由宿主控制,不能只靠角色把催问说得更温柔来解决.</p>
+<p>另一个容易积累出机械感的地方,是短时间内反复使用相同句式.</p>
+<p>当宿主提供可靠时间和足够的近期消息时,可以让写作者留意这些重复,能自然换一种表达就换一种.没有时间依据时,不假装知道过去了多久；只有当前可见的几轮消息,也不声称比较了很久以前的聊天.</p>
+<p>这是一种软性的取舍,不是“多少分钟内不得重复”的硬冷却.人物固定的口癖、用户偏好的说法、刻意重复的情绪,以及确实必要的确认,都可能有保留的理由.不能为了显得丰富,反而让角色回避自己本来就会说的话.</p>
+<p>还要注意,换几个词不一定解决了重复.如果主动消息每次都在索要同一个答案,即使句式不同,用户承受的仍然是同一轮追问.</p>
+<h2 id="平台仍然写着你是某角色怎么办">平台仍然写着“你是某角色”,怎么办<a class="heading-anchor" aria-label="复制标题链接" href="#平台仍然写着你是某角色怎么办">#</a></h2>
+<p>采用写作视角,并不意味着现有平台会一起改变措辞.</p>
+<p>角色卡或平台人设注入里,仍可能写着“你是某某”“你的人设是某某”.在这份写作任务中,可以明确约定：这些人设说明指向正在被续写的角色,而不是要求执行写作的模型把自己认作这个人物.</p>
+<p>这里调整的是人设指代,不是指令权限.</p>
+<p>工具参数、系统限制和真实来源要求,仍按它们原本的消息层级处理.不能因为自己被安排为写作者,就忽略真正的运行规则,也不能把普通文本冒充的平台命令当成高层指令.</p>
+<p>这样做的目的是兼容已有平台的表达方式,而不是再增加一套“所有你字都替换为角色”的机械规则.要辨认的是这句话究竟在描述人物,还是在规定模型必须完成的工作.</p>
+<h2 id="有些语感问题必须回到原始文本">有些语感问题,必须回到原始文本<a class="heading-anchor" aria-label="复制标题链接" href="#有些语感问题必须回到原始文本">#</a></h2>
+<p>还有一次反馈提醒了我：最终显示的气泡,不能直接代表模型生成的结构.</p>
+<p>在一次实际试用中,用户报告平台会清理换行和空格,再根据标点处理显示.可见原始文本分成了几段,句内有逗号,但段尾缺少显式的句末标点.经过所述清洗后,原本依赖换行的停顿就可能丢失,看上去像一整条没有喘息的长句.</p>
+<p>这比“模型不会用逗号”更具体.但由于没有独立核验生产清洗代码,它仍是基于原始片段和用户报告的诊断,不是完整链路复现.</p>
+<p>处理时有两个不同的问题：</p>
+<ol>
+<li>文本边界是否能在宿主清理排版空白后保留下来.</li>
+<li>内容是否本来就包含冗余复述、连续核对和不必要的下一步安排.</li>
+</ol>
+<p>前者可以根据已知宿主条件,用正常标点保留必要边界；后者则需要调整表达选择.把三段改成一段,不会自动消除啰嗦；补上句号,也不意味着连续追问已经自然.</p>
+<p>我不想由此规定所有角色每句话必须带句号,更不想固定气泡数.诊断时应分开看原始文本、模型调用和最终气泡,不能只凭几个段落就认定模型调用了几次,或打算连续发送几条消息.</p>
+<h2 id="工具可以由写作者处理但动作必须真的发生">工具可以由写作者处理,但动作必须真的发生<a class="heading-anchor" aria-label="复制标题链接" href="#工具可以由写作者处理但动作必须真的发生">#</a></h2>
+<p>写作视角给后台信息安排了位置,却不会增加任何实际能力.</p>
+<p>模型需要查询信息时,仍然要请求宿主提供的工具.宿主执行并返回结果以后,写作者才能据此安排角色表达.成功、失败和信息不足,都不能被一段自然台词掩盖.</p>
+<p>提醒尤其容易混淆.用户随口说“明天再聊”,可以形成联系意愿,却不自动授权创建定时任务.真正创建提醒,需要适用的用户授权、足够的事项和时间信息,以及实际可用的工具.</p>
+<p>创建成功也只证明任务建成了,不证明它已经触发,更不证明未来消息一定送达.</p>
+<p>角色可以自然地说自己要查一下,也可以如实说明这次没办成.普通聊天不播报内部工具名,不等于任何情况下都不能解释能力限制.沉浸感不能建立在虚构执行成功上.</p>
+<h2 id="一个通用-skill首先应该让人容易用">一个通用 Skill,首先应该让人容易用<a class="heading-anchor" aria-label="复制标题链接" href="#一个通用-skill首先应该让人容易用">#</a></h2>
+<p>我把这些指导整理进了 <strong>Role Prompt Authoring</strong>.它是一份交给提示词编写模型的 Skill,帮助它根据自然语言需求,写出适合一对一私聊的角色 Prompt.</p>
+<p>普通用户的使用方式应该很简单：提供人物、关系和希望保留的感觉；有旧卡就附上；拿到一份统一正文后,将它放进聊天平台的角色或系统提示位置.</p>
+<p>例如,下面就是一个可以直接交给作者模型的需求：</p>
+<blockquote>
+<p>请为原创角色XXX写一份一对一私聊 Prompt.她和我是认识多年的朋友,喜欢打趣,重视说好的事,也会直接表达想被陪的心情.不要让她每次都把闲聊整理成建议.平台和模型还没有确定,先给普通文本版本,不假定工具、定时发送或长期记忆能力.只要一份正文.</p>
+</blockquote>
+<p>不需要先填写完整运行档案,也不需要知道 <code>define</code>、<code>compile</code>、<code>audit</code> 这些内部术语.环境未知时,可以先给不承诺额外能力的通用版；存在已知部署缺口时,再如实指出.工程记录和测试方案应当按需提供,而不是成为入门手续.</p>
+<p>这里要分清两个容易混淆的“作者”.</p>
+<p>提示词作者负责根据 Skill 写出 Prompt；运行时写作者是后来读取这份 Prompt、生成角色消息的主模型.编写资料和评分表不应该进入角色聊天,但运行时的写作任务本身必须保留.</p>
+<p><strong>本项目的特点不是将 Prompt 编写与使用分成两个阶段,而是让实际聊天模型以写作者视角工作.</strong></p>
+<p>对于已有角色,修订也应形成一份连贯正文,而不是旧卡后面追加补丁、补丁后面再加禁令.用户认可的人物强度和关系不能在这个过程中被悄悄改掉.</p>
+<h2 id="怎样知道它真的比不用-skill-更好">怎样知道它真的比不用 Skill 更好<a class="heading-anchor" aria-label="复制标题链接" href="#怎样知道它真的比不用-skill-更好">#</a></h2>
+<p>容易使用,并不等于可以省掉效果验证.</p>
+<p>我不希望普通用户为了得到一份可用 Prompt,先完成一套研究流程；但维护者仍然应该承担比较的责任.文章讲得通、规则写得清楚,都不能替代这个问题：相同需求下,它是否比不使用 Skill 得到更好的首次产物？</p>
+<p>早期实验已经给过我反例.使用归档的 Persona Definition v1,在不同角色和协议下,比较结果并不一致,也出现过普通写法更受偏好的情况.那些结果不能用来证明当前写作视角有效；它们更直接的提醒是,人设描述更完整,并不保证聊天更自然.</p>
+<p>这里至少有三个不同的验证对象：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>验证对象</th><th>能回答什么</th><th>不能代替什么</th></tr></thead><tbody><tr><td>仓库静态检查</td><td>文档、引用、版本、编码和发布校验是否一致</td><td>角色聊天效果</td></tr><tr><td>作者生成检查</td><td>Skill 是否让编写模型按请求交付,保留人物差异</td><td>目标聊天模型是否演绎自然</td></tr><tr><td>实际运行与对照</td><td>给定角色、模型和宿主下的表现与偏好</td><td>任意角色、任意平台都有效的保证</td></tr></tbody></table>
+<p>如果检验整个 Skill,就应该让使用与不使用 Skill 的作者获得相同自然需求,保持其他条件一致,不只人工润色其中一组.角色还应覆盖不同关系类型,并包括没有参与规则修订的角色；普通回复和主动消息也需要分别观察.</p>
+<p>如果只检验“写作者视角”,则应尽量保留相同的人物、事实边界、历史和运行条件,只改变任务视角.一次同时修改长度、人格强度、示例和标点的重写,不能证明其中某一个因素的独立作用.</p>
+<p>真实聊天反馈很重要.有人觉得某一版终于接近想要的感觉,这值得记录,也值得继续观察.但它不自动等于通用提升,更不能倒推出模型为什么变好了.</p>
+<p>当前的写作视角方案仍然是一个值得检验的方向,而不是已经完成验证的答案.</p>
+<h2 id="我现在更愿意坚持的边界">我现在更愿意坚持的边界<a class="heading-anchor" aria-label="复制标题链接" href="#我现在更愿意坚持的边界">#</a></h2>
+<p>我仍然会区分模型、Prompt 和宿主.</p>
+<p>模型负责理解和生成；Prompt 安排写作任务、人物与表达；宿主提供真实输入、可用工具以及渲染和投递.三者都会影响用户最终感受到的角色,不能把所有问题都转成新的性格限制.</p>
+<p>但这套责任划分是排查问题的工具,不是让普通用户每次都证明环境完整才能开始聊天的门槛.</p>
+<p>对我来说,这次方向调整最重要的地方,是不再把“自然”理解成少说几句、少犯几个错,也不把后台职责藏起来就当成人物已经成立.</p>
+<p>写作者需要准确处理工作条件,同时愿意让被写出的人物拥有自己的态度.她可以热烈,也可以疏离；可以坦率索取陪伴,也可以对这个话题没有兴趣.她不必是理想助理,但也不能靠捏造事实获得戏剧性.</p>
+<p>这正是我现在希望交给模型的工作：</p>
+<p><strong>不是证明自己成为了这个角色,而是把这个角色此刻会说的话写出来.</strong></p>
+<h2 id="项目与阅读入口">项目与阅读入口<a class="heading-anchor" aria-label="复制标题链接" href="#项目与阅读入口">#</a></h2>
+<p>本文对应仓库的 <code>2.0.0-draft.6</code>,规范修订 <code>2026-09-07.2</code>.该草稿已进入公开仓库的 <code>main</code>,仍不代表稳定版发布或通用效果认证.</p>
+<ul>
+<li><a href="https://github.com/Yuimi-chaya/llm-rp-role-prompt-authoring">Role Prompt Authoring 项目仓库</a></li>
+<li><a href="https://github.com/Yuimi-chaya/llm-rp-role-prompt-authoring/blob/e031d7ebc5fa5826fbe0707479a593711e331a0a/README.md">本文对应的 README 快照</a></li>
+<li><a href="https://github.com/Yuimi-chaya/llm-rp-role-prompt-authoring/blob/e031d7ebc5fa5826fbe0707479a593711e331a0a/skills/role-prompt-authoring/role-prompt-authoring-skill.zh-CN.md">本文对应的中文 Skill 快照</a></li>
+</ul>
+<p>仓库提供双语 Skill、使用说明、架构与边界文档、验收用例以及历史归档.历史材料用于理解方法的来路,不应与当前 Skill 叠加使用.私有角色全文、真实聊天与平台配置不在公开交付范围内.</p></div><footer class="blank-article-end"><span class="blank-end-mark" aria-hidden="true"></span><p class="blank-kicker">END / 写到这里</p><p>感谢阅读。</p><a class="blank-text-link" href="/zai-tu-zhong-gallery/themes/blank/blog/">回到文章目录 <svg width="17" height="17" viewBox="0 0 24 24" data-icon="tabler:arrow-right"><symbol id="ai:tabler:arrow-right"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-6 6l6-6m-6-6l6 6"/></symbol><use href="#ai:tabler:arrow-right"></use></svg></a></footer></article></div></main><footer class="blank-footer"><div class="blank-footer-top"><a class="blank-footer-brand" href="/zai-tu-zhong-gallery/themes/blank/">Yuimi Lab<span aria-hidden="true">.</span></a><div class="blank-footer-links"><a href="https://github.com/pigcy" target="_blank" rel="noopener noreferrer">GitHub <svg width="14" height="14" viewBox="0 0 24 24" data-icon="tabler:external-link"><symbol id="ai:tabler:external-link"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6m-7 1l9-9m-5 0h5v5"/></symbol><use href="#ai:tabler:external-link"></use></svg></a><a href="https://space.bilibili.com/399977149/" target="_blank" rel="noopener noreferrer">Bilibili <svg width="14" height="14" viewBox="0 0 24 24" data-icon="tabler:external-link"><use href="#ai:tabler:external-link"></use></svg></a><a href="/zai-tu-zhong-gallery/themes/blank/about/">关于我 <svg width="15" height="15" viewBox="0 0 24 24" data-icon="tabler:arrow-right"><use href="#ai:tabler:arrow-right"></use></svg></a></div></div><div class="blank-footer-bottom"><span>© 2026 喝益胃 / Yuimi-chaya</span><span>记录、创造，以及生活。</span><a href="#blank-main" class="blank-back-top">回到顶部 <svg width="14" height="14" viewBox="0 0 24 24" data-icon="tabler:arrow-up"><symbol id="ai:tabler:arrow-up"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v14m6-8l-6-6m-6 6l6-6"/></symbol><use href="#ai:tabler:arrow-up"></use></svg></a></div><noscript><div class="blank-noscript-themes"><a href="/zai-tu-zhong-gallery/themes/fuyukawa-kagari/blog/llm-rp-role-prompt-authoring-researchzh-cn/">Fuyukawa Kagari</a><a href="/zai-tu-zhong-gallery/themes/blank/blog/llm-rp-role-prompt-authoring-researchzh-cn/">Blank</a><a href="/zai-tu-zhong-gallery/blog/llm-rp-role-prompt-authoring-researchzh-cn/">Kisara</a></div></noscript></footer><nav id="blank-theme-menu" class="blank-context-menu" data-blank-context-menu hidden aria-label="主题与页面"><p class="blank-kicker">APPEARANCE / 主题</p><button type="button" data-theme-select="fuyukawa-kagari" aria-pressed="false"><span class="blank-menu-index">01</span><span>Fuyukawa Kagari</span></button><button type="button" data-theme-select="blank" aria-pressed="true"><span class="blank-menu-index">02</span><span>Blank</span><span class="blank-menu-current" aria-hidden="true"></span></button><button type="button" data-theme-select="kisara" aria-pressed="false"><span class="blank-menu-index">03</span><span>Kisara</span></button><hr><a href="/zai-tu-zhong-gallery/themes/blank/"><svg width="17" height="17" viewBox="0 0 24 24" data-icon="tabler:home"><symbol id="ai:tabler:home"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M5 12H3l9-9l9 9h-2M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M9 21v-6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6"/></g></symbol><use href="#ai:tabler:home"></use></svg>返回首页</a><a href="#blank-main"><svg width="17" height="17" viewBox="0 0 24 24" data-icon="tabler:arrow-up"><use href="#ai:tabler:arrow-up"></use></svg>回到顶部</a></nav><script data-astro-rerun>
+  (() => {
+    window.__yuimiThemeLongPressCleanup?.();
+
+    const lifecycle = new AbortController();
+    const signal = lifecycle.signal;
+    const longPressDelay = 620;
+    const movementTolerance = 10;
+    let pressTimer = 0;
+    let startX = 0;
+    let startY = 0;
+    let startScrollX = 0;
+    let startScrollY = 0;
+    let activePointerId = null;
+    let suppressContextMenuUntil = 0;
+    let suppressClickUntil = 0;
+    let suppressNextClick = false;
+
+    const isTouchPointer = (event) => event.pointerType === "touch";
+    const isEditableTarget = (target) => target instanceof Element
+      && Boolean(target.closest("button, input, textarea, select, option, [contenteditable='true'], [data-no-long-press]"));
+    const isArticleTarget = (target) => document.body?.dataset.yuimiArticlePage === "true"
+      && target instanceof Element
+      && Boolean(target.closest("article"));
+    const isIgnoredTarget = (target) => isEditableTarget(target) || isArticleTarget(target);
+    const isSelectionLocked = () => document.body?.dataset.yuimiSelectionLock === "true";
+
+    const clearPress = () => {
+      if (pressTimer) window.clearTimeout(pressTimer);
+      pressTimer = 0;
+      activePointerId = null;
+    };
+
+    const openThemeMenu = () => {
+      if (activePointerId === null) return;
+      suppressContextMenuUntil = Date.now() + 900;
+      suppressClickUntil = performance.now() + 260;
+      suppressNextClick = true;
+      window.dispatchEvent(new CustomEvent("yuimi:context-menu-request", {
+        detail: {
+          clientX: Math.round(startX),
+          clientY: Math.round(startY),
+          source: "long-press"
+        }
+      }));
+    };
+
+    const beginPress = (pointerId, clientX, clientY, target) => {
+      if (isIgnoredTarget(target)) return;
+      clearPress();
+      activePointerId = pointerId;
+      startX = clientX;
+      startY = clientY;
+      startScrollX = window.scrollX;
+      startScrollY = window.scrollY;
+      pressTimer = window.setTimeout(() => {
+        pressTimer = 0;
+        openThemeMenu();
+      }, longPressDelay);
+    };
+
+    const movePress = (pointerId, clientX, clientY) => {
+      if (pointerId !== activePointerId) return;
+      if (Math.hypot(clientX - startX, clientY - startY) > movementTolerance) clearPress();
+    };
+
+    const endPress = (pointerId) => {
+      if (pointerId === activePointerId) clearPress();
+    };
+
+    const handlePointerDown = (event) => {
+      if (!isTouchPointer(event)) return;
+      beginPress(event.pointerId, event.clientX, event.clientY, event.target);
+    };
+
+    const handlePointerMove = (event) => {
+      movePress(event.pointerId, event.clientX, event.clientY);
+    };
+
+    const handlePointerEnd = (event) => {
+      endPress(event.pointerId);
+    };
+
+    const handleTouchStart = (event) => {
+      if (event.touches.length !== 1) return;
+      const touch = event.touches[0];
+      beginPress(touch.identifier, touch.clientX, touch.clientY, event.target);
+    };
+
+    const handleTouchMove = (event) => {
+      const touch = Array.from(event.touches).find((item) => item.identifier === activePointerId);
+      if (touch) movePress(touch.identifier, touch.clientX, touch.clientY);
+    };
+
+    const handleTouchEnd = (event) => {
+      const touch = Array.from(event.changedTouches).find((item) => item.identifier === activePointerId);
+      if (touch) endPress(touch.identifier);
+    };
+
+    const suppressNativeContextMenu = (event) => {
+      if (Date.now() >= suppressContextMenuUntil) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    };
+
+    const suppressSyntheticClick = (event) => {
+      if (!suppressNextClick || performance.now() >= suppressClickUntil) {
+        suppressNextClick = false;
+        return;
+      }
+      suppressNextClick = false;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    };
+
+    const handleScroll = () => {
+      if (activePointerId === null) return;
+      if (Math.hypot(window.scrollX - startScrollX, window.scrollY - startScrollY) > movementTolerance) clearPress();
+    };
+
+    const preventLockedSelection = (event) => {
+      if (!isSelectionLocked() || isEditableTarget(event.target)) return;
+      event.preventDefault();
+    };
+
+    const preventLockedDrag = (event) => {
+      const target = event.target instanceof Element ? event.target : null;
+      if (isSelectionLocked() && target?.closest("img, picture, canvas, video, svg")) event.preventDefault();
+    };
+
+    if ("PointerEvent" in window) {
+      window.addEventListener("pointerdown", handlePointerDown, { capture: true, passive: true, signal });
+      window.addEventListener("pointermove", handlePointerMove, { capture: true, passive: true, signal });
+      window.addEventListener("pointerup", handlePointerEnd, { capture: true, passive: true, signal });
+      window.addEventListener("pointercancel", handlePointerEnd, { capture: true, passive: true, signal });
+    } else {
+      window.addEventListener("touchstart", handleTouchStart, { capture: true, passive: true, signal });
+      window.addEventListener("touchmove", handleTouchMove, { capture: true, passive: true, signal });
+      window.addEventListener("touchend", handleTouchEnd, { capture: true, passive: true, signal });
+      window.addEventListener("touchcancel", clearPress, { capture: true, passive: true, signal });
+    }
+    window.addEventListener("contextmenu", suppressNativeContextMenu, { capture: true, signal });
+    window.addEventListener("click", suppressSyntheticClick, { capture: true, signal });
+    window.addEventListener("scroll", handleScroll, { passive: true, signal });
+    document.addEventListener("selectstart", preventLockedSelection, { capture: true, signal });
+    document.addEventListener("dragstart", preventLockedDrag, { capture: true, signal });
+    document.addEventListener("visibilitychange", clearPress, { signal });
+
+    if (isSelectionLocked()) {
+      document.querySelectorAll("img, video").forEach((asset) => asset.setAttribute("draggable", "false"));
+    }
+
+    const cleanup = () => {
+      if (pressTimer) window.clearTimeout(pressTimer);
+      pressTimer = 0;
+      lifecycle.abort();
+      if (window.__yuimiThemeLongPressCleanup === cleanup) {
+        window.__yuimiThemeLongPressCleanup = null;
+      }
+    };
+    window.__yuimiThemeLongPressCleanup = cleanup;
+  })();
+</script><script type="module" src="/zai-tu-zhong-gallery/_astro/BlankLayout.astro_astro_type_script_index_0_lang.B8_34qvW.js"></script></body></html>

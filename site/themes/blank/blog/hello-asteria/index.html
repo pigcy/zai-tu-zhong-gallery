@@ -1,0 +1,391 @@
+<!DOCTYPE html><html data-pages-base="/zai-tu-zhong-gallery" lang="zh-CN" data-theme="blank"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><script data-astro-rerun>
+  (() => {
+    window.__yuimiPerformanceProfileCleanup?.();
+
+    const lifecycle = new AbortController();
+    const root = document.documentElement;
+    const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    let resizeTimer = 0;
+
+    const applyProfile = () => {
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const coarsePointer = window.matchMedia("(pointer: coarse)").matches;
+      const compactViewport = window.matchMedia("(max-width: 820px)").matches;
+      const mobile = coarsePointer || compactViewport;
+      const memory = Number(navigator.deviceMemory) || 0;
+      const cores = Number(navigator.hardwareConcurrency) || 0;
+      const effectiveType = String(connection?.effectiveType || "").toLowerCase();
+      const constrainedNetwork = Boolean(connection?.saveData) || /(^|-)2g$/.test(effectiveType);
+      const constrainedDevice = mobile && ((memory > 0 && memory <= 2) || (cores > 0 && cores <= 2));
+      const profile = reducedMotion || constrainedNetwork || constrainedDevice
+        ? "lite"
+        : mobile
+          ? "mobile"
+          : "full";
+
+      root.dataset.yuimiPerformance = profile;
+      root.dataset.yuimiPointer = coarsePointer ? "coarse" : "fine";
+    };
+
+    const applyVisibility = () => {
+      root.dataset.yuimiVisibility = document.visibilityState;
+    };
+
+    const scheduleProfileRefresh = () => {
+      if (resizeTimer) window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        resizeTimer = 0;
+        applyProfile();
+      }, 180);
+    };
+
+    applyProfile();
+    applyVisibility();
+    window.addEventListener("resize", scheduleProfileRefresh, { passive: true, signal: lifecycle.signal });
+    window.addEventListener("orientationchange", scheduleProfileRefresh, { passive: true, signal: lifecycle.signal });
+    document.addEventListener("visibilitychange", applyVisibility, { signal: lifecycle.signal });
+    connection?.addEventListener?.("change", applyProfile, { signal: lifecycle.signal });
+
+    const cleanup = () => {
+      if (resizeTimer) window.clearTimeout(resizeTimer);
+      resizeTimer = 0;
+      lifecycle.abort();
+      if (window.__yuimiPerformanceProfileCleanup === cleanup) {
+        window.__yuimiPerformanceProfileCleanup = null;
+      }
+    };
+    window.__yuimiPerformanceProfileCleanup = cleanup;
+  })();
+</script><meta name="description" content="从旧 Hexo 迁移到 Astro,把个人站点重新定义为技术与兴趣的混合空间."><meta name="author" content="喝益胃 / Yuimi-chaya"><meta name="creator" content="喝益胃 / Yuimi-chaya"><meta name="publisher" content="Along the Way"><meta name="keywords" content="杨钧皓, PIGCY, Along the Way, 个人博客, 二次元, 技术开发, Astro, Blog, Restart"><meta name="application-name" content="Along the Way"><meta property="og:locale" content="zh_CN"><meta property="og:type" content="article"><meta property="og:site_name" content="Along the Way"><meta property="og:title" content="重新启动这个博客 | Yuimi Lab Blank"><meta property="og:description" content="从旧 Hexo 迁移到 Astro,把个人站点重新定义为技术与兴趣的混合空间."><meta property="og:url" content="https://yuimi-chaya.github.io/blog/hello-asteria/"><meta property="og:image" content="https://yuimi-chaya.github.io/blog-covers/cover-03.webp"><meta property="og:image:alt" content="重新启动这个博客 封面"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="重新启动这个博客 | Yuimi Lab Blank"><meta name="twitter:description" content="从旧 Hexo 迁移到 Astro,把个人站点重新定义为技术与兴趣的混合空间."><meta name="twitter:image" content="https://yuimi-chaya.github.io/blog-covers/cover-03.webp"><meta property="article:author" content="https://yuimi-chaya.github.io/about/"><meta property="article:published_time" content="2026-05-18T00:00:00.000Z"><meta property="article:modified_time" content="2026-05-18T00:00:00.000Z"><meta property="article:section" content="tech"><meta property="article:tag" content="Astro"><meta property="article:tag" content="Blog"><meta property="article:tag" content="Restart"><link rel="author" href="https://yuimi-chaya.github.io/about/"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://yuimi-chaya.github.io/#person","name":"喝益胃","alternateName":["Yuimi-chaya"],"url":"https://yuimi-chaya.github.io/about/","image":"https://yuimi-chaya.github.io/themes/kisara/assets/profile.webp","description":"二次元技术宅 / 兴趣驱动型折腾人，喜欢研究有意思的小东西，也喜欢把开发记录做得清透一点。","sameAs":["https://github.com/Yuimi-chaya","https://space.bilibili.com/494350222"]},{"@type":"WebPage","@id":"https://yuimi-chaya.github.io/blog/hello-asteria/#webpage","url":"https://yuimi-chaya.github.io/blog/hello-asteria/","name":"重新启动这个博客 | Yuimi Lab Blank","description":"从旧 Hexo 迁移到 Astro,把个人站点重新定义为技术与兴趣的混合空间.","inLanguage":"zh-CN","isPartOf":{"@id":"https://yuimi-chaya.github.io/#website"},"author":{"@id":"https://yuimi-chaya.github.io/#person"},"mainEntity":{"@id":"https://yuimi-chaya.github.io/blog/hello-asteria/#article"}},{"@type":"BlogPosting","@id":"https://yuimi-chaya.github.io/blog/hello-asteria/#article","url":"https://yuimi-chaya.github.io/blog/hello-asteria/","headline":"重新启动这个博客","description":"从旧 Hexo 迁移到 Astro,把个人站点重新定义为技术与兴趣的混合空间.","datePublished":"2026-05-18T00:00:00.000Z","dateModified":"2026-05-18T00:00:00.000Z","inLanguage":"zh-CN","articleSection":"tech","keywords":"Astro, Blog, Restart","image":"https://yuimi-chaya.github.io/blog-covers/cover-03.webp","mainEntityOfPage":{"@id":"https://yuimi-chaya.github.io/blog/hello-asteria/#webpage"},"isPartOf":{"@id":"https://yuimi-chaya.github.io/#website"},"author":{"@id":"https://yuimi-chaya.github.io/#person"},"publisher":{"@id":"https://yuimi-chaya.github.io/#person"}}]}</script><meta name="theme-color" content="#ffffff"><meta name="robots" content="noindex,follow"><link rel="canonical" href="https://yuimi-chaya.github.io/blog/hello-asteria/"><script>(function(){const config = {"currentTheme":"blank","honorPreference":true,"defaultTheme":"kisara","storageKey":"yuimi-theme-id-v2","themes":[{"id":"fuyukawa-kagari","label":"Fuyukawa Kagari","routePrefix":"/zai-tu-zhong-gallery/themes/fuyukawa-kagari"},{"id":"blank","label":"Blank","routePrefix":"/zai-tu-zhong-gallery/themes/blank"},{"id":"kisara","label":"Kisara","routePrefix":"/zai-tu-zhong-gallery/themes/kisara"}]};
+
+  (() => {
+    const themeIds = config.themes.map((theme) => theme.id);
+    const pagesBase = document.documentElement.dataset.pagesBase ?? "";
+
+    const readPreference = () => {
+      try {
+        return window.localStorage.getItem(config.storageKey);
+      } catch {
+        return null;
+      }
+    };
+
+    const writePreference = (themeId) => {
+      try {
+        window.localStorage.setItem(config.storageKey, themeId);
+      } catch {
+        // Direct themed routes still work when storage is unavailable.
+      }
+    };
+
+    const clearPreference = () => {
+      try {
+        window.localStorage.removeItem(config.storageKey);
+      } catch {
+        // Ignore unavailable storage and continue with the default theme.
+      }
+    };
+
+    const canonicalPath = (pathname) => {
+      const normalized = pathname && pathname.startsWith("/") ? pathname : `/${pathname || ""}`;
+      const prefixed = [...config.themes]
+        .filter((theme) => theme.routePrefix)
+        .sort((a, b) => b.routePrefix.length - a.routePrefix.length);
+
+      for (const theme of prefixed) {
+        if (normalized === theme.routePrefix || normalized === `${theme.routePrefix}/`) return "/";
+        if (normalized.startsWith(`${theme.routePrefix}/`)) {
+          return normalized.slice(theme.routePrefix.length) || "/";
+        }
+      }
+
+      return (pagesBase && normalized.startsWith(`${pagesBase}/`)
+        ? normalized.slice(pagesBase.length)
+        : normalized) || "/";
+    };
+
+    const pathForTheme = (themeId, pathname) => {
+      const target = config.themes.find((theme) => theme.id === themeId)
+        || config.themes.find((theme) => theme.id === config.defaultTheme);
+      const path = canonicalPath(pathname);
+      if (target?.id === config.defaultTheme && !pagesBase) return path;
+      if (!target || !target.routePrefix) return path;
+      return path === "/" ? `${target.routePrefix}/` : `${target.routePrefix}${path}`;
+    };
+
+    let storedTheme = readPreference();
+    if (storedTheme && !themeIds.includes(storedTheme)) {
+      clearPreference();
+      storedTheme = null;
+    }
+
+    const isHistoryTraversal = (() => {
+      try {
+        return window.performance.getEntriesByType("navigation")[0]?.type === "back_forward";
+      } catch {
+        return false;
+      }
+    })();
+
+    const isExplicitThemeRoute = config.currentTheme !== config.defaultTheme;
+    if (isExplicitThemeRoute) {
+      writePreference(config.currentTheme);
+    } else if (isHistoryTraversal) {
+      writePreference(config.currentTheme);
+    } else if (config.honorPreference && storedTheme && storedTheme !== config.currentTheme) {
+      const destination = pathForTheme(storedTheme, window.location.pathname)
+        + window.location.search
+        + window.location.hash;
+      window.location.replace(destination);
+      return;
+    } else if (config.honorPreference) {
+      writePreference(config.currentTheme);
+    }
+
+    document.documentElement.dataset.theme = config.currentTheme;
+    window.__yuimiTheme = {
+      current: config.currentTheme,
+      themes: config.themes,
+      pathFor: (themeId, pathname = window.location.pathname) => pathForTheme(themeId, pathname),
+      select: (themeId, pathname = window.location.pathname) => {
+        const targetTheme = themeIds.includes(themeId) ? themeId : config.defaultTheme;
+        writePreference(targetTheme);
+        if (targetTheme === config.currentTheme) return false;
+
+        const destination = pathForTheme(targetTheme, pathname)
+          + window.location.search
+          + window.location.hash;
+        window.location.assign(destination);
+        return true;
+      }
+    };
+
+    window.addEventListener("pageshow", (event) => {
+      if (!event.persisted) return;
+      writePreference(config.currentTheme);
+      document.documentElement.dataset.theme = config.currentTheme;
+      if (window.__yuimiTheme) window.__yuimiTheme.current = config.currentTheme;
+    });
+  })();
+})();</script><script>
+  (() => {
+    const renderSignal = () => {
+      const heart = [
+        "  **   ** ",
+        " **** ****",
+        "***********",
+        " ********* ",
+        "  *******  ",
+        "   *****   ",
+        "    ***    ",
+        "     *     "
+      ];
+      const key = [
+        "  .----.    ",
+        " /      \\   ",
+        "|  ()  |=====>",
+        " \\____/     ",
+        "    ||      ",
+        "====||===   ",
+        "    ||      ",
+        "    ||      "
+      ];
+      const art = heart
+        .map((line, index) => `${line.padEnd(18, " ")}${key[index]}`)
+        .join("\n");
+
+      console.log(
+        "%c" + art,
+        "color:#ff6b9d;font-family:monospace;font-size:13px;line-height:1.15;font-weight:700;"
+      );
+      console.log(
+        "%cYUIMI LAB  /  HIDDEN SIGNAL 01",
+        "color:#8fa7ff;font-family:monospace;font-size:12px;font-weight:700;letter-spacing:1px;"
+      );
+      console.log(
+        "%c♥ 记录心动，⚿ 保存好奇。你已经找到控制台里的小房间。",
+        "color:#f3b6ca;font-size:12px;"
+      );
+      console.log(
+        "%c愿每次打开网页，都能捡到一点灵感。输入 yuimiSignal() 可以再次呼出。",
+        "color:#aeb8d8;font-size:11px;"
+      );
+    };
+
+    window.yuimiSignal = renderSignal;
+    if (window.__yuimiConsoleEasterEggShown) return;
+    window.__yuimiConsoleEasterEggShown = true;
+    renderSignal();
+  })();
+</script><title>重新启动这个博客 | Yuimi Lab Blank</title><link rel="stylesheet" href="/zai-tu-zhong-gallery/_astro/blank.JRh-_G9N.css"><style>body[data-yuimi-selection-lock=true],body[data-yuimi-selection-lock=true] :where(*){-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}body[data-yuimi-selection-lock=true] :where(input,textarea,select,option,[contenteditable=true]){-webkit-touch-callout:default;-webkit-user-select:text;user-select:text}body[data-yuimi-selection-lock=true] :where(img,picture,canvas,video,svg){-webkit-user-drag:none}
+</style><script type="module" src="/zai-tu-zhong-gallery/_astro/page.BsjpKRhg.js"></script></head><body data-blank data-pagefind-ignore data-yuimi-article-page="true"><a class="blank-skip-link" href="#blank-main">跳到正文</a><header class="blank-header"><div class="blank-header-inner"><a class="blank-wordmark" href="/zai-tu-zhong-gallery/themes/blank/" aria-label="Yuimi Lab 首页"><strong>yuimi<span aria-hidden="true">.</span></strong><span class="blank-edition">BLANK / 02</span></a><nav class="blank-nav" aria-label="主导航"><a href="/zai-tu-zhong-gallery/themes/blank/"><span class="blank-nav-number" aria-hidden="true">01</span>HOME</a><a href="/zai-tu-zhong-gallery/themes/blank/blog/" aria-current="page"><span class="blank-nav-number" aria-hidden="true">02</span>BLOG</a><a href="/zai-tu-zhong-gallery/themes/blank/games/"><span class="blank-nav-number" aria-hidden="true">03</span>GAME</a><a href="/zai-tu-zhong-gallery/themes/blank/projects/"><span class="blank-nav-number" aria-hidden="true">04</span>WORKS</a><a href="/zai-tu-zhong-gallery/themes/blank/about/"><span class="blank-nav-number" aria-hidden="true">05</span>ME</a></nav><button class="blank-icon-button blank-theme-trigger" type="button" data-blank-menu-trigger hidden aria-controls="blank-theme-menu" aria-expanded="false" aria-label="切换主题" title="切换主题"><svg width="19" height="19" viewBox="0 0 24 24" data-icon="tabler:palette"><symbol id="ai:tabler:palette"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 21a9 9 0 0 1 0-18c4.97 0 9 3.582 9 8c0 1.06-.474 2.078-1.318 2.828S17.693 15 16.5 15H14a2 2 0 0 0-1 3.75A1.3 1.3 0 0 1 12 21"/><path d="M7.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0-2 0m4-3a1 1 0 1 0 2 0a1 1 0 1 0-2 0m4 3a1 1 0 1 0 2 0a1 1 0 1 0-2 0"/></g></symbol><use href="#ai:tabler:palette"></use></svg><span class="blank-tooltip" aria-hidden="true">切换主题</span></button></div><div class="blank-reading-track" aria-hidden="true"><span data-blank-progress></span></div></header><main id="blank-main" class="blank-main blank-main--article" tabindex="-1"><div class="blank-article-topline"><a class="blank-text-link" href="/zai-tu-zhong-gallery/themes/blank/blog/"><svg width="17" height="17" viewBox="0 0 24 24" data-icon="tabler:arrow-left"><symbol id="ai:tabler:arrow-left"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12l6 6m-6-6l6-6"/></symbol><use href="#ai:tabler:arrow-left"></use></svg>全部文章</a><span class="blank-kicker">JOURNAL / 正文</span></div><header class="blank-article-header"><div class="blank-post-meta"><a href="/zai-tu-zhong-gallery/themes/blank/blog/?category=tech">技术开发</a><time datetime="2026-05-18T00:00:00.000Z">更新于 2026.05.18</time></div><h1>重新启动这个博客</h1><p>从旧 Hexo 迁移到 Astro,把个人站点重新定义为技术与兴趣的混合空间.</p><div class="blank-tag-line"><a href="/zai-tu-zhong-gallery/themes/blank/blog/?q=Astro">#Astro</a><a href="/zai-tu-zhong-gallery/themes/blank/blog/?q=Blog">#Blog</a><a href="/zai-tu-zhong-gallery/themes/blank/blog/?q=Restart">#Restart</a></div></header><div class="blank-article-shell"><article class="blank-article-body"><div class="blank-prose" data-blank-prose><p>这篇文章是新站点的第一枚书签</p>
+<p>旧博客曾经解决了“我需要一个能写字的地方”这个问题,但现在我更想要一个能表达个人气质的空间.它应该足够快,足够好维护,也足够自由.</p>
+<p>这次重做的目标很简单：</p>
+<ul>
+<li>技术笔记要清晰,方便以后回看</li>
+<li>兴趣内容要自然存在,不像临时贴上去的装饰</li>
+<li>部署链路要简单,几年后回来也能跑起来</li>
+</ul>
+<p>如果以后继续扩展,这里会变成一个更完整的个人主页：文章、项目、收藏、年度总结,以及一些有趣的小实验</p></div><footer class="blank-article-end"><span class="blank-end-mark" aria-hidden="true"></span><p class="blank-kicker">END / 写到这里</p><p>感谢阅读。</p><a class="blank-text-link" href="/zai-tu-zhong-gallery/themes/blank/blog/">回到文章目录 <svg width="17" height="17" viewBox="0 0 24 24" data-icon="tabler:arrow-right"><symbol id="ai:tabler:arrow-right"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-6 6l6-6m-6-6l6 6"/></symbol><use href="#ai:tabler:arrow-right"></use></svg></a></footer></article></div></main><footer class="blank-footer"><div class="blank-footer-top"><a class="blank-footer-brand" href="/zai-tu-zhong-gallery/themes/blank/">Yuimi Lab<span aria-hidden="true">.</span></a><div class="blank-footer-links"><a href="https://github.com/pigcy" target="_blank" rel="noopener noreferrer">GitHub <svg width="14" height="14" viewBox="0 0 24 24" data-icon="tabler:external-link"><symbol id="ai:tabler:external-link"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6m-7 1l9-9m-5 0h5v5"/></symbol><use href="#ai:tabler:external-link"></use></svg></a><a href="https://space.bilibili.com/399977149/" target="_blank" rel="noopener noreferrer">Bilibili <svg width="14" height="14" viewBox="0 0 24 24" data-icon="tabler:external-link"><use href="#ai:tabler:external-link"></use></svg></a><a href="/zai-tu-zhong-gallery/themes/blank/about/">关于我 <svg width="15" height="15" viewBox="0 0 24 24" data-icon="tabler:arrow-right"><use href="#ai:tabler:arrow-right"></use></svg></a></div></div><div class="blank-footer-bottom"><span>© 2026 喝益胃 / Yuimi-chaya</span><span>记录、创造，以及生活。</span><a href="#blank-main" class="blank-back-top">回到顶部 <svg width="14" height="14" viewBox="0 0 24 24" data-icon="tabler:arrow-up"><symbol id="ai:tabler:arrow-up"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v14m6-8l-6-6m-6 6l6-6"/></symbol><use href="#ai:tabler:arrow-up"></use></svg></a></div><noscript><div class="blank-noscript-themes"><a href="/zai-tu-zhong-gallery/themes/fuyukawa-kagari/blog/hello-asteria/">Fuyukawa Kagari</a><a href="/zai-tu-zhong-gallery/themes/blank/blog/hello-asteria/">Blank</a><a href="/zai-tu-zhong-gallery/blog/hello-asteria/">Kisara</a></div></noscript></footer><nav id="blank-theme-menu" class="blank-context-menu" data-blank-context-menu hidden aria-label="主题与页面"><p class="blank-kicker">APPEARANCE / 主题</p><button type="button" data-theme-select="fuyukawa-kagari" aria-pressed="false"><span class="blank-menu-index">01</span><span>Fuyukawa Kagari</span></button><button type="button" data-theme-select="blank" aria-pressed="true"><span class="blank-menu-index">02</span><span>Blank</span><span class="blank-menu-current" aria-hidden="true"></span></button><button type="button" data-theme-select="kisara" aria-pressed="false"><span class="blank-menu-index">03</span><span>Kisara</span></button><hr><a href="/zai-tu-zhong-gallery/themes/blank/"><svg width="17" height="17" viewBox="0 0 24 24" data-icon="tabler:home"><symbol id="ai:tabler:home"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M5 12H3l9-9l9 9h-2M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M9 21v-6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6"/></g></symbol><use href="#ai:tabler:home"></use></svg>返回首页</a><a href="#blank-main"><svg width="17" height="17" viewBox="0 0 24 24" data-icon="tabler:arrow-up"><use href="#ai:tabler:arrow-up"></use></svg>回到顶部</a></nav><script data-astro-rerun>
+  (() => {
+    window.__yuimiThemeLongPressCleanup?.();
+
+    const lifecycle = new AbortController();
+    const signal = lifecycle.signal;
+    const longPressDelay = 620;
+    const movementTolerance = 10;
+    let pressTimer = 0;
+    let startX = 0;
+    let startY = 0;
+    let startScrollX = 0;
+    let startScrollY = 0;
+    let activePointerId = null;
+    let suppressContextMenuUntil = 0;
+    let suppressClickUntil = 0;
+    let suppressNextClick = false;
+
+    const isTouchPointer = (event) => event.pointerType === "touch";
+    const isEditableTarget = (target) => target instanceof Element
+      && Boolean(target.closest("button, input, textarea, select, option, [contenteditable='true'], [data-no-long-press]"));
+    const isArticleTarget = (target) => document.body?.dataset.yuimiArticlePage === "true"
+      && target instanceof Element
+      && Boolean(target.closest("article"));
+    const isIgnoredTarget = (target) => isEditableTarget(target) || isArticleTarget(target);
+    const isSelectionLocked = () => document.body?.dataset.yuimiSelectionLock === "true";
+
+    const clearPress = () => {
+      if (pressTimer) window.clearTimeout(pressTimer);
+      pressTimer = 0;
+      activePointerId = null;
+    };
+
+    const openThemeMenu = () => {
+      if (activePointerId === null) return;
+      suppressContextMenuUntil = Date.now() + 900;
+      suppressClickUntil = performance.now() + 260;
+      suppressNextClick = true;
+      window.dispatchEvent(new CustomEvent("yuimi:context-menu-request", {
+        detail: {
+          clientX: Math.round(startX),
+          clientY: Math.round(startY),
+          source: "long-press"
+        }
+      }));
+    };
+
+    const beginPress = (pointerId, clientX, clientY, target) => {
+      if (isIgnoredTarget(target)) return;
+      clearPress();
+      activePointerId = pointerId;
+      startX = clientX;
+      startY = clientY;
+      startScrollX = window.scrollX;
+      startScrollY = window.scrollY;
+      pressTimer = window.setTimeout(() => {
+        pressTimer = 0;
+        openThemeMenu();
+      }, longPressDelay);
+    };
+
+    const movePress = (pointerId, clientX, clientY) => {
+      if (pointerId !== activePointerId) return;
+      if (Math.hypot(clientX - startX, clientY - startY) > movementTolerance) clearPress();
+    };
+
+    const endPress = (pointerId) => {
+      if (pointerId === activePointerId) clearPress();
+    };
+
+    const handlePointerDown = (event) => {
+      if (!isTouchPointer(event)) return;
+      beginPress(event.pointerId, event.clientX, event.clientY, event.target);
+    };
+
+    const handlePointerMove = (event) => {
+      movePress(event.pointerId, event.clientX, event.clientY);
+    };
+
+    const handlePointerEnd = (event) => {
+      endPress(event.pointerId);
+    };
+
+    const handleTouchStart = (event) => {
+      if (event.touches.length !== 1) return;
+      const touch = event.touches[0];
+      beginPress(touch.identifier, touch.clientX, touch.clientY, event.target);
+    };
+
+    const handleTouchMove = (event) => {
+      const touch = Array.from(event.touches).find((item) => item.identifier === activePointerId);
+      if (touch) movePress(touch.identifier, touch.clientX, touch.clientY);
+    };
+
+    const handleTouchEnd = (event) => {
+      const touch = Array.from(event.changedTouches).find((item) => item.identifier === activePointerId);
+      if (touch) endPress(touch.identifier);
+    };
+
+    const suppressNativeContextMenu = (event) => {
+      if (Date.now() >= suppressContextMenuUntil) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    };
+
+    const suppressSyntheticClick = (event) => {
+      if (!suppressNextClick || performance.now() >= suppressClickUntil) {
+        suppressNextClick = false;
+        return;
+      }
+      suppressNextClick = false;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    };
+
+    const handleScroll = () => {
+      if (activePointerId === null) return;
+      if (Math.hypot(window.scrollX - startScrollX, window.scrollY - startScrollY) > movementTolerance) clearPress();
+    };
+
+    const preventLockedSelection = (event) => {
+      if (!isSelectionLocked() || isEditableTarget(event.target)) return;
+      event.preventDefault();
+    };
+
+    const preventLockedDrag = (event) => {
+      const target = event.target instanceof Element ? event.target : null;
+      if (isSelectionLocked() && target?.closest("img, picture, canvas, video, svg")) event.preventDefault();
+    };
+
+    if ("PointerEvent" in window) {
+      window.addEventListener("pointerdown", handlePointerDown, { capture: true, passive: true, signal });
+      window.addEventListener("pointermove", handlePointerMove, { capture: true, passive: true, signal });
+      window.addEventListener("pointerup", handlePointerEnd, { capture: true, passive: true, signal });
+      window.addEventListener("pointercancel", handlePointerEnd, { capture: true, passive: true, signal });
+    } else {
+      window.addEventListener("touchstart", handleTouchStart, { capture: true, passive: true, signal });
+      window.addEventListener("touchmove", handleTouchMove, { capture: true, passive: true, signal });
+      window.addEventListener("touchend", handleTouchEnd, { capture: true, passive: true, signal });
+      window.addEventListener("touchcancel", clearPress, { capture: true, passive: true, signal });
+    }
+    window.addEventListener("contextmenu", suppressNativeContextMenu, { capture: true, signal });
+    window.addEventListener("click", suppressSyntheticClick, { capture: true, signal });
+    window.addEventListener("scroll", handleScroll, { passive: true, signal });
+    document.addEventListener("selectstart", preventLockedSelection, { capture: true, signal });
+    document.addEventListener("dragstart", preventLockedDrag, { capture: true, signal });
+    document.addEventListener("visibilitychange", clearPress, { signal });
+
+    if (isSelectionLocked()) {
+      document.querySelectorAll("img, video").forEach((asset) => asset.setAttribute("draggable", "false"));
+    }
+
+    const cleanup = () => {
+      if (pressTimer) window.clearTimeout(pressTimer);
+      pressTimer = 0;
+      lifecycle.abort();
+      if (window.__yuimiThemeLongPressCleanup === cleanup) {
+        window.__yuimiThemeLongPressCleanup = null;
+      }
+    };
+    window.__yuimiThemeLongPressCleanup = cleanup;
+  })();
+</script><script type="module" src="/zai-tu-zhong-gallery/_astro/BlankLayout.astro_astro_type_script_index_0_lang.B8_34qvW.js"></script></body></html>

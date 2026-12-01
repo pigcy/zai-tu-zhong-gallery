@@ -1,0 +1,459 @@
+<!DOCTYPE html><html data-pages-base="/zai-tu-zhong-gallery" lang="zh-CN" data-theme="blank"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><script data-astro-rerun>
+  (() => {
+    window.__yuimiPerformanceProfileCleanup?.();
+
+    const lifecycle = new AbortController();
+    const root = document.documentElement;
+    const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    let resizeTimer = 0;
+
+    const applyProfile = () => {
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const coarsePointer = window.matchMedia("(pointer: coarse)").matches;
+      const compactViewport = window.matchMedia("(max-width: 820px)").matches;
+      const mobile = coarsePointer || compactViewport;
+      const memory = Number(navigator.deviceMemory) || 0;
+      const cores = Number(navigator.hardwareConcurrency) || 0;
+      const effectiveType = String(connection?.effectiveType || "").toLowerCase();
+      const constrainedNetwork = Boolean(connection?.saveData) || /(^|-)2g$/.test(effectiveType);
+      const constrainedDevice = mobile && ((memory > 0 && memory <= 2) || (cores > 0 && cores <= 2));
+      const profile = reducedMotion || constrainedNetwork || constrainedDevice
+        ? "lite"
+        : mobile
+          ? "mobile"
+          : "full";
+
+      root.dataset.yuimiPerformance = profile;
+      root.dataset.yuimiPointer = coarsePointer ? "coarse" : "fine";
+    };
+
+    const applyVisibility = () => {
+      root.dataset.yuimiVisibility = document.visibilityState;
+    };
+
+    const scheduleProfileRefresh = () => {
+      if (resizeTimer) window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        resizeTimer = 0;
+        applyProfile();
+      }, 180);
+    };
+
+    applyProfile();
+    applyVisibility();
+    window.addEventListener("resize", scheduleProfileRefresh, { passive: true, signal: lifecycle.signal });
+    window.addEventListener("orientationchange", scheduleProfileRefresh, { passive: true, signal: lifecycle.signal });
+    document.addEventListener("visibilitychange", applyVisibility, { signal: lifecycle.signal });
+    connection?.addEventListener?.("change", applyProfile, { signal: lifecycle.signal });
+
+    const cleanup = () => {
+      if (resizeTimer) window.clearTimeout(resizeTimer);
+      resizeTimer = 0;
+      lifecycle.abort();
+      if (window.__yuimiPerformanceProfileCleanup === cleanup) {
+        window.__yuimiPerformanceProfileCleanup = null;
+      }
+    };
+    window.__yuimiPerformanceProfileCleanup = cleanup;
+  })();
+</script><meta name="description" content="从解决自己的 Codex 使用问题出发,到二十余次 CodexPlusPlus 提交后,我开始理解真实开源项目里的兼容性、审查与长期协作."><meta name="author" content="喝益胃 / Yuimi-chaya"><meta name="creator" content="喝益胃 / Yuimi-chaya"><meta name="publisher" content="Along the Way"><meta name="keywords" content="杨钧皓, PIGCY, Along the Way, 个人博客, 二次元, 技术开发, Astro, Codex, CodexPlusPlus, Open Source, Development, Experience"><meta name="application-name" content="Along the Way"><meta property="og:locale" content="zh_CN"><meta property="og:type" content="article"><meta property="og:site_name" content="Along the Way"><meta property="og:title" content="在 CodexPlusPlus 多次提交后,我学会了怎样参与一个真实的开源项目 | Yuimi Lab Blank"><meta property="og:description" content="从解决自己的 Codex 使用问题出发,到二十余次 CodexPlusPlus 提交后,我开始理解真实开源项目里的兼容性、审查与长期协作."><meta property="og:url" content="https://yuimi-chaya.github.io/blog/codexplusplus-open-source-learning/"><meta property="og:image" content="https://yuimi-chaya.github.io/blog-covers/cover-05.webp"><meta property="og:image:alt" content="在 CodexPlusPlus 多次提交后,我学会了怎样参与一个真实的开源项目 封面"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="在 CodexPlusPlus 多次提交后,我学会了怎样参与一个真实的开源项目 | Yuimi Lab Blank"><meta name="twitter:description" content="从解决自己的 Codex 使用问题出发,到二十余次 CodexPlusPlus 提交后,我开始理解真实开源项目里的兼容性、审查与长期协作."><meta name="twitter:image" content="https://yuimi-chaya.github.io/blog-covers/cover-05.webp"><meta property="article:author" content="https://yuimi-chaya.github.io/about/"><meta property="article:published_time" content="2026-08-29T00:00:00.000Z"><meta property="article:modified_time" content="2026-08-29T00:00:00.000Z"><meta property="article:section" content="tech"><meta property="article:tag" content="Codex"><meta property="article:tag" content="CodexPlusPlus"><meta property="article:tag" content="Open Source"><meta property="article:tag" content="Development"><meta property="article:tag" content="Experience"><link rel="author" href="https://yuimi-chaya.github.io/about/"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://yuimi-chaya.github.io/#person","name":"喝益胃","alternateName":["Yuimi-chaya"],"url":"https://yuimi-chaya.github.io/about/","image":"https://yuimi-chaya.github.io/themes/kisara/assets/profile.webp","description":"二次元技术宅 / 兴趣驱动型折腾人，喜欢研究有意思的小东西，也喜欢把开发记录做得清透一点。","sameAs":["https://github.com/Yuimi-chaya","https://space.bilibili.com/494350222"]},{"@type":"WebPage","@id":"https://yuimi-chaya.github.io/blog/codexplusplus-open-source-learning/#webpage","url":"https://yuimi-chaya.github.io/blog/codexplusplus-open-source-learning/","name":"在 CodexPlusPlus 多次提交后,我学会了怎样参与一个真实的开源项目 | Yuimi Lab Blank","description":"从解决自己的 Codex 使用问题出发,到二十余次 CodexPlusPlus 提交后,我开始理解真实开源项目里的兼容性、审查与长期协作.","inLanguage":"zh-CN","isPartOf":{"@id":"https://yuimi-chaya.github.io/#website"},"author":{"@id":"https://yuimi-chaya.github.io/#person"},"mainEntity":{"@id":"https://yuimi-chaya.github.io/blog/codexplusplus-open-source-learning/#article"}},{"@type":"BlogPosting","@id":"https://yuimi-chaya.github.io/blog/codexplusplus-open-source-learning/#article","url":"https://yuimi-chaya.github.io/blog/codexplusplus-open-source-learning/","headline":"在 CodexPlusPlus 多次提交后,我学会了怎样参与一个真实的开源项目","description":"从解决自己的 Codex 使用问题出发,到二十余次 CodexPlusPlus 提交后,我开始理解真实开源项目里的兼容性、审查与长期协作.","datePublished":"2026-08-29T00:00:00.000Z","dateModified":"2026-08-29T00:00:00.000Z","inLanguage":"zh-CN","articleSection":"tech","keywords":"Codex, CodexPlusPlus, Open Source, Development, Experience","image":"https://yuimi-chaya.github.io/blog-covers/cover-05.webp","mainEntityOfPage":{"@id":"https://yuimi-chaya.github.io/blog/codexplusplus-open-source-learning/#webpage"},"isPartOf":{"@id":"https://yuimi-chaya.github.io/#website"},"author":{"@id":"https://yuimi-chaya.github.io/#person"},"publisher":{"@id":"https://yuimi-chaya.github.io/#person"}}]}</script><meta name="theme-color" content="#ffffff"><meta name="robots" content="noindex,follow"><link rel="canonical" href="https://yuimi-chaya.github.io/blog/codexplusplus-open-source-learning/"><script>(function(){const config = {"currentTheme":"blank","honorPreference":true,"defaultTheme":"kisara","storageKey":"yuimi-theme-id-v2","themes":[{"id":"fuyukawa-kagari","label":"Fuyukawa Kagari","routePrefix":"/zai-tu-zhong-gallery/themes/fuyukawa-kagari"},{"id":"blank","label":"Blank","routePrefix":"/zai-tu-zhong-gallery/themes/blank"},{"id":"kisara","label":"Kisara","routePrefix":"/zai-tu-zhong-gallery/themes/kisara"}]};
+
+  (() => {
+    const themeIds = config.themes.map((theme) => theme.id);
+    const pagesBase = document.documentElement.dataset.pagesBase ?? "";
+
+    const readPreference = () => {
+      try {
+        return window.localStorage.getItem(config.storageKey);
+      } catch {
+        return null;
+      }
+    };
+
+    const writePreference = (themeId) => {
+      try {
+        window.localStorage.setItem(config.storageKey, themeId);
+      } catch {
+        // Direct themed routes still work when storage is unavailable.
+      }
+    };
+
+    const clearPreference = () => {
+      try {
+        window.localStorage.removeItem(config.storageKey);
+      } catch {
+        // Ignore unavailable storage and continue with the default theme.
+      }
+    };
+
+    const canonicalPath = (pathname) => {
+      const normalized = pathname && pathname.startsWith("/") ? pathname : `/${pathname || ""}`;
+      const prefixed = [...config.themes]
+        .filter((theme) => theme.routePrefix)
+        .sort((a, b) => b.routePrefix.length - a.routePrefix.length);
+
+      for (const theme of prefixed) {
+        if (normalized === theme.routePrefix || normalized === `${theme.routePrefix}/`) return "/";
+        if (normalized.startsWith(`${theme.routePrefix}/`)) {
+          return normalized.slice(theme.routePrefix.length) || "/";
+        }
+      }
+
+      return (pagesBase && normalized.startsWith(`${pagesBase}/`)
+        ? normalized.slice(pagesBase.length)
+        : normalized) || "/";
+    };
+
+    const pathForTheme = (themeId, pathname) => {
+      const target = config.themes.find((theme) => theme.id === themeId)
+        || config.themes.find((theme) => theme.id === config.defaultTheme);
+      const path = canonicalPath(pathname);
+      if (target?.id === config.defaultTheme && !pagesBase) return path;
+      if (!target || !target.routePrefix) return path;
+      return path === "/" ? `${target.routePrefix}/` : `${target.routePrefix}${path}`;
+    };
+
+    let storedTheme = readPreference();
+    if (storedTheme && !themeIds.includes(storedTheme)) {
+      clearPreference();
+      storedTheme = null;
+    }
+
+    const isHistoryTraversal = (() => {
+      try {
+        return window.performance.getEntriesByType("navigation")[0]?.type === "back_forward";
+      } catch {
+        return false;
+      }
+    })();
+
+    const isExplicitThemeRoute = config.currentTheme !== config.defaultTheme;
+    if (isExplicitThemeRoute) {
+      writePreference(config.currentTheme);
+    } else if (isHistoryTraversal) {
+      writePreference(config.currentTheme);
+    } else if (config.honorPreference && storedTheme && storedTheme !== config.currentTheme) {
+      const destination = pathForTheme(storedTheme, window.location.pathname)
+        + window.location.search
+        + window.location.hash;
+      window.location.replace(destination);
+      return;
+    } else if (config.honorPreference) {
+      writePreference(config.currentTheme);
+    }
+
+    document.documentElement.dataset.theme = config.currentTheme;
+    window.__yuimiTheme = {
+      current: config.currentTheme,
+      themes: config.themes,
+      pathFor: (themeId, pathname = window.location.pathname) => pathForTheme(themeId, pathname),
+      select: (themeId, pathname = window.location.pathname) => {
+        const targetTheme = themeIds.includes(themeId) ? themeId : config.defaultTheme;
+        writePreference(targetTheme);
+        if (targetTheme === config.currentTheme) return false;
+
+        const destination = pathForTheme(targetTheme, pathname)
+          + window.location.search
+          + window.location.hash;
+        window.location.assign(destination);
+        return true;
+      }
+    };
+
+    window.addEventListener("pageshow", (event) => {
+      if (!event.persisted) return;
+      writePreference(config.currentTheme);
+      document.documentElement.dataset.theme = config.currentTheme;
+      if (window.__yuimiTheme) window.__yuimiTheme.current = config.currentTheme;
+    });
+  })();
+})();</script><script>
+  (() => {
+    const renderSignal = () => {
+      const heart = [
+        "  **   ** ",
+        " **** ****",
+        "***********",
+        " ********* ",
+        "  *******  ",
+        "   *****   ",
+        "    ***    ",
+        "     *     "
+      ];
+      const key = [
+        "  .----.    ",
+        " /      \\   ",
+        "|  ()  |=====>",
+        " \\____/     ",
+        "    ||      ",
+        "====||===   ",
+        "    ||      ",
+        "    ||      "
+      ];
+      const art = heart
+        .map((line, index) => `${line.padEnd(18, " ")}${key[index]}`)
+        .join("\n");
+
+      console.log(
+        "%c" + art,
+        "color:#ff6b9d;font-family:monospace;font-size:13px;line-height:1.15;font-weight:700;"
+      );
+      console.log(
+        "%cYUIMI LAB  /  HIDDEN SIGNAL 01",
+        "color:#8fa7ff;font-family:monospace;font-size:12px;font-weight:700;letter-spacing:1px;"
+      );
+      console.log(
+        "%c♥ 记录心动，⚿ 保存好奇。你已经找到控制台里的小房间。",
+        "color:#f3b6ca;font-size:12px;"
+      );
+      console.log(
+        "%c愿每次打开网页，都能捡到一点灵感。输入 yuimiSignal() 可以再次呼出。",
+        "color:#aeb8d8;font-size:11px;"
+      );
+    };
+
+    window.yuimiSignal = renderSignal;
+    if (window.__yuimiConsoleEasterEggShown) return;
+    window.__yuimiConsoleEasterEggShown = true;
+    renderSignal();
+  })();
+</script><title>在 CodexPlusPlus 多次提交后,我学会了怎样参与一个真实的开源项目 | Yuimi Lab Blank</title><link rel="stylesheet" href="/zai-tu-zhong-gallery/_astro/blank.JRh-_G9N.css"><style>body[data-yuimi-selection-lock=true],body[data-yuimi-selection-lock=true] :where(*){-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}body[data-yuimi-selection-lock=true] :where(input,textarea,select,option,[contenteditable=true]){-webkit-touch-callout:default;-webkit-user-select:text;user-select:text}body[data-yuimi-selection-lock=true] :where(img,picture,canvas,video,svg){-webkit-user-drag:none}
+</style><script type="module" src="/zai-tu-zhong-gallery/_astro/page.BsjpKRhg.js"></script></head><body data-blank data-pagefind-ignore data-yuimi-article-page="true"><a class="blank-skip-link" href="#blank-main">跳到正文</a><header class="blank-header"><div class="blank-header-inner"><a class="blank-wordmark" href="/zai-tu-zhong-gallery/themes/blank/" aria-label="Yuimi Lab 首页"><strong>yuimi<span aria-hidden="true">.</span></strong><span class="blank-edition">BLANK / 02</span></a><nav class="blank-nav" aria-label="主导航"><a href="/zai-tu-zhong-gallery/themes/blank/"><span class="blank-nav-number" aria-hidden="true">01</span>HOME</a><a href="/zai-tu-zhong-gallery/themes/blank/blog/" aria-current="page"><span class="blank-nav-number" aria-hidden="true">02</span>BLOG</a><a href="/zai-tu-zhong-gallery/themes/blank/games/"><span class="blank-nav-number" aria-hidden="true">03</span>GAME</a><a href="/zai-tu-zhong-gallery/themes/blank/projects/"><span class="blank-nav-number" aria-hidden="true">04</span>WORKS</a><a href="/zai-tu-zhong-gallery/themes/blank/about/"><span class="blank-nav-number" aria-hidden="true">05</span>ME</a></nav><button class="blank-icon-button blank-theme-trigger" type="button" data-blank-menu-trigger hidden aria-controls="blank-theme-menu" aria-expanded="false" aria-label="切换主题" title="切换主题"><svg width="19" height="19" viewBox="0 0 24 24" data-icon="tabler:palette"><symbol id="ai:tabler:palette"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 21a9 9 0 0 1 0-18c4.97 0 9 3.582 9 8c0 1.06-.474 2.078-1.318 2.828S17.693 15 16.5 15H14a2 2 0 0 0-1 3.75A1.3 1.3 0 0 1 12 21"/><path d="M7.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0-2 0m4-3a1 1 0 1 0 2 0a1 1 0 1 0-2 0m4 3a1 1 0 1 0 2 0a1 1 0 1 0-2 0"/></g></symbol><use href="#ai:tabler:palette"></use></svg><span class="blank-tooltip" aria-hidden="true">切换主题</span></button></div><div class="blank-reading-track" aria-hidden="true"><span data-blank-progress></span></div></header><main id="blank-main" class="blank-main blank-main--article" tabindex="-1"><div class="blank-article-topline"><a class="blank-text-link" href="/zai-tu-zhong-gallery/themes/blank/blog/"><svg width="17" height="17" viewBox="0 0 24 24" data-icon="tabler:arrow-left"><symbol id="ai:tabler:arrow-left"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12l6 6m-6-6l6-6"/></symbol><use href="#ai:tabler:arrow-left"></use></svg>全部文章</a><span class="blank-kicker">JOURNAL / 正文</span></div><header class="blank-article-header"><div class="blank-post-meta"><a href="/zai-tu-zhong-gallery/themes/blank/blog/?category=tech">技术开发</a><time datetime="2026-08-29T00:00:00.000Z">更新于 2026.08.29</time></div><h1>在 CodexPlusPlus 多次提交后,我学会了怎样参与一个真实的开源项目</h1><p>从解决自己的 Codex 使用问题出发,到二十余次 CodexPlusPlus 提交后,我开始理解真实开源项目里的兼容性、审查与长期协作.</p><div class="blank-tag-line"><a href="/zai-tu-zhong-gallery/themes/blank/blog/?q=Codex">#Codex</a><a href="/zai-tu-zhong-gallery/themes/blank/blog/?q=CodexPlusPlus">#CodexPlusPlus</a><a href="/zai-tu-zhong-gallery/themes/blank/blog/?q=Open%20Source">#Open Source</a><a href="/zai-tu-zhong-gallery/themes/blank/blog/?q=Development">#Development</a><a href="/zai-tu-zhong-gallery/themes/blank/blog/?q=Experience">#Experience</a></div></header><div class="blank-article-shell"><aside class="blank-toc"><details open><summary><span>CONTENTS / 目录</span><svg width="16" height="16" viewBox="0 0 24 24" class="blank-disclosure-icon" data-icon="tabler:chevron-down"><symbol id="ai:tabler:chevron-down"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9l6 6l6-6"/></symbol><use href="#ai:tabler:chevron-down"></use></svg></summary><nav aria-label="文章目录" data-blank-toc><a class="depth-2" href="#为什么选择这个仓库">为什么选择这个仓库#</a><a class="depth-2" href="#我是怎样开始贡献的">我是怎样开始贡献的#</a><a class="depth-2" href="#三个代表案例">三个代表案例#</a><a class="depth-3" href="#pr-1822供应商内单模型路由">PR #1822,供应商内单模型路由#</a><a class="depth-3" href="#pr-1519供应商状态同步">PR #1519,供应商状态同步#</a><a class="depth-3" href="#pr-1447完善-gpt-56-三模型元数据">PR #1447,完善 GPT-5.6 三模型元数据#</a><a class="depth-2" href="#真正困难的部分">真正困难的部分#</a><a class="depth-3" href="#兼容持续变化的-codex-app-和-cli">兼容持续变化的 Codex App 和 CLI#</a><a class="depth-3" href="#在陌生大型代码库中控制影响范围">在陌生大型代码库中控制影响范围#</a><a class="depth-3" href="#面对审查意见而不是只让代码能跑">面对审查意见,而不是只让代码能跑#</a><a class="depth-2" href="#结语">结语#</a><a class="depth-2" href="#证据索引">证据索引#</a></nav></details></aside><article class="blank-article-body"><div class="blank-prose" data-blank-prose><h1 id="在-codexplusplus-多次提交后我学会了怎样参与一个真实的开源项目">在 CodexPlusPlus 多次提交后,我学会了怎样参与一个真实的开源项目<a class="heading-anchor" aria-label="复制标题链接" href="#在-codexplusplus-多次提交后我学会了怎样参与一个真实的开源项目">#</a></h1>
+<p>我开始参与 CodexPlusPlus,并不是因为一开始就有一个宏大的开源计划.</p>
+<p>最初的动机很简单,我在使用 Codex CLI 和 Codex App 的过程中遇到了一些真实问题.有些功能在特定配置下不生效,有些状态在切换供应商后无法保持,还有一些操作在失败时会卡住,或者留下难以恢复的中间状态.</p>
+<p>我先是想把自己的问题解决掉,后来逐渐发现,解决一个问题往往意味着理解一整条链路,过多的改动在没有平台整合承载的情况下很难互相兼容,这么一想,肯定也有不少 Codex 用户遇到相同的问题,于是在翻阅查找后决定参与 CodexPlusPlus 的贡献,希望能让所有 Codex 用户能更舒服的进行使用.</p>
+<p>回头看,这段经历更像是一门真实项目实践课.我提交了二十余次之后,才慢慢理解什么叫做参与一个正在持续演进的开源项目.</p>
+<h2 id="为什么选择这个仓库">为什么选择这个仓库<a class="heading-anchor" aria-label="复制标题链接" href="#为什么选择这个仓库">#</a></h2>
+<p>我选择 CodexPlusPlus,首先是因为它和 Codex CLI, Codex App 的使用体验紧密相关.在这个Vibe Coding 逐渐兴起的年代,作为较为先进的编程工具之一的 Codex,其所遗留的问题和本身的缺陷并不是小事,而是会直接影响日常开发的效率.</p>
+<p>其次,这个项目足够活跃,代码和上游都在持续变化.活跃意味着会有新的问题,也意味着一个改动必须考虑兼容性,回归风险和后续维护成本.它不是一个已经装死的噱头,而是一个真正需要跟进上游Codex官方的工程项目.</p>
+<p>更重要的是,它存在一些可以深入研究的问题,这些问题通常不会只属于某一行代码,而是涉及配置语义,进程生命周期,状态同步,失败恢复和用户操作边界.对于想学习真实工程的人来说,这种问题比单纯实现一个独立功能并改进更有价值.</p>
+<h2 id="我是怎样开始贡献的">我是怎样开始贡献的<a class="heading-anchor" aria-label="复制标题链接" href="#我是怎样开始贡献的">#</a></h2>
+<p>我的第一步不是立刻改代码,而是先确认真实需求,再定位问题到底该怎么解决.</p>
+<p>确认真实需求很关键,你必须知道你是为了什么才做这个功能的,你的需求是什么</p>
+<p>也就是说,你必须要以真实需求为出发,做这个功能就是为了对应某些问题的,而不是凭空的假设:我觉得该怎么怎么样,这里没有”俺寻思…”.</p>
+<p>确认好需求之后,接着去确认问题的发生边界,然后阅读既有实现,从入口一路追到关联的副作用,再去寻找最佳修复方案,核对提交历史和上游变更.最后再决定具体的实现方式.</p>
+<p>在实现层面,AI 对我帮助很大.通过交流它可以很好的理解我的需求,并在我的指引和监督下完成定向的代码编写任务,它可以在实际入口中注意 Rust, TypeScript, TOML 和 Windows 进程 API 之间的边界,也可以帮助我生成测试骨架和检查潜在竞态.</p>
+<p>但真正需要我自己承担的工作,并不是把代码写出来,而是判断应该改什么,不应该改什么.</p>
+<p>我需要决定哪些行为是产品要求,哪些只是当前实现的偶然细节.需要判断一个安全校验是否真的必要,一次失败是否能够回滚,以及一个看似简单的逻辑是否会破坏整条链路.</p>
+<p>但这并不代表所有的测试都交给 AI 代替.自动化测试只能证明这条链路中的代码语义逻辑没问题,真人测试往往能发现更多值得注意的问题:包括需要肉眼亲自确认的图形化界面问题,真实配置和真实操作顺序下的体验是否正确.</p>
+<h2 id="三个代表案例">三个代表案例<a class="heading-anchor" aria-label="复制标题链接" href="#三个代表案例">#</a></h2>
+<h3 id="pr-1822供应商内单模型路由">PR #1822,供应商内单模型路由<a class="heading-anchor" aria-label="复制标题链接" href="#pr-1822供应商内单模型路由">#</a></h3>
+<p>Codex++ 现有供应商切换以整套 URL 与 Key 为单位,但真实使用中,不同上游支持的模型经常不完整.为了使用某一个缺失模型而更换全局 URL,会同时改变其他模型的路由,既不方便,也容易破坏已经稳定工作的配置.</p>
+<p>例如：</p>
+<ul>
+<li>A 站只提供 <code>gpt-5.6-terra</code> 与 <code>gpt-5.6-sol</code>；</li>
+<li>B 站只提供 <code>gpt-5.6-luna</code> 与 <code>gpt-5.6-terra</code>；</li>
+<li>用户希望继续使用 A 站作为当前供应商,保留 A 站的全局 URL 与 Key,但把所有精确匹配 <code>gpt-5.6-luna</code> 的请求路由到 B 站.</li>
+</ul>
+<p>这个案例最开始看起来像一个配置改写问题.不同模型需要走不同的供应商路由.</p>
+<p>真正困难的部分在于,配置不能被粗暴地整体覆盖.启动器需要识别当前活动供应商,只修复确实需要本地代理的配置,同时保留其他 provider 字段,模型选择,认证信息和用户设置.</p>
+<p>在审查过程中,问题又扩展到了校验,竞态,重启和回滚.审查者评论了一个我和AI都没有注意到的问题:我所提交的方案里只检查“正在编辑的供应商”自身的路由规则是否合法,但如果供应商 B 已经被 A 的路由规则引用,用户仍然可以在编辑 B 的配置时将其改为不受支持的条件.</p>
+<p>这个审查发现非常重要,也提醒我要更加注意实际功能中 引用与被引用之间的关系,也感谢审查者能指出问题,以免将问题带入上游.</p>
+<h3 id="pr-1519供应商状态同步">PR #1519,供应商状态同步<a class="heading-anchor" aria-label="复制标题链接" href="#pr-1519供应商状态同步">#</a></h3>
+<p>Codex++ 的主要使用场景之一,是让 API Key 用户在多个供应商之间切换.Codex App 不只把状态保存在 <code>config.toml</code> 和 <code>auth.json</code> 中,还会把桌面端设置、工作区提示、线程目录、沙盒状态和服务档位等信息保存在 <code>.codex-global-state.json</code></p>
+<p>此前切换供应商时,会话数据库中的 模型供应商 可以同步,但 App 内某些配置的状态不会得到同步.因而可能出现以下问题：</p>
+<ul>
+<li>
+<p>用户一直使用 <code>Ctrl+Enter</code> 提交、<code>Enter</code> 换行,切换供应商后设置恢复默认；下一次按习惯输入换行时,消息可能被直接提交.</p>
+</li>
+<li>
+<p>外观、桌宠、布局、上下文占用显示等个性化设置回退至默认</p>
+</li>
+<li>
+<p>切换后需要重新选择工作区,或者原本可写的任务显示为只读</p>
+</li>
+</ul>
+<p>因为我个人是有多个可选供应商,在多次切换后发现了切换后的设置状态问题,为了解决这个痛点,从而开启了本PR.</p>
+<h3 id="pr-1447完善-gpt-56-三模型元数据">PR #1447,完善 GPT-5.6 三模型元数据<a class="heading-anchor" aria-label="复制标题链接" href="#pr-1447完善-gpt-56-三模型元数据">#</a></h3>
+<p>7月初,OpenAI放了个核弹,某天<strong>UTC+8</strong> 凌晨两点正式推送了GPT-5.6 家族的三模型,当然我也掐着点打开了Codex,通过自己的供应商渠道接入,选择GPT-5.6准备开始测试一番,但突然发现模型选择栏中居然没有正确显示出模型名,甚至连当初5.6的372K上下文窗口都没有得到开启,推理程度的 Max和Ultra也没有得到解锁.</p>
+<p>通过一番探查得知,当时Codex内部是以订阅账号的资源额度为硬编码来解锁GPT5.6的相关元数据的,也就是说官方第一时间并未兼容同名元数据, 那个时候Codex是只认账号登录来的”gpt-5.6-XX”,不认你自己接进来的”gpt-5.6-XX”.</p>
+<p>在确定完这个事实后,直接拉取OpenAI里GPT-5.6 家族三模型的元数据,再通过Codex++写入至本地,这样就在那时成功接入并识别了自定义上游的GPT-5.6.</p>
+<p><del>现在想来,我也是当时互联网上那一批第一时间为GPT-5.6做元数据兼容的人哈哈</del></p>
+<h2 id="真正困难的部分">真正困难的部分<a class="heading-anchor" aria-label="复制标题链接" href="#真正困难的部分">#</a></h2>
+<h3 id="兼容持续变化的-codex-app-和-cli">兼容持续变化的 Codex App 和 CLI<a class="heading-anchor" aria-label="复制标题链接" href="#兼容持续变化的-codex-app-和-cli">#</a></h3>
+<p>因为CodexPlusPlus是对Codex进行注入来实现功能的,所以Codex官方的任何改动都可能导致当前的功能全部失效,要对其上游不断跟进.</p>
+<p>所以不能只问当前版本能不能工作,还要问这个逻辑依赖了什么稳定契约.能使用公开或长期稳定的语义,就不要依赖偶然的文件布局.必须保留版本检查,失败回退和可重新执行的路径.</p>
+<h3 id="在陌生大型代码库中控制影响范围">在陌生大型代码库中控制影响范围<a class="heading-anchor" aria-label="复制标题链接" href="#在陌生大型代码库中控制影响范围">#</a></h3>
+<p>大型代码库最危险的地方不是在于不会下手改,而是不能百分百找出每一次改动背后牵扯到的所有风险点.</p>
+<p>逐渐地,我学会把改动限制在明确的所有权边界内,优先复用项目已有的状态机和辅助函数,并用测试证明没有扩大行为范围.</p>
+<h3 id="面对审查意见而不是只让代码能跑">面对审查意见,而不是只让代码能跑<a class="heading-anchor" aria-label="复制标题链接" href="#面对审查意见而不是只让代码能跑">#</a></h3>
+<p>审查意见通常会指出代码没有覆盖的现实,例如竞态窗口,跨平台差异,旧状态兼容,错误处理,测试脆弱性或维护成本.</p>
+<p>好的回应不是机械地增加更多校验,也不是为了通过审查而堆叠抽象,而是回到需求和失败模式,确认这个校验解决了什么问题,是否会引入新的问题,以及是否应该通过更简单的边界来解决.</p>
+<p>开源贡献本质上是一种协作.代码只是协作的载体,真正重要的是让别人能够理解为什么要改,改动影响了什么,怎样验证,失败时怎样恢复,以及未来应该在哪里继续维护.长期的连续贡献比一次大型 PR 更容易建立信任.一次提交可能只是一个功能,连续的修复则能让维护者看到一个贡献者如何处理冲突,测试,回归,审查意见和上游变化.</p>
+<h2 id="结语">结语<a class="heading-anchor" aria-label="复制标题链接" href="#结语">#</a></h2>
+<p>参与 CodexPlusPlus 之后,我不再把开源贡献理解成提交一段代码.</p>
+<p>它更像是进入一个真实系统,理解它的历史和约束,找到用户真正遇到的问题,在有限范围内做出可验证的改变,然后接受测试和审查对自己假设的挑战.</p>
+<p>多个提交并不意味着我已经掌握了参与开源项目的方法.它们只是让我开始理解,一个好的贡献者需要同时关心功能,兼容性,回滚,维护成本和其他人的阅读体验.</p>
+<p>这也是我继续参与 CodexPlusPlus 的原因.每一次提交解决的可能只是一个具体问题,但积累下来的,是理解真实软件项目如何持续向前的能力.</p>
+<p>感谢你读到这里,也向所有的开源贡献者致敬.</p>
+<h2 id="证据索引">证据索引<a class="heading-anchor" aria-label="复制标题链接" href="#证据索引">#</a></h2>
+<ul>
+<li>项目地址: <a href="https://github.com/BigPizzaV3/CodexPlusPlus">BigPizzaV3/CodexPlusPlus</a></li>
+<li>PR #1822: <a href="https://github.com/BigPizzaV3/CodexPlusPlus/pull/1822">供应商内单模型路由</a></li>
+<li>PR #1519: <a href="https://github.com/BigPizzaV3/CodexPlusPlus/pull/1519">供应商状态同步和无项目任务恢复</a></li>
+<li>PR #1447: <a href="https://github.com/BigPizzaV3/CodexPlusPlus/pull/1447#top">完善 GPT-5.6 三模型元数据</a></li>
+<li>Contributor 页面: <a href="https://github.com/BigPizzaV3/CodexPlusPlus/graphs/contributors">Contributors</a></li>
+<li>Commit 页面: <a href="https://github.com/BigPizzaV3/CodexPlusPlus/commits/main/">Commits</a></li>
+</ul></div><footer class="blank-article-end"><span class="blank-end-mark" aria-hidden="true"></span><p class="blank-kicker">END / 写到这里</p><p>感谢阅读。</p><a class="blank-text-link" href="/zai-tu-zhong-gallery/themes/blank/blog/">回到文章目录 <svg width="17" height="17" viewBox="0 0 24 24" data-icon="tabler:arrow-right"><symbol id="ai:tabler:arrow-right"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-6 6l6-6m-6-6l6 6"/></symbol><use href="#ai:tabler:arrow-right"></use></svg></a></footer></article></div></main><footer class="blank-footer"><div class="blank-footer-top"><a class="blank-footer-brand" href="/zai-tu-zhong-gallery/themes/blank/">Yuimi Lab<span aria-hidden="true">.</span></a><div class="blank-footer-links"><a href="https://github.com/pigcy" target="_blank" rel="noopener noreferrer">GitHub <svg width="14" height="14" viewBox="0 0 24 24" data-icon="tabler:external-link"><symbol id="ai:tabler:external-link"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6m-7 1l9-9m-5 0h5v5"/></symbol><use href="#ai:tabler:external-link"></use></svg></a><a href="https://space.bilibili.com/399977149/" target="_blank" rel="noopener noreferrer">Bilibili <svg width="14" height="14" viewBox="0 0 24 24" data-icon="tabler:external-link"><use href="#ai:tabler:external-link"></use></svg></a><a href="/zai-tu-zhong-gallery/themes/blank/about/">关于我 <svg width="15" height="15" viewBox="0 0 24 24" data-icon="tabler:arrow-right"><use href="#ai:tabler:arrow-right"></use></svg></a></div></div><div class="blank-footer-bottom"><span>© 2026 喝益胃 / Yuimi-chaya</span><span>记录、创造，以及生活。</span><a href="#blank-main" class="blank-back-top">回到顶部 <svg width="14" height="14" viewBox="0 0 24 24" data-icon="tabler:arrow-up"><symbol id="ai:tabler:arrow-up"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v14m6-8l-6-6m-6 6l6-6"/></symbol><use href="#ai:tabler:arrow-up"></use></svg></a></div><noscript><div class="blank-noscript-themes"><a href="/zai-tu-zhong-gallery/themes/fuyukawa-kagari/blog/codexplusplus-open-source-learning/">Fuyukawa Kagari</a><a href="/zai-tu-zhong-gallery/themes/blank/blog/codexplusplus-open-source-learning/">Blank</a><a href="/zai-tu-zhong-gallery/blog/codexplusplus-open-source-learning/">Kisara</a></div></noscript></footer><nav id="blank-theme-menu" class="blank-context-menu" data-blank-context-menu hidden aria-label="主题与页面"><p class="blank-kicker">APPEARANCE / 主题</p><button type="button" data-theme-select="fuyukawa-kagari" aria-pressed="false"><span class="blank-menu-index">01</span><span>Fuyukawa Kagari</span></button><button type="button" data-theme-select="blank" aria-pressed="true"><span class="blank-menu-index">02</span><span>Blank</span><span class="blank-menu-current" aria-hidden="true"></span></button><button type="button" data-theme-select="kisara" aria-pressed="false"><span class="blank-menu-index">03</span><span>Kisara</span></button><hr><a href="/zai-tu-zhong-gallery/themes/blank/"><svg width="17" height="17" viewBox="0 0 24 24" data-icon="tabler:home"><symbol id="ai:tabler:home"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M5 12H3l9-9l9 9h-2M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M9 21v-6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6"/></g></symbol><use href="#ai:tabler:home"></use></svg>返回首页</a><a href="#blank-main"><svg width="17" height="17" viewBox="0 0 24 24" data-icon="tabler:arrow-up"><use href="#ai:tabler:arrow-up"></use></svg>回到顶部</a></nav><script data-astro-rerun>
+  (() => {
+    window.__yuimiThemeLongPressCleanup?.();
+
+    const lifecycle = new AbortController();
+    const signal = lifecycle.signal;
+    const longPressDelay = 620;
+    const movementTolerance = 10;
+    let pressTimer = 0;
+    let startX = 0;
+    let startY = 0;
+    let startScrollX = 0;
+    let startScrollY = 0;
+    let activePointerId = null;
+    let suppressContextMenuUntil = 0;
+    let suppressClickUntil = 0;
+    let suppressNextClick = false;
+
+    const isTouchPointer = (event) => event.pointerType === "touch";
+    const isEditableTarget = (target) => target instanceof Element
+      && Boolean(target.closest("button, input, textarea, select, option, [contenteditable='true'], [data-no-long-press]"));
+    const isArticleTarget = (target) => document.body?.dataset.yuimiArticlePage === "true"
+      && target instanceof Element
+      && Boolean(target.closest("article"));
+    const isIgnoredTarget = (target) => isEditableTarget(target) || isArticleTarget(target);
+    const isSelectionLocked = () => document.body?.dataset.yuimiSelectionLock === "true";
+
+    const clearPress = () => {
+      if (pressTimer) window.clearTimeout(pressTimer);
+      pressTimer = 0;
+      activePointerId = null;
+    };
+
+    const openThemeMenu = () => {
+      if (activePointerId === null) return;
+      suppressContextMenuUntil = Date.now() + 900;
+      suppressClickUntil = performance.now() + 260;
+      suppressNextClick = true;
+      window.dispatchEvent(new CustomEvent("yuimi:context-menu-request", {
+        detail: {
+          clientX: Math.round(startX),
+          clientY: Math.round(startY),
+          source: "long-press"
+        }
+      }));
+    };
+
+    const beginPress = (pointerId, clientX, clientY, target) => {
+      if (isIgnoredTarget(target)) return;
+      clearPress();
+      activePointerId = pointerId;
+      startX = clientX;
+      startY = clientY;
+      startScrollX = window.scrollX;
+      startScrollY = window.scrollY;
+      pressTimer = window.setTimeout(() => {
+        pressTimer = 0;
+        openThemeMenu();
+      }, longPressDelay);
+    };
+
+    const movePress = (pointerId, clientX, clientY) => {
+      if (pointerId !== activePointerId) return;
+      if (Math.hypot(clientX - startX, clientY - startY) > movementTolerance) clearPress();
+    };
+
+    const endPress = (pointerId) => {
+      if (pointerId === activePointerId) clearPress();
+    };
+
+    const handlePointerDown = (event) => {
+      if (!isTouchPointer(event)) return;
+      beginPress(event.pointerId, event.clientX, event.clientY, event.target);
+    };
+
+    const handlePointerMove = (event) => {
+      movePress(event.pointerId, event.clientX, event.clientY);
+    };
+
+    const handlePointerEnd = (event) => {
+      endPress(event.pointerId);
+    };
+
+    const handleTouchStart = (event) => {
+      if (event.touches.length !== 1) return;
+      const touch = event.touches[0];
+      beginPress(touch.identifier, touch.clientX, touch.clientY, event.target);
+    };
+
+    const handleTouchMove = (event) => {
+      const touch = Array.from(event.touches).find((item) => item.identifier === activePointerId);
+      if (touch) movePress(touch.identifier, touch.clientX, touch.clientY);
+    };
+
+    const handleTouchEnd = (event) => {
+      const touch = Array.from(event.changedTouches).find((item) => item.identifier === activePointerId);
+      if (touch) endPress(touch.identifier);
+    };
+
+    const suppressNativeContextMenu = (event) => {
+      if (Date.now() >= suppressContextMenuUntil) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    };
+
+    const suppressSyntheticClick = (event) => {
+      if (!suppressNextClick || performance.now() >= suppressClickUntil) {
+        suppressNextClick = false;
+        return;
+      }
+      suppressNextClick = false;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    };
+
+    const handleScroll = () => {
+      if (activePointerId === null) return;
+      if (Math.hypot(window.scrollX - startScrollX, window.scrollY - startScrollY) > movementTolerance) clearPress();
+    };
+
+    const preventLockedSelection = (event) => {
+      if (!isSelectionLocked() || isEditableTarget(event.target)) return;
+      event.preventDefault();
+    };
+
+    const preventLockedDrag = (event) => {
+      const target = event.target instanceof Element ? event.target : null;
+      if (isSelectionLocked() && target?.closest("img, picture, canvas, video, svg")) event.preventDefault();
+    };
+
+    if ("PointerEvent" in window) {
+      window.addEventListener("pointerdown", handlePointerDown, { capture: true, passive: true, signal });
+      window.addEventListener("pointermove", handlePointerMove, { capture: true, passive: true, signal });
+      window.addEventListener("pointerup", handlePointerEnd, { capture: true, passive: true, signal });
+      window.addEventListener("pointercancel", handlePointerEnd, { capture: true, passive: true, signal });
+    } else {
+      window.addEventListener("touchstart", handleTouchStart, { capture: true, passive: true, signal });
+      window.addEventListener("touchmove", handleTouchMove, { capture: true, passive: true, signal });
+      window.addEventListener("touchend", handleTouchEnd, { capture: true, passive: true, signal });
+      window.addEventListener("touchcancel", clearPress, { capture: true, passive: true, signal });
+    }
+    window.addEventListener("contextmenu", suppressNativeContextMenu, { capture: true, signal });
+    window.addEventListener("click", suppressSyntheticClick, { capture: true, signal });
+    window.addEventListener("scroll", handleScroll, { passive: true, signal });
+    document.addEventListener("selectstart", preventLockedSelection, { capture: true, signal });
+    document.addEventListener("dragstart", preventLockedDrag, { capture: true, signal });
+    document.addEventListener("visibilitychange", clearPress, { signal });
+
+    if (isSelectionLocked()) {
+      document.querySelectorAll("img, video").forEach((asset) => asset.setAttribute("draggable", "false"));
+    }
+
+    const cleanup = () => {
+      if (pressTimer) window.clearTimeout(pressTimer);
+      pressTimer = 0;
+      lifecycle.abort();
+      if (window.__yuimiThemeLongPressCleanup === cleanup) {
+        window.__yuimiThemeLongPressCleanup = null;
+      }
+    };
+    window.__yuimiThemeLongPressCleanup = cleanup;
+  })();
+</script><script type="module" src="/zai-tu-zhong-gallery/_astro/BlankLayout.astro_astro_type_script_index_0_lang.B8_34qvW.js"></script></body></html>

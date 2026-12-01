@@ -1,0 +1,727 @@
+<!DOCTYPE html><html data-pages-base="/zai-tu-zhong-gallery" lang="zh-CN" data-theme="blank"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><script data-astro-rerun>
+  (() => {
+    window.__yuimiPerformanceProfileCleanup?.();
+
+    const lifecycle = new AbortController();
+    const root = document.documentElement;
+    const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    let resizeTimer = 0;
+
+    const applyProfile = () => {
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const coarsePointer = window.matchMedia("(pointer: coarse)").matches;
+      const compactViewport = window.matchMedia("(max-width: 820px)").matches;
+      const mobile = coarsePointer || compactViewport;
+      const memory = Number(navigator.deviceMemory) || 0;
+      const cores = Number(navigator.hardwareConcurrency) || 0;
+      const effectiveType = String(connection?.effectiveType || "").toLowerCase();
+      const constrainedNetwork = Boolean(connection?.saveData) || /(^|-)2g$/.test(effectiveType);
+      const constrainedDevice = mobile && ((memory > 0 && memory <= 2) || (cores > 0 && cores <= 2));
+      const profile = reducedMotion || constrainedNetwork || constrainedDevice
+        ? "lite"
+        : mobile
+          ? "mobile"
+          : "full";
+
+      root.dataset.yuimiPerformance = profile;
+      root.dataset.yuimiPointer = coarsePointer ? "coarse" : "fine";
+    };
+
+    const applyVisibility = () => {
+      root.dataset.yuimiVisibility = document.visibilityState;
+    };
+
+    const scheduleProfileRefresh = () => {
+      if (resizeTimer) window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        resizeTimer = 0;
+        applyProfile();
+      }, 180);
+    };
+
+    applyProfile();
+    applyVisibility();
+    window.addEventListener("resize", scheduleProfileRefresh, { passive: true, signal: lifecycle.signal });
+    window.addEventListener("orientationchange", scheduleProfileRefresh, { passive: true, signal: lifecycle.signal });
+    document.addEventListener("visibilitychange", applyVisibility, { signal: lifecycle.signal });
+    connection?.addEventListener?.("change", applyProfile, { signal: lifecycle.signal });
+
+    const cleanup = () => {
+      if (resizeTimer) window.clearTimeout(resizeTimer);
+      resizeTimer = 0;
+      lifecycle.abort();
+      if (window.__yuimiPerformanceProfileCleanup === cleanup) {
+        window.__yuimiPerformanceProfileCleanup = null;
+      }
+    };
+    window.__yuimiPerformanceProfileCleanup = cleanup;
+  })();
+</script><meta name="description" content="AstrBot 部署教程：从宝塔 Docker 环境、AstrBot 与 NapCat 安装,到 OneBot v11、WebSocket、模型配置和 QQ 收发消息测试."><meta name="author" content="喝益胃 / Yuimi-chaya"><meta name="creator" content="喝益胃 / Yuimi-chaya"><meta name="publisher" content="Along the Way"><meta name="keywords" content="杨钧皓, PIGCY, Along the Way, 个人博客, 二次元, 技术开发, Astro, AstrBot, AstrBot 部署, AstrBot 部署教程, AstrBot 教程, 宝塔部署 AstrBot, NapCat 部署, QQ 机器人部署, OneBot v11, WebSocket, Docker, NapCat, QQ机器人, 宝塔面板"><meta name="application-name" content="Along the Way"><meta property="og:locale" content="zh_CN"><meta property="og:type" content="article"><meta property="og:site_name" content="Along the Way"><meta property="og:title" content="AstrBot 部署教程：宝塔面板 + NapCat 搭建 QQ 机器人 | Yuimi Lab Blank"><meta property="og:description" content="AstrBot 部署教程：从宝塔 Docker 环境、AstrBot 与 NapCat 安装,到 OneBot v11、WebSocket、模型配置和 QQ 收发消息测试."><meta property="og:url" content="https://yuimi-chaya.github.io/blog/astrbot-napcat-baota-deploy/"><meta property="og:image" content="https://yuimi-chaya.github.io/blog-covers/cover-08.webp"><meta property="og:image:alt" content="AstrBot 部署教程：宝塔面板 + NapCat 搭建 QQ 机器人 封面"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="AstrBot 部署教程：宝塔面板 + NapCat 搭建 QQ 机器人 | Yuimi Lab Blank"><meta name="twitter:description" content="AstrBot 部署教程：从宝塔 Docker 环境、AstrBot 与 NapCat 安装,到 OneBot v11、WebSocket、模型配置和 QQ 收发消息测试."><meta name="twitter:image" content="https://yuimi-chaya.github.io/blog-covers/cover-08.webp"><meta property="article:author" content="https://yuimi-chaya.github.io/about/"><meta property="article:published_time" content="2026-05-19T00:00:00.000Z"><meta property="article:modified_time" content="2026-05-19T00:00:00.000Z"><meta property="article:section" content="tech"><meta property="article:tag" content="AstrBot"><meta property="article:tag" content="NapCat"><meta property="article:tag" content="QQ机器人"><meta property="article:tag" content="宝塔面板"><meta property="article:tag" content="Docker"><link rel="author" href="https://yuimi-chaya.github.io/about/"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://yuimi-chaya.github.io/#person","name":"喝益胃","alternateName":["Yuimi-chaya"],"url":"https://yuimi-chaya.github.io/about/","image":"https://yuimi-chaya.github.io/themes/kisara/assets/profile.webp","description":"二次元技术宅 / 兴趣驱动型折腾人，喜欢研究有意思的小东西，也喜欢把开发记录做得清透一点。","sameAs":["https://github.com/Yuimi-chaya","https://space.bilibili.com/494350222"]},{"@type":"WebPage","@id":"https://yuimi-chaya.github.io/blog/astrbot-napcat-baota-deploy/#webpage","url":"https://yuimi-chaya.github.io/blog/astrbot-napcat-baota-deploy/","name":"AstrBot 部署教程：宝塔面板 + NapCat 搭建 QQ 机器人 | Yuimi Lab Blank","description":"AstrBot 部署教程：从宝塔 Docker 环境、AstrBot 与 NapCat 安装,到 OneBot v11、WebSocket、模型配置和 QQ 收发消息测试.","inLanguage":"zh-CN","isPartOf":{"@id":"https://yuimi-chaya.github.io/#website"},"author":{"@id":"https://yuimi-chaya.github.io/#person"},"mainEntity":{"@id":"https://yuimi-chaya.github.io/blog/astrbot-napcat-baota-deploy/#article"}},{"@type":"BlogPosting","@id":"https://yuimi-chaya.github.io/blog/astrbot-napcat-baota-deploy/#article","url":"https://yuimi-chaya.github.io/blog/astrbot-napcat-baota-deploy/","headline":"AstrBot 部署教程：宝塔面板 + NapCat 搭建 QQ 机器人","description":"AstrBot 部署教程：从宝塔 Docker 环境、AstrBot 与 NapCat 安装,到 OneBot v11、WebSocket、模型配置和 QQ 收发消息测试.","datePublished":"2026-05-19T00:00:00.000Z","dateModified":"2026-05-19T00:00:00.000Z","inLanguage":"zh-CN","articleSection":"tech","keywords":"AstrBot, AstrBot 部署, AstrBot 部署教程, AstrBot 教程, 宝塔部署 AstrBot, NapCat 部署, QQ 机器人部署, OneBot v11, WebSocket, Docker, NapCat, QQ机器人, 宝塔面板","image":"https://yuimi-chaya.github.io/blog-covers/cover-08.webp","mainEntityOfPage":{"@id":"https://yuimi-chaya.github.io/blog/astrbot-napcat-baota-deploy/#webpage"},"isPartOf":{"@id":"https://yuimi-chaya.github.io/#website"},"author":{"@id":"https://yuimi-chaya.github.io/#person"},"publisher":{"@id":"https://yuimi-chaya.github.io/#person"}}]}</script><meta name="theme-color" content="#ffffff"><meta name="robots" content="noindex,follow"><link rel="canonical" href="https://yuimi-chaya.github.io/blog/astrbot-napcat-baota-deploy/"><script>(function(){const config = {"currentTheme":"blank","honorPreference":true,"defaultTheme":"kisara","storageKey":"yuimi-theme-id-v2","themes":[{"id":"fuyukawa-kagari","label":"Fuyukawa Kagari","routePrefix":"/zai-tu-zhong-gallery/themes/fuyukawa-kagari"},{"id":"blank","label":"Blank","routePrefix":"/zai-tu-zhong-gallery/themes/blank"},{"id":"kisara","label":"Kisara","routePrefix":"/zai-tu-zhong-gallery/themes/kisara"}]};
+
+  (() => {
+    const themeIds = config.themes.map((theme) => theme.id);
+    const pagesBase = document.documentElement.dataset.pagesBase ?? "";
+
+    const readPreference = () => {
+      try {
+        return window.localStorage.getItem(config.storageKey);
+      } catch {
+        return null;
+      }
+    };
+
+    const writePreference = (themeId) => {
+      try {
+        window.localStorage.setItem(config.storageKey, themeId);
+      } catch {
+        // Direct themed routes still work when storage is unavailable.
+      }
+    };
+
+    const clearPreference = () => {
+      try {
+        window.localStorage.removeItem(config.storageKey);
+      } catch {
+        // Ignore unavailable storage and continue with the default theme.
+      }
+    };
+
+    const canonicalPath = (pathname) => {
+      const normalized = pathname && pathname.startsWith("/") ? pathname : `/${pathname || ""}`;
+      const prefixed = [...config.themes]
+        .filter((theme) => theme.routePrefix)
+        .sort((a, b) => b.routePrefix.length - a.routePrefix.length);
+
+      for (const theme of prefixed) {
+        if (normalized === theme.routePrefix || normalized === `${theme.routePrefix}/`) return "/";
+        if (normalized.startsWith(`${theme.routePrefix}/`)) {
+          return normalized.slice(theme.routePrefix.length) || "/";
+        }
+      }
+
+      return (pagesBase && normalized.startsWith(`${pagesBase}/`)
+        ? normalized.slice(pagesBase.length)
+        : normalized) || "/";
+    };
+
+    const pathForTheme = (themeId, pathname) => {
+      const target = config.themes.find((theme) => theme.id === themeId)
+        || config.themes.find((theme) => theme.id === config.defaultTheme);
+      const path = canonicalPath(pathname);
+      if (target?.id === config.defaultTheme && !pagesBase) return path;
+      if (!target || !target.routePrefix) return path;
+      return path === "/" ? `${target.routePrefix}/` : `${target.routePrefix}${path}`;
+    };
+
+    let storedTheme = readPreference();
+    if (storedTheme && !themeIds.includes(storedTheme)) {
+      clearPreference();
+      storedTheme = null;
+    }
+
+    const isHistoryTraversal = (() => {
+      try {
+        return window.performance.getEntriesByType("navigation")[0]?.type === "back_forward";
+      } catch {
+        return false;
+      }
+    })();
+
+    const isExplicitThemeRoute = config.currentTheme !== config.defaultTheme;
+    if (isExplicitThemeRoute) {
+      writePreference(config.currentTheme);
+    } else if (isHistoryTraversal) {
+      writePreference(config.currentTheme);
+    } else if (config.honorPreference && storedTheme && storedTheme !== config.currentTheme) {
+      const destination = pathForTheme(storedTheme, window.location.pathname)
+        + window.location.search
+        + window.location.hash;
+      window.location.replace(destination);
+      return;
+    } else if (config.honorPreference) {
+      writePreference(config.currentTheme);
+    }
+
+    document.documentElement.dataset.theme = config.currentTheme;
+    window.__yuimiTheme = {
+      current: config.currentTheme,
+      themes: config.themes,
+      pathFor: (themeId, pathname = window.location.pathname) => pathForTheme(themeId, pathname),
+      select: (themeId, pathname = window.location.pathname) => {
+        const targetTheme = themeIds.includes(themeId) ? themeId : config.defaultTheme;
+        writePreference(targetTheme);
+        if (targetTheme === config.currentTheme) return false;
+
+        const destination = pathForTheme(targetTheme, pathname)
+          + window.location.search
+          + window.location.hash;
+        window.location.assign(destination);
+        return true;
+      }
+    };
+
+    window.addEventListener("pageshow", (event) => {
+      if (!event.persisted) return;
+      writePreference(config.currentTheme);
+      document.documentElement.dataset.theme = config.currentTheme;
+      if (window.__yuimiTheme) window.__yuimiTheme.current = config.currentTheme;
+    });
+  })();
+})();</script><script>
+  (() => {
+    const renderSignal = () => {
+      const heart = [
+        "  **   ** ",
+        " **** ****",
+        "***********",
+        " ********* ",
+        "  *******  ",
+        "   *****   ",
+        "    ***    ",
+        "     *     "
+      ];
+      const key = [
+        "  .----.    ",
+        " /      \\   ",
+        "|  ()  |=====>",
+        " \\____/     ",
+        "    ||      ",
+        "====||===   ",
+        "    ||      ",
+        "    ||      "
+      ];
+      const art = heart
+        .map((line, index) => `${line.padEnd(18, " ")}${key[index]}`)
+        .join("\n");
+
+      console.log(
+        "%c" + art,
+        "color:#ff6b9d;font-family:monospace;font-size:13px;line-height:1.15;font-weight:700;"
+      );
+      console.log(
+        "%cYUIMI LAB  /  HIDDEN SIGNAL 01",
+        "color:#8fa7ff;font-family:monospace;font-size:12px;font-weight:700;letter-spacing:1px;"
+      );
+      console.log(
+        "%c♥ 记录心动，⚿ 保存好奇。你已经找到控制台里的小房间。",
+        "color:#f3b6ca;font-size:12px;"
+      );
+      console.log(
+        "%c愿每次打开网页，都能捡到一点灵感。输入 yuimiSignal() 可以再次呼出。",
+        "color:#aeb8d8;font-size:11px;"
+      );
+    };
+
+    window.yuimiSignal = renderSignal;
+    if (window.__yuimiConsoleEasterEggShown) return;
+    window.__yuimiConsoleEasterEggShown = true;
+    renderSignal();
+  })();
+</script><title>AstrBot 部署教程：宝塔面板 + NapCat 搭建 QQ 机器人 | Yuimi Lab Blank</title><link rel="stylesheet" href="/zai-tu-zhong-gallery/_astro/blank.JRh-_G9N.css"><style>body[data-yuimi-selection-lock=true],body[data-yuimi-selection-lock=true] :where(*){-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}body[data-yuimi-selection-lock=true] :where(input,textarea,select,option,[contenteditable=true]){-webkit-touch-callout:default;-webkit-user-select:text;user-select:text}body[data-yuimi-selection-lock=true] :where(img,picture,canvas,video,svg){-webkit-user-drag:none}
+</style><script type="module" src="/zai-tu-zhong-gallery/_astro/page.BsjpKRhg.js"></script></head><body data-blank data-pagefind-ignore data-yuimi-article-page="true"><a class="blank-skip-link" href="#blank-main">跳到正文</a><header class="blank-header"><div class="blank-header-inner"><a class="blank-wordmark" href="/zai-tu-zhong-gallery/themes/blank/" aria-label="Yuimi Lab 首页"><strong>yuimi<span aria-hidden="true">.</span></strong><span class="blank-edition">BLANK / 02</span></a><nav class="blank-nav" aria-label="主导航"><a href="/zai-tu-zhong-gallery/themes/blank/"><span class="blank-nav-number" aria-hidden="true">01</span>HOME</a><a href="/zai-tu-zhong-gallery/themes/blank/blog/" aria-current="page"><span class="blank-nav-number" aria-hidden="true">02</span>BLOG</a><a href="/zai-tu-zhong-gallery/themes/blank/games/"><span class="blank-nav-number" aria-hidden="true">03</span>GAME</a><a href="/zai-tu-zhong-gallery/themes/blank/projects/"><span class="blank-nav-number" aria-hidden="true">04</span>WORKS</a><a href="/zai-tu-zhong-gallery/themes/blank/about/"><span class="blank-nav-number" aria-hidden="true">05</span>ME</a></nav><button class="blank-icon-button blank-theme-trigger" type="button" data-blank-menu-trigger hidden aria-controls="blank-theme-menu" aria-expanded="false" aria-label="切换主题" title="切换主题"><svg width="19" height="19" viewBox="0 0 24 24" data-icon="tabler:palette"><symbol id="ai:tabler:palette"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 21a9 9 0 0 1 0-18c4.97 0 9 3.582 9 8c0 1.06-.474 2.078-1.318 2.828S17.693 15 16.5 15H14a2 2 0 0 0-1 3.75A1.3 1.3 0 0 1 12 21"/><path d="M7.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0-2 0m4-3a1 1 0 1 0 2 0a1 1 0 1 0-2 0m4 3a1 1 0 1 0 2 0a1 1 0 1 0-2 0"/></g></symbol><use href="#ai:tabler:palette"></use></svg><span class="blank-tooltip" aria-hidden="true">切换主题</span></button></div><div class="blank-reading-track" aria-hidden="true"><span data-blank-progress></span></div></header><main id="blank-main" class="blank-main blank-main--article" tabindex="-1"><div class="blank-article-topline"><a class="blank-text-link" href="/zai-tu-zhong-gallery/themes/blank/blog/"><svg width="17" height="17" viewBox="0 0 24 24" data-icon="tabler:arrow-left"><symbol id="ai:tabler:arrow-left"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12l6 6m-6-6l6-6"/></symbol><use href="#ai:tabler:arrow-left"></use></svg>全部文章</a><span class="blank-kicker">JOURNAL / 正文</span></div><header class="blank-article-header"><div class="blank-post-meta"><a href="/zai-tu-zhong-gallery/themes/blank/blog/?category=tech">技术开发</a><time datetime="2026-05-19T00:00:00.000Z">更新于 2026.05.19</time></div><h1>AstrBot 部署教程：宝塔面板 + NapCat 搭建 QQ 机器人</h1><p>从云服务器端口放行、宝塔 Docker 环境准备,到 AstrBot 与 NapCat 连接测试的一篇完整部署记录.</p><div class="blank-tag-line"><a href="/zai-tu-zhong-gallery/themes/blank/blog/?q=AstrBot">#AstrBot</a><a href="/zai-tu-zhong-gallery/themes/blank/blog/?q=NapCat">#NapCat</a><a href="/zai-tu-zhong-gallery/themes/blank/blog/?q=QQ%E6%9C%BA%E5%99%A8%E4%BA%BA">#QQ机器人</a><a href="/zai-tu-zhong-gallery/themes/blank/blog/?q=%E5%AE%9D%E5%A1%94%E9%9D%A2%E6%9D%BF">#宝塔面板</a><a href="/zai-tu-zhong-gallery/themes/blank/blog/?q=Docker">#Docker</a></div></header><div class="blank-article-shell"><aside class="blank-toc"><details open><summary><span>CONTENTS / 目录</span><svg width="16" height="16" viewBox="0 0 24 24" class="blank-disclosure-icon" data-icon="tabler:chevron-down"><symbol id="ai:tabler:chevron-down"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9l6 6l6-6"/></symbol><use href="#ai:tabler:chevron-down"></use></svg></summary><nav aria-label="文章目录" data-blank-toc><a class="depth-2" href="#这篇教程能做什么">这篇教程能做什么#</a><a class="depth-2" href="#先说风险">先说风险#</a><a class="depth-2" href="#准备工作">准备工作#</a><a class="depth-2" href="#需要放行的端口">需要放行的端口#</a><a class="depth-2" href="#1-放行云服务器安全组端口">1. 放行云服务器安全组端口#</a><a class="depth-2" href="#2-登录宝塔面板并准备-docker">2. 登录宝塔面板并准备 Docker#</a><a class="depth-2" href="#3-在宝塔中安装-astrbot">3. 在宝塔中安装 AstrBot#</a><a class="depth-2" href="#4-放行并登录-astrbot-webui">4. 放行并登录 AstrBot WebUI#</a><a class="depth-2" href="#5-手动创建-napcat-容器">5. 手动创建 NapCat 容器#</a><a class="depth-2" href="#6-保存-token-并登录-napcat">6. 保存 token 并登录 NapCat#</a><a class="depth-2" href="#7-登录-qq-bot-号">7. 登录 QQ bot 号#</a><a class="depth-2" href="#8-配置-astrbot-模型提供方">8. 配置 AstrBot 模型提供方#</a><a class="depth-2" href="#9-填入-api-key-并选择模型">9. 填入 API Key 并选择模型#</a><a class="depth-2" href="#10-配置-astrbot-与-napcat-的连接">10. 配置 AstrBot 与 NapCat 的连接#</a><a class="depth-3" href="#在-astrbot-中创建-onebot-v11">在 AstrBot 中创建 OneBot v11#</a><a class="depth-3" href="#在-napcat-中新增-websocket-客户端">在 NapCat 中新增 WebSocket 客户端#</a><a class="depth-2" href="#11-发送-qq-消息测试">11. 发送 QQ 消息测试#</a><a class="depth-2" href="#完成检查清单">完成检查清单#</a><a class="depth-2" href="#常见问题">常见问题#</a><a class="depth-3" href="#webui-打不开">WebUI 打不开#</a><a class="depth-3" href="#端口放行了还是访问不了">端口放行了还是访问不了#</a><a class="depth-3" href="#napcat-token-找不到">NapCat token 找不到#</a><a class="depth-3" href="#qq-登录失败">QQ 登录失败#</a><a class="depth-3" href="#astrbot-收不到-qq-消息">AstrBot 收不到 QQ 消息#</a><a class="depth-3" href="#模型配置后不回复">模型配置后不回复#</a><a class="depth-3" href="#docker-内互联失败">Docker 内互联失败#</a><a class="depth-2" href="#安全提醒">安全提醒#</a><a class="depth-2" href="#参考资料">参考资料#</a></nav></details></aside><article class="blank-article-body"><div class="blank-prose" data-blank-prose><p>从云服务器准备到 QQ 收发消息测试,小白也能照着做</p>
+<p>作者：<strong>喝益胃 / Yuimi-chaya</strong><br>
+Bilibili 主页：<a href="https://space.bilibili.com/494350222">https://space.bilibili.com/494350222</a></p>
+<blockquote>
+<p>创作声明：本文由作者提供实践经验与截图,并使用 AI 辅助整理、改写和排版.教程内容会尽量保持清晰准确,但 AstrBot、NapCat、宝塔面板和各云厂商界面可能随版本变化,请以实际页面和官方文档为准</p>
+</blockquote>
+<h2 id="这篇教程能做什么">这篇教程能做什么<a class="heading-anchor" aria-label="复制标题链接" href="#这篇教程能做什么">#</a></h2>
+<p>这篇文章会带你完成：</p>
+<ul>
+<li>云服务器端口放行</li>
+<li>宝塔 Docker 环境准备</li>
+<li>AstrBot 部署</li>
+<li>NapCat 部署</li>
+<li>模型提供方配置</li>
+<li>OneBot v11 / WebSocket 连接</li>
+<li>QQ 消息测试</li>
+</ul>
+<p>做完以后,你的 QQ bot 可以收到消息,并让 AstrBot 调用模型回复</p>
+<h2 id="先说风险">先说风险<a class="heading-anchor" aria-label="复制标题链接" href="#先说风险">#</a></h2>
+<p>token、API Key、服务器 IP、QQ 账号都不要公开</p>
+<p>建议使用 QQ 小号做 bot,不建议直接使用常用大号.重要提示词、人设、配置文件、插件数据也建议及时备份.机器人部署、账号登录、记忆类插件、模型调用都有一定风险,请确认理解后再继续.</p>
+<h2 id="准备工作">准备工作<a class="heading-anchor" aria-label="复制标题链接" href="#准备工作">#</a></h2>
+<p>正式开始前,先准备下面这些东西：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>准备项</th><th>用途</th><th>建议</th></tr></thead><tbody><tr><td>云服务器</td><td>运行 AstrBot 和 NapCat</td><td>腾讯云、阿里云、AWS 等都可以,本文以宝塔面板操作为主</td></tr><tr><td>宝塔面板</td><td>图形化管理 Docker、容器和端口</td><td>先确认能正常登录宝塔后台</td></tr><tr><td>QQ 小号</td><td>作为 bot 账号登录 NapCat</td><td>不要用常用大号,首次登录可能触发风控</td></tr><tr><td>模型 API Key</td><td>让 AstrBot 调用大模型回复消息</td><td>DeepSeek、硅基流动等都可以,注意余额和模型名</td></tr><tr><td>浏览器</td><td>打开 AstrBot WebUI 和 NapCat WebUI</td><td>建议同时开两个标签页,后面会来回切换</td></tr></tbody></table>
+<h2 id="需要放行的端口">需要放行的端口<a class="heading-anchor" aria-label="复制标题链接" href="#需要放行的端口">#</a></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>端口</th><th>用途</th><th>是否必需</th><th>说明</th></tr></thead><tbody><tr><td><code>6185</code></td><td>AstrBot WebUI</td><td>必需</td><td>浏览器访问 AstrBot 后台,例如 <code>http://服务器IP:6185</code></td></tr><tr><td><code>6099</code></td><td>NapCat WebUI</td><td>必需</td><td>浏览器访问 NapCat 后台,例如 <code>http://服务器IP:6099</code></td></tr><tr><td><code>3000 / 3001</code></td><td>NapCat 容器端口</td><td>按截图保留</td><td>用于 NapCat 容器内部服务,手动创建容器时按截图映射即可</td></tr><tr><td><code>6199</code></td><td>AstrBot OneBot v11 反向 WebSocket</td><td>QQ 对接需要</td><td>NapCat 会通过 <code>ws://服务器IP:6199/ws</code> 连接到 AstrBot</td></tr></tbody></table>
+<blockquote>
+<p>注意：云服务商安全组和宝塔系统防火墙是两层东西.只在宝塔里放行不一定够,云服务器控制台里的安全组也要放行</p>
+</blockquote>
+<h2 id="1-放行云服务器安全组端口">1. 放行云服务器安全组端口<a class="heading-anchor" aria-label="复制标题链接" href="#1-放行云服务器安全组端口">#</a></h2>
+<p>进入云服务器控制台,找到安全组或防火墙规则,放行上面清单里的 TCP 端口</p>
+<p>不同厂商页面不一样,但核心字段基本相同：来源、协议、端口、策略</p>
+<p><img src="/zai-tu-zhong-gallery/blog-assets/astrbot-napcat-baota/01-cloud-firewall.webp" alt="腾讯云轻量服务器防火墙页面"></p>
+<p>添加规则时,可以选择 TCP,也可以按自己的安全策略把来源 IP 改得更严格</p>
+<p><img src="/zai-tu-zhong-gallery/blog-assets/astrbot-napcat-baota/02-firewall-rule-fields.webp" alt="安全组规则字段"></p>
+<p>确认规则保存后,列表里应该能看到 <code>6185</code>、<code>6099</code>、<code>6199</code> 等端口.如果你为了省事临时放行 <code>ALL</code>,测试完成后建议改回只放行需要的端口.</p>
+<h2 id="2-登录宝塔面板并准备-docker">2. 登录宝塔面板并准备 Docker<a class="heading-anchor" aria-label="复制标题链接" href="#2-登录宝塔面板并准备-docker">#</a></h2>
+<p>打开宝塔面板,进入服务器的应用管理或 Docker 模块.本文使用宝塔自带的 Docker 图形化界面,不要求你熟悉命令行.</p>
+<p><img src="/zai-tu-zhong-gallery/blog-assets/astrbot-napcat-baota/03-baota-app-management.webp" alt="宝塔应用管理"></p>
+<p>在宝塔左侧进入 Docker.如果提示未安装 Docker 模块,先点击立即安装</p>
+<p><img src="/zai-tu-zhong-gallery/blog-assets/astrbot-napcat-baota/04-install-docker-module.webp" alt="安装宝塔 Docker 模块"></p>
+<p>确认 Docker 页面能正常打开,并且顶部可以看到应用商店、容器、镜像等菜单</p>
+<h2 id="3-在宝塔中安装-astrbot">3. 在宝塔中安装 AstrBot<a class="heading-anchor" aria-label="复制标题链接" href="#3-在宝塔中安装-astrbot">#</a></h2>
+<p>在宝塔 Docker 的应用商店中搜索 AstrBot,点击安装并等待容器启动</p>
+<p><img src="/zai-tu-zhong-gallery/blog-assets/astrbot-napcat-baota/05-search-astrbot.webp" alt="搜索 AstrBot"></p>
+<p>安装 AstrBot 时,可以检查名称、版本、端口和自定义配置.新手通常只需要确认 WebUI 端口是 <code>6185</code>.</p>
+<p><img src="/zai-tu-zhong-gallery/blog-assets/astrbot-napcat-baota/06-astrbot-install-options.webp" alt="AstrBot 安装配置"></p>
+<p>安装完成后,先不要急着配置模型.先确认容器能启动,再处理 WebUI 访问端口</p>
+<p>AstrBot 启动日志中出现 WebUI 地址,说明后台服务已经跑起来</p>
+<p><img src="/zai-tu-zhong-gallery/blog-assets/astrbot-napcat-baota/07-astrbot-webui-log.webp" alt="AstrBot WebUI 启动日志"></p>
+<p>如果你更习惯用容器编排管理服务,也可以参考下面这种配置.重点是 <code>6185</code> 用于 WebUI,<code>6199</code> 用于 OneBot v11 / aiocqhttp 连接,数据目录要映射出来方便备份.</p>
+<p><img src="/zai-tu-zhong-gallery/blog-assets/astrbot-napcat-baota/08-compose-ports.webp" alt="容器编排中开放 AstrBot 端口"></p>
+<p>参考 <code>docker-compose.yml</code>：</p>
+<div class="expressive-code"><style>.expressive-code{font-family:var(--ec-uiFontFml);font-size:var(--ec-uiFontSize);font-weight:var(--ec-uiFontWg);line-height:var(--ec-uiLineHt);text-size-adjust:none;-webkit-text-size-adjust:none}.expressive-code *:not(:is(svg, svg *)){all:revert;box-sizing:border-box}.expressive-code pre{display:flex;margin:0;padding:0;border:var(--ec-brdWd) solid var(--ec-brdCol);border-radius:calc(var(--ec-brdRad) + var(--ec-brdWd));background:var(--ec-codeBg)}.expressive-code pre:focus-visible{outline:3px solid var(--ec-focusBrd);outline-offset:-3px}.expressive-code pre > code{all:unset;display:block;flex:1 0 100%;padding:var(--ec-codePadBlk) 0;color:var(--ec-codeFg);font-family:var(--ec-codeFontFml);font-size:var(--ec-codeFontSize);font-weight:var(--ec-codeFontWg);line-height:var(--ec-codeLineHt)}.expressive-code pre{overflow-x:auto}.expressive-code pre.wrap .ec-line .code{white-space:pre-wrap;overflow-wrap:break-word;min-width:min(20ch, var(--ecMaxLine, 20ch))}.expressive-code pre.wrap .ec-line .code span.indent{white-space:pre}.expressive-code pre::-webkit-scrollbar,.expressive-code pre::-webkit-scrollbar-track{background-color:inherit;border-radius:calc(var(--ec-brdRad) + var(--ec-brdWd));border-top-left-radius:0;border-top-right-radius:0}.expressive-code pre::-webkit-scrollbar-thumb{background-color:var(--ec-sbThumbCol);border:4px solid transparent;background-clip:content-box;border-radius:10px}.expressive-code pre::-webkit-scrollbar-thumb:hover{background-color:var(--ec-sbThumbHoverCol)}.expressive-code pre::-webkit-scrollbar-corner{background:transparent}.expressive-code .ec-line{direction:ltr;unicode-bidi:isolate;display:grid;grid-template-areas:'gutter code';grid-template-columns:auto 1fr;position:relative}.expressive-code .ec-line .gutter{grid-area:gutter;color:var(--ec-gtrFg)}.expressive-code .ec-line .gutter > *{pointer-events:none;user-select:none;-webkit-user-select:none}.expressive-code .ec-line .gutter ~ .code{--ecLineBrdCol:var(--ec-gtrBrdCol)}.expressive-code .ec-line.highlight .gutter{color:var(--ec-gtrHlFg)}.expressive-code .ec-line .code{grid-area:code;position:relative;box-sizing:content-box;padding-inline-start:calc(var(--ecIndent, 0ch) + var(--ec-codePadInl) - var(--ecGtrBrdWd));padding-inline-end:var(--ec-codePadInl);text-indent:calc(var(--ecIndent, 0ch) * -1)}.expressive-code .ec-line .code::before,.expressive-code .ec-line .code::after,.expressive-code .ec-line .code :where(*){text-indent:0}.expressive-code .ec-line .code{--ecGtrBrdWd:var(--ec-gtrBrdWd);border-inline-start:var(--ecGtrBrdWd) solid var(--ecLineBrdCol, transparent)}.expressive-code .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);white-space:nowrap;border-width:0}.expressive-code .ec-line.mark{--tmLineBgCol:var(--ec-tm-markBg)}.expressive-code .ec-line.mark .code{--ecLineBrdCol:var(--ec-tm-markBrdCol)}.expressive-code .ec-line.ins{--tmLineBgCol:var(--ec-tm-insBg);--tmLabel:var(--ec-tm-insDiffIndContent)}.expressive-code .ec-line.ins .code{--ecLineBrdCol:var(--ec-tm-insBrdCol)}.expressive-code .ec-line.ins .code::before{color:var(--ec-tm-insDiffIndCol)}.expressive-code .ec-line.del{--tmLineBgCol:var(--ec-tm-delBg);--tmLabel:var(--ec-tm-delDiffIndContent)}.expressive-code .ec-line.del .code{--ecLineBrdCol:var(--ec-tm-delBrdCol)}.expressive-code .ec-line.del .code::before{color:var(--ec-tm-delDiffIndCol)}.expressive-code .ec-line.mark,.expressive-code .ec-line.ins,.expressive-code .ec-line.del{background:var(--tmLineBgCol)}.expressive-code .ec-line.mark .code,.expressive-code .ec-line.ins .code,.expressive-code .ec-line.del .code{--ecGtrBrdWd:var(--ec-tm-lineMarkerAccentWd)}.expressive-code .ec-line.mark .code::before,.expressive-code .ec-line.ins .code::before,.expressive-code .ec-line.del .code::before{display:block;position:absolute;left:0;box-sizing:border-box;content:var(--tmLabel, ' ');padding-inline-start:var(--ec-tm-lineDiffIndMargLeft);text-align:center;white-space:pre}.expressive-code .ec-line.mark.tm-label .code::before,.expressive-code .ec-line.ins.tm-label .code::before,.expressive-code .ec-line.del.tm-label .code::before{background:var(--ecLineBrdCol);padding:0 calc(var(--ec-tm-lineMarkerLabelPadInl) + var(--ec-tm-lineMarkerAccentWd)) 0 var(--ec-tm-lineMarkerLabelPadInl);color:var(--ec-tm-lineMarkerLabelCol)}.expressive-code .ec-line mark{--tmInlineBgCol:var(--ec-tm-markBg);--tmInlineBrdCol:var(--ec-tm-markBrdCol)}.expressive-code .ec-line ins{--tmInlineBgCol:var(--ec-tm-insBg);--tmInlineBrdCol:var(--ec-tm-insBrdCol)}.expressive-code .ec-line del{--tmInlineBgCol:var(--ec-tm-delBg);--tmInlineBrdCol:var(--ec-tm-delBrdCol)}.expressive-code .ec-line mark,.expressive-code .ec-line ins,.expressive-code .ec-line del{all:unset;display:inline-block;position:relative;--tmBrdL:var(--ec-tm-inlMarkerBrdWd);--tmBrdR:var(--ec-tm-inlMarkerBrdWd);--tmRadL:var(--ec-tm-inlMarkerBrdRad);--tmRadR:var(--ec-tm-inlMarkerBrdRad);margin-inline:0.025rem;padding-inline:var(--ec-tm-inlMarkerPad);border-radius:var(--tmRadL) var(--tmRadR) var(--tmRadR) var(--tmRadL);background:var(--tmInlineBgCol);background-clip:padding-box}.expressive-code .ec-line mark.open-start,.expressive-code .ec-line ins.open-start,.expressive-code .ec-line del.open-start{margin-inline-start:0;padding-inline-start:0;--tmBrdL:0px;--tmRadL:0}.expressive-code .ec-line mark.open-end,.expressive-code .ec-line ins.open-end,.expressive-code .ec-line del.open-end{margin-inline-end:0;padding-inline-end:0;--tmBrdR:0px;--tmRadR:0}.expressive-code .ec-line mark::before,.expressive-code .ec-line ins::before,.expressive-code .ec-line del::before{content:'';position:absolute;pointer-events:none;display:inline-block;inset:0;border-radius:var(--tmRadL) var(--tmRadR) var(--tmRadR) var(--tmRadL);border:var(--ec-tm-inlMarkerBrdWd) solid var(--tmInlineBrdCol);border-inline-width:var(--tmBrdL) var(--tmBrdR)}.expressive-code .frame{all:unset;position:relative;display:block;--header-border-radius:calc(var(--ec-brdRad) + var(--ec-brdWd));--tab-border-radius:calc(var(--ec-frm-edTabBrdRad) + var(--ec-brdWd));--button-spacing:0.4rem;--code-background:var(--ec-frm-edBg);border-radius:var(--header-border-radius);box-shadow:var(--ec-frm-frameBoxShdCssVal)}.expressive-code .frame .header{display:none;z-index:1;position:relative;border-radius:var(--header-border-radius) var(--header-border-radius) 0 0}.expressive-code .frame.has-title pre,.expressive-code .frame.has-title code,.expressive-code .frame.is-terminal pre,.expressive-code .frame.is-terminal code{border-top:none;border-top-left-radius:0;border-top-right-radius:0}.expressive-code .frame .title:empty:before{content:'\a0'}.expressive-code .frame.has-title:not(.is-terminal){--button-spacing:calc(1.9rem + 2 * (var(--ec-uiPadBlk) + var(--ec-frm-edActTabIndHt)))}.expressive-code .frame.has-title:not(.is-terminal) .title{position:relative;color:var(--ec-frm-edActTabFg);background:var(--ec-frm-edActTabBg);background-clip:padding-box;margin-block-start:var(--ec-frm-edTabsMargBlkStart);padding:calc(var(--ec-uiPadBlk) + var(--ec-frm-edActTabIndHt)) var(--ec-uiPadInl);border:var(--ec-brdWd) solid var(--ec-frm-edActTabBrdCol);border-radius:var(--tab-border-radius) var(--tab-border-radius) 0 0;border-bottom:none;overflow:hidden}.expressive-code .frame.has-title:not(.is-terminal) .title::after{content:'';position:absolute;pointer-events:none;inset:0;border-top:var(--ec-frm-edActTabIndHt) solid var(--ec-frm-edActTabIndTopCol);border-bottom:var(--ec-frm-edActTabIndHt) solid var(--ec-frm-edActTabIndBtmCol)}.expressive-code .frame.has-title:not(.is-terminal) .header{display:flex;background:linear-gradient(to top, var(--ec-frm-edTabBarBrdBtmCol) var(--ec-brdWd), transparent var(--ec-brdWd)),linear-gradient(var(--ec-frm-edTabBarBg), var(--ec-frm-edTabBarBg));background-repeat:no-repeat;padding-inline-start:var(--ec-frm-edTabsMargInlStart)}.expressive-code .frame.has-title:not(.is-terminal) .header::before{content:'';position:absolute;pointer-events:none;inset:0;border:var(--ec-brdWd) solid var(--ec-frm-edTabBarBrdCol);border-radius:inherit;border-bottom:none}.expressive-code .frame.is-terminal{--button-spacing:calc(1.9rem + var(--ec-brdWd) + 2 * var(--ec-uiPadBlk));--code-background:var(--ec-frm-trmBg)}.expressive-code .frame.is-terminal .header{display:flex;align-items:center;justify-content:center;padding-block:var(--ec-uiPadBlk);padding-block-end:calc(var(--ec-uiPadBlk) + var(--ec-brdWd));position:relative;font-weight:500;letter-spacing:0.025ch;color:var(--ec-frm-trmTtbFg);background:var(--ec-frm-trmTtbBg);border:var(--ec-brdWd) solid var(--ec-brdCol);border-bottom:none}.expressive-code .frame.is-terminal .header::before{content:'';position:absolute;pointer-events:none;left:var(--ec-uiPadInl);width:2.1rem;height:0.56rem;line-height:0;background-color:var(--ec-frm-trmTtbDotsFg);opacity:var(--ec-frm-trmTtbDotsOpa);-webkit-mask-image:var(--ec-frm-trmIcon);-webkit-mask-repeat:no-repeat;mask-image:var(--ec-frm-trmIcon);mask-repeat:no-repeat}.expressive-code .frame.is-terminal .header::after{content:'';position:absolute;pointer-events:none;inset:0;border-bottom:var(--ec-brdWd) solid var(--ec-frm-trmTtbBrdBtmCol)}.expressive-code .frame pre{background:var(--code-background)}.expressive-code .copy{display:flex;gap:0.25rem;flex-direction:row;position:absolute;inset-block-start:calc(var(--ec-brdWd) + var(--button-spacing));inset-inline-end:calc(var(--ec-brdWd) + var(--ec-uiPadInl) / 2)}@media (scripting: none){.expressive-code .copy{display:none}}.expressive-code .copy{direction:ltr;unicode-bidi:isolate}.expressive-code .copy button{position:relative;align-self:flex-end;margin:0;padding:0;border:none;border-radius:0.2rem;z-index:1;cursor:pointer;transition-property:opacity, background, border-color;transition-duration:0.2s;transition-timing-function:cubic-bezier(0.25, 0.46, 0.45, 0.94);width:2.5rem;height:2.5rem;background:var(--code-background);opacity:0.75}.expressive-code .copy button div{position:absolute;inset:0;border-radius:inherit;background:var(--ec-frm-inlBtnBg);opacity:var(--ec-frm-inlBtnBgIdleOpa);transition-property:inherit;transition-duration:inherit;transition-timing-function:inherit}.expressive-code .copy button::before{content:'';position:absolute;pointer-events:none;inset:0;border-radius:inherit;border:var(--ec-brdWd) solid var(--ec-frm-inlBtnBrd);opacity:var(--ec-frm-inlBtnBrdOpa)}.expressive-code .copy button::after{content:'';position:absolute;pointer-events:none;inset:0;background-color:var(--ec-frm-inlBtnFg);-webkit-mask-image:var(--ec-frm-copyIcon);-webkit-mask-repeat:no-repeat;mask-image:var(--ec-frm-copyIcon);mask-repeat:no-repeat;margin:0.475rem;line-height:0}.expressive-code .copy button:hover,.expressive-code .copy button:focus:focus-visible{opacity:1}.expressive-code .copy button:hover div,.expressive-code .copy button:focus:focus-visible div{opacity:var(--ec-frm-inlBtnBgHoverOrFocusOpa)}.expressive-code .copy button:active{opacity:1}.expressive-code .copy button:active div{opacity:var(--ec-frm-inlBtnBgActOpa)}.expressive-code .copy .feedback{--tooltip-arrow-size:0.35rem;--tooltip-bg:var(--ec-frm-tooltipSuccessBg);color:var(--ec-frm-tooltipSuccessFg);pointer-events:none;user-select:none;-webkit-user-select:none;position:relative;align-self:center;background-color:var(--tooltip-bg);z-index:99;padding:0.125rem 0.75rem;border-radius:0.2rem;margin-inline-end:var(--tooltip-arrow-size);opacity:0;transition-property:opacity, transform;transition-duration:0.2s;transition-timing-function:ease-in-out;transform:translate3d(0, 0.25rem, 0)}.expressive-code .copy .feedback::after{content:'';position:absolute;pointer-events:none;top:calc(50% - var(--tooltip-arrow-size));inset-inline-end:calc(-2 * (var(--tooltip-arrow-size) - 0.5px));border:var(--tooltip-arrow-size) solid transparent;border-inline-start-color:var(--tooltip-bg)}.expressive-code .copy .feedback.show{opacity:1;transform:translate3d(0, 0, 0)}@media (hover: hover){.expressive-code{}.expressive-code .copy button{opacity:0;width:2rem;height:2rem}.expressive-code .frame:hover .copy button:not(:hover),.expressive-code .frame:focus-within :focus-visible ~ .copy button:not(:hover),.expressive-code .frame .copy .feedback.show ~ button:not(:hover){opacity:0.75}}.expressive-code :nth-child(1 of .ec-line) .code{padding-inline-end:calc(2rem + var(--ec-codePadInl))}:root,:root:not([data-theme='github-dark']) .expressive-code[data-theme='github-dark']{--ec-brdRad:8px;--ec-brdWd:1.5px;--ec-brdCol:#1b1f23;--ec-codeFontFml:"Cascadia Code", "Fira Code", Consolas, monospace;--ec-codeFontSize:0.9rem;--ec-codeFontWg:400;--ec-codeLineHt:1.72;--ec-codePadBlk:1.1rem;--ec-codePadInl:1.25rem;--ec-codeBg:#111827;--ec-codeFg:#e1e4e8;--ec-codeSelBg:#3392ff44;--ec-gtrFg:#646c73;--ec-gtrBrdCol:#646c7333;--ec-gtrBrdWd:1.5px;--ec-gtrHlFg:#e1e4e88c;--ec-uiFontFml:"Cascadia Code", "Fira Code", Consolas, monospace;--ec-uiFontSize:0.9rem;--ec-uiFontWg:400;--ec-uiLineHt:1.65;--ec-uiPadBlk:0.25rem;--ec-uiPadInl:1rem;--ec-uiSelBg:#39414a;--ec-uiSelFg:#e1e4e8;--ec-focusBrd:#005cc5;--ec-sbThumbCol:#6a737d33;--ec-sbThumbHoverCol:#6a737db6;--ec-tm-lineMarkerAccentMarg:0rem;--ec-tm-lineMarkerAccentWd:0.15rem;--ec-tm-lineMarkerLabelPadInl:0.2rem;--ec-tm-lineMarkerLabelCol:white;--ec-tm-lineDiffIndMargLeft:0.3rem;--ec-tm-inlMarkerBrdWd:1.5px;--ec-tm-inlMarkerBrdRad:0.2rem;--ec-tm-inlMarkerPad:0.15rem;--ec-tm-insDiffIndContent:'+';--ec-tm-delDiffIndContent:'-';--ec-tm-markBg:#264a8980;--ec-tm-markBrdCol:#5570b3d0;--ec-tm-insBg:#26561c80;--ec-tm-insBrdCol:#4e7e41d0;--ec-tm-insDiffIndCol:#7eb070d0;--ec-tm-delBg:#81322b80;--ec-tm-delBrdCol:#ae594fd0;--ec-tm-delDiffIndCol:#e68a7ed0;--ec-frm-shdCol:#0000005b;--ec-frm-frameBoxShdCssVal:0 18px 38px rgba(12, 18, 31, 0.28);--ec-frm-edActTabBg:#111827;--ec-frm-edActTabFg:#e1e4e8;--ec-frm-edActTabBrdCol:transparent;--ec-frm-edActTabIndHt:1.5px;--ec-frm-edActTabIndTopCol:#f9826c;--ec-frm-edActTabIndBtmCol:#24292e;--ec-frm-edTabsMargInlStart:0;--ec-frm-edTabsMargBlkStart:0;--ec-frm-edTabBrdRad:8px;--ec-frm-edTabBarBg:#1f2428;--ec-frm-edTabBarBrdCol:#1b1f23;--ec-frm-edTabBarBrdBtmCol:#1b1f23;--ec-frm-edBg:#111827;--ec-frm-trmTtbFg:#31425f;--ec-frm-trmTtbDotsFg:#31425f;--ec-frm-trmTtbDotsOpa:0.15;--ec-frm-trmTtbBg:#fdf5f0;--ec-frm-trmTtbBrdBtmCol:#1b1f23;--ec-frm-trmBg:#1f2428;--ec-frm-inlBtnBg:#ffffff;--ec-frm-inlBtnBgIdleOpa:0;--ec-frm-inlBtnBgHoverOrFocusOpa:0.2;--ec-frm-inlBtnBgActOpa:0.3;--ec-frm-inlBtnFg:#31425f;--ec-frm-inlBtnBrd:#f7b7c8;--ec-frm-inlBtnBrdOpa:0.4;--ec-frm-tooltipSuccessBg:#228739;--ec-frm-tooltipSuccessFg:white;--ec-frm-copyIcon:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'black'%20stroke-width%3D'1.75'%3E%3Cpath%20d%3D'M3%2019a2%202%200%200%201-1-2V2a2%202%200%200%201%201-1h13a2%202%200%200%201%202%201'%2F%3E%3Crect%20x%3D'6'%20y%3D'5'%20width%3D'16'%20height%3D'18'%20rx%3D'1.5'%20ry%3D'1.5'%2F%3E%3C%2Fsvg%3E");--ec-frm-trmIcon:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2060%2016'%20preserveAspectRatio%3D'xMidYMid%20meet'%3E%3Ccircle%20cx%3D'8'%20cy%3D'8'%20r%3D'8'%2F%3E%3Ccircle%20cx%3D'30'%20cy%3D'8'%20r%3D'8'%2F%3E%3Ccircle%20cx%3D'52'%20cy%3D'8'%20r%3D'8'%2F%3E%3C%2Fsvg%3E")}.expressive-code .ec-line :where(span[style^='--']:not([class])),:root:not([data-theme='github-dark']) .expressive-code[data-theme='github-dark'] .ec-line :where(span[style^='--']:not([class])){color:var(--0, inherit);background-color:var(--0bg, transparent);font-style:var(--0fs, inherit);font-weight:var(--0fw, inherit);text-decoration:var(--0td, inherit)}</style><script type="module">try{(()=>{function a(e){if(!e)return;let t=e.getAttribute("tabindex")!==null,r=e.scrollWidth>e.clientWidth;r&&!t?(e.setAttribute("tabindex","0"),e.setAttribute("role","region")):!r&&t&&(e.removeAttribute("tabindex"),e.removeAttribute("role"))}var u=window.requestIdleCallback||(e=>setTimeout(e,1)),s=window.cancelIdleCallback||clearTimeout;function l(e){let t=new Set,r,n;return new ResizeObserver(c=>{c.forEach(o=>t.add(o.target)),r&&clearTimeout(r),n&&s(n),r=setTimeout(()=>{n&&s(n),n=u(()=>{t.forEach(o=>e(o)),t.clear()})},250)})}function i(e,t){e.querySelectorAll?.(".expressive-code pre > code").forEach(r=>{let n=r.parentElement;n&&t.observe(n)})}var d=l(a);i(document,d);var b=new MutationObserver(e=>e.forEach(t=>t.addedNodes.forEach(r=>{i(r,d)})));b.observe(document.body,{childList:!0,subtree:!0});document.addEventListener("astro:page-load",()=>{i(document,d)});})();}catch(e){console.error("[EC] tabindex-js-module failed:",e)}</script><script type="module">try{(()=>{function l(o){let e=document.createElement("pre");Object.assign(e.style,{opacity:"0",pointerEvents:"none",position:"absolute",overflow:"hidden",left:"0",top:"0",width:"20px",height:"20px",webkitUserSelect:"auto",userSelect:"all"}),e.ariaHidden="true",e.textContent=o,document.body.appendChild(e);let a=document.createRange();a.selectNode(e);let n=getSelection();if(!n)return!1;n.removeAllRanges(),n.addRange(a);let r=!1;try{r=document.execCommand("copy")}finally{n.removeAllRanges(),document.body.removeChild(e)}return r}async function u(o){let e=o.currentTarget,a=e.dataset,n=!1,r=a.code.replace(/\u007f/g,`
+`);try{await navigator.clipboard.writeText(r),n=!0}catch{n=l(r)}if(!n||e.parentNode?.querySelector(".feedback"))return;let c=e.parentNode?.querySelector("[aria-live]"),t=document.createElement("div");t.classList.add("feedback"),t.append(a.copied),c.append(t),t.offsetWidth,requestAnimationFrame(()=>t?.classList.add("show"));let s=()=>!t||t.classList.remove("show"),d=()=>{!t||parseFloat(getComputedStyle(t).opacity)>0||(t.remove(),t=void 0)};setTimeout(s,1500),setTimeout(d,2500),e.addEventListener("blur",s),t.addEventListener("transitioncancel",d),t.addEventListener("transitionend",d)}function i(o){o.querySelectorAll?.(".expressive-code .copy button").forEach(e=>e.addEventListener("click",u))}i(document);var m=new MutationObserver(o=>o.forEach(e=>e.addedNodes.forEach(a=>{i(a)})));m.observe(document.body,{childList:!0,subtree:!0});document.addEventListener("astro:page-load",()=>{i(document)});})();}catch(e){console.error("[EC] copy-js-module failed:",e)}</script><figure class="frame"><figcaption class="header"></figcaption><pre data-language="yaml" class="wrap" style="--ecMaxLine:57ch"><code><div class="ec-line"><div class="code"><span style="--0:#85E89D">services</span><span style="--0:#E1E4E8">:</span></div></div><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="indent">  </span><span style="--0:#85E89D">astrbot</span><span style="--0:#E1E4E8">:</span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">    </span><span style="--0:#85E89D">environment</span><span style="--0:#E1E4E8">:</span></div></div><div class="ec-line" style="--ecIndent:6ch"><div class="code"><span class="indent"><span style="--0:#E1E4E8">      </span></span><span style="--0:#E1E4E8">- </span><span style="--0:#9ECBFF">TZ=Asia/Shanghai</span><span style="--0:#E1E4E8"> </span><span style="--0:#899198"># 设置时区为上海</span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">    </span><span style="--0:#85E89D">image</span><span style="--0:#E1E4E8">: </span><span style="--0:#9ECBFF">soulter/astrbot:latest</span><span style="--0:#E1E4E8"> </span><span style="--0:#899198"># 镜像名,注意修改</span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">    </span><span style="--0:#85E89D">container_name</span><span style="--0:#E1E4E8">: </span><span style="--0:#9ECBFF">astrbot</span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">    </span><span style="--0:#85E89D">restart</span><span style="--0:#E1E4E8">: </span><span style="--0:#9ECBFF">always</span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">    </span><span style="--0:#85E89D">ports</span><span style="--0:#E1E4E8">:</span></div></div><div class="ec-line" style="--ecIndent:6ch"><div class="code"><span class="indent"><span style="--0:#E1E4E8">      </span></span><span style="--0:#E1E4E8">- </span><span style="--0:#9ECBFF">"6185:6185"</span><span style="--0:#E1E4E8"> </span><span style="--0:#899198"># 面板端口</span></div></div><div class="ec-line" style="--ecIndent:6ch"><div class="code"><span class="indent"><span style="--0:#E1E4E8">      </span></span><span style="--0:#E1E4E8">- </span><span style="--0:#9ECBFF">"6199:6199"</span><span style="--0:#E1E4E8"> </span><span style="--0:#899198"># OneBot(aiocqhttp)默认端口</span></div></div><div class="ec-line" style="--ecIndent:6ch"><div class="code"><span class="indent">      </span><span style="--0:#899198"># - "6195:6195" # 企业微信默认端口</span></div></div><div class="ec-line" style="--ecIndent:6ch"><div class="code"><span class="indent">      </span><span style="--0:#899198"># - "6196:6196" # QQ官方API(Webhook)默认端口</span></div></div><div class="ec-line" style="--ecIndent:6ch"><div class="code"><span class="indent">      </span><span style="--0:#899198"># - "XXXX:XXXX" # 插件 webui 端口</span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">    </span><span style="--0:#85E89D">volumes</span><span style="--0:#E1E4E8">:</span></div></div><div class="ec-line" style="--ecIndent:6ch"><div class="code"><span class="indent"><span style="--0:#E1E4E8">      </span></span><span style="--0:#E1E4E8">- </span><span style="--0:#9ECBFF">./data:/AstrBot/data</span><span style="--0:#E1E4E8"> </span><span style="--0:#899198"># AstrBot 数据映射,各种数据都存在这里</span></div></div><div class="ec-line" style="--ecIndent:6ch"><div class="code"><span class="indent"><span style="--0:#E1E4E8">      </span></span><span style="--0:#E1E4E8">- </span><span style="--0:#9ECBFF">/etc/localtime:/etc/localtime:ro</span><span style="--0:#E1E4E8"> </span><span style="--0:#899198"># 使用宿主机时区,确保时间一致</span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">    </span><span style="--0:#85E89D">networks</span><span style="--0:#E1E4E8">:</span></div></div><div class="ec-line" style="--ecIndent:6ch"><div class="code"><span class="indent">      </span><span style="--0:#85E89D">bot</span><span style="--0:#E1E4E8">: {}</span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">    </span><span style="--0:#85E89D">deploy</span><span style="--0:#E1E4E8">:</span></div></div><div class="ec-line" style="--ecIndent:6ch"><div class="code"><span class="indent">      </span><span style="--0:#85E89D">resources</span><span style="--0:#E1E4E8">:</span></div></div><div class="ec-line" style="--ecIndent:8ch"><div class="code"><span class="indent">        </span><span style="--0:#85E89D">limits</span><span style="--0:#E1E4E8">:</span></div></div><div class="ec-line" style="--ecIndent:10ch"><div class="code"><span class="indent">          </span><span style="--0:#85E89D">memory</span><span style="--0:#E1E4E8">: </span><span style="--0:#9ECBFF">1G</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#85E89D">networks</span><span style="--0:#E1E4E8">:</span></div></div><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="indent">  </span><span style="--0:#85E89D">bot</span><span style="--0:#E1E4E8">:</span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">    </span><span style="--0:#85E89D">external</span><span style="--0:#E1E4E8">: </span><span style="--0:#79B8FF">true</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="services:  astrbot:    environment:      - TZ=Asia/Shanghai # 设置时区为上海    image: soulter/astrbot:latest # 镜像名,注意修改    container_name: astrbot    restart: always    ports:      - &#x22;6185:6185&#x22; # 面板端口      - &#x22;6199:6199&#x22; # OneBot(aiocqhttp)默认端口      # - &#x22;6195:6195&#x22; # 企业微信默认端口      # - &#x22;6196:6196&#x22; # QQ官方API(Webhook)默认端口      # - &#x22;XXXX:XXXX&#x22; # 插件 webui 端口    volumes:      - ./data:/AstrBot/data # AstrBot 数据映射,各种数据都存在这里      - /etc/localtime:/etc/localtime:ro # 使用宿主机时区,确保时间一致    networks:      bot: {}    deploy:      resources:        limits:          memory: 1Gnetworks:  bot:    external: true"><div></div></button></div></figure></div>
+<blockquote>
+<p>如果模板中的 <code>bot</code> 网络在服务器上不存在,需要先创建,或者把 <code>networks</code> 部分改成你实际使用的 Docker 网络</p>
+</blockquote>
+<h2 id="4-放行并登录-astrbot-webui">4. 放行并登录 AstrBot WebUI<a class="heading-anchor" aria-label="复制标题链接" href="#4-放行并登录-astrbot-webui">#</a></h2>
+<p>在宝塔左侧点击“安全”,添加系统防火墙规则,放行 AstrBot WebUI 默认端口 <code>6185</code></p>
+<p><img src="/zai-tu-zhong-gallery/blog-assets/astrbot-napcat-baota/09-baota-open-6185.webp" alt="宝塔放行 6185 端口"></p>
+<p>然后在浏览器打开：</p>
+<div class="expressive-code"><figure class="frame"><figcaption class="header"></figcaption><pre data-language="text" class="wrap" style="--ecMaxLine:17ch"><code><div class="ec-line"><div class="code"><span style="--0:#e1e4e8">http://服务器IP:6185</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="http://服务器IP:6185"><div></div></button></div></figure></div>
+<p>地址栏应该显示服务器 IP 加 <code>6185</code> 端口</p>
+<p><img src="/zai-tu-zhong-gallery/blog-assets/astrbot-napcat-baota/10-astrbot-url.webp" alt="AstrBot 地址栏"></p>
+<p>成功进入 AstrBot WebUI 后,可以看到欢迎页和快速引导</p>
+<p><img src="/zai-tu-zhong-gallery/blog-assets/astrbot-napcat-baota/11-astrbot-welcome.webp" alt="AstrBot 欢迎页"></p>
+<p>如果打不开,优先检查 <code>6185</code> 是否同时在云服务器安全组和宝塔防火墙中放行</p>
+<h2 id="5-手动创建-napcat-容器">5. 手动创建 NapCat 容器<a class="heading-anchor" aria-label="复制标题链接" href="#5-手动创建-napcat-容器">#</a></h2>
+<p>回到宝塔 Docker 的“容器”页面,点击“创建容器”,选择“手动创建”</p>
+<p>NapCat 没有直接上架宝塔应用商店,所以这里用镜像名创建</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>字段</th><th>填写内容</th></tr></thead><tbody><tr><td>容器名称</td><td><code>napcat</code></td></tr><tr><td>镜像</td><td><code>mlikiowa/napcat-docker:latest</code></td></tr><tr><td>端口映射</td><td><code>6099:6099</code>、<code>3001:3001</code>、<code>3000:3000</code></td></tr></tbody></table>
+<p><img src="/zai-tu-zhong-gallery/blog-assets/astrbot-napcat-baota/12-create-napcat-container.webp" alt="手动创建 NapCat 容器"></p>
+<p>创建完成后,容器列表里应出现 <code>napcat</code>,状态为运行中</p>
+<h2 id="6-保存-token-并登录-napcat">6. 保存 token 并登录 NapCat<a class="heading-anchor" aria-label="复制标题链接" href="#6-保存-token-并登录-napcat">#</a></h2>
+<p>打开 NapCat 容器日志,找到 WebUI 登录地址和 token</p>
+<p>这个 token 只在日志里最容易找到,建议立刻保存到本地安全位置</p>
+<p><img src="/zai-tu-zhong-gallery/blog-assets/astrbot-napcat-baota/13-napcat-token-log.webp" alt="NapCat token 日志"></p>
+<p>访问地址通常类似：</p>
+<div class="expressive-code"><figure class="frame"><figcaption class="header"></figcaption><pre data-language="text" class="wrap" style="--ecMaxLine:33ch"><code><div class="ec-line"><div class="code"><span style="--0:#e1e4e8">http://服务器IP:6099/webui</span></div></div><div class="ec-line"><div class="code"><span style="--0:#e1e4e8">http://服务器IP:6099/webui/web_login</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="http://服务器IP:6099/webuihttp://服务器IP:6099/webui/web_login"><div></div></button></div></figure></div>
+<p>以日志里给出的地址为准</p>
+<p>打开 NapCat WebUI 登录页,输入日志中的 token</p>
+<p><img src="/zai-tu-zhong-gallery/blog-assets/astrbot-napcat-baota/14-napcat-login.webp" alt="NapCat 登录页"></p>
+<p>token 正确时会进入 NapCat 后台.如果提示错误,请重新打开容器日志,确认没有复制空格或换行.</p>
+<h2 id="7-登录-qq-bot-号">7. 登录 QQ bot 号<a class="heading-anchor" aria-label="复制标题链接" href="#7-登录-qq-bot-号">#</a></h2>
+<p>在 NapCat 后台按照页面提示登录 QQ bot 号</p>
+<p>建议使用小号,并提前在手机 QQ 上确认该账号可以正常登录</p>
+<p><img src="/zai-tu-zhong-gallery/blog-assets/astrbot-napcat-baota/15-napcat-dashboard.webp" alt="NapCat 基础信息页"></p>
+<p>不要把常用大号拿来做 bot.QQ 登录可能触发安全验证或风控,出现登录失败时先按页面提示完成验证,必要时换小号或稍后再试.</p>
+<h2 id="8-配置-astrbot-模型提供方">8. 配置 AstrBot 模型提供方<a class="heading-anchor" aria-label="复制标题链接" href="#8-配置-astrbot-模型提供方">#</a></h2>
+<p>回到 AstrBot WebUI,进入“模型提供商”</p>
+<p>如果是第一次配置,可以在欢迎页的快速引导中点击“配置 AI 模型”</p>
+<p><img src="/zai-tu-zhong-gallery/blog-assets/astrbot-napcat-baota/16-astrbot-model-entry.webp" alt="AstrBot 配置 AI 模型入口"></p>
+<p>新增提供商时可以选择 DeepSeek,也可以选择 OpenAI Compatible 后填写兼容地址</p>
+<p><img src="/zai-tu-zhong-gallery/blog-assets/astrbot-napcat-baota/17-astrbot-provider-select.webp" alt="AstrBot 选择模型提供商"></p>
+<p>常见配置参考：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>平台</th><th>API Base URL</th><th>模型名示例</th><th>说明</th></tr></thead><tbody><tr><td>DeepSeek 官方</td><td><code>https://api.deepseek.com/v1</code></td><td><code>deepseek-chat</code> / <code>deepseek-reasoner</code></td><td>需要 DeepSeek 开放平台 API Key</td></tr><tr><td>硅基流动</td><td><code>https://api.siliconflow.cn/v1</code></td><td>按平台可用模型填写</td><td>同样使用 OpenAI Compatible 方式接入</td></tr></tbody></table>
+<p>API Key 只复制一次就要保存好,不要发到群里,也不要放到公开截图里.模型配置后不回复时,先检查 API Key、余额、Base URL 和模型名.</p>
+<h2 id="9-填入-api-key-并选择模型">9. 填入 API Key 并选择模型<a class="heading-anchor" aria-label="复制标题链接" href="#9-填入-api-key-并选择模型">#</a></h2>
+<p>以 DeepSeek 为例,进入控制台的 API keys 页面,创建 API Key</p>
+<p><img src="/zai-tu-zhong-gallery/blog-assets/astrbot-napcat-baota/18-deepseek-create-key.webp" alt="DeepSeek 创建 API Key"></p>
+<p>创建后立刻复制并保存 API Key.关闭弹窗后,通常无法再次查看完整 key</p>
+<p><img src="/zai-tu-zhong-gallery/blog-assets/astrbot-napcat-baota/19-deepseek-copy-key.webp" alt="DeepSeek 复制 API Key"></p>
+<p>回到 AstrBot,在模型提供方里填入刚才复制的 API Key,确认 API Base URL 正确</p>
+<p><img src="/zai-tu-zhong-gallery/blog-assets/astrbot-napcat-baota/20-astrbot-api-key.webp" alt="AstrBot 填入 API Key"></p>
+<p>点击“获取模型列表”,把需要使用的模型添加到已配置模型中</p>
+<p><img src="/zai-tu-zhong-gallery/blog-assets/astrbot-napcat-baota/21-astrbot-model-list.webp" alt="AstrBot 获取模型列表"></p>
+<p>也可以在模型提供商中继续添加可用模型</p>
+<p><img src="/zai-tu-zhong-gallery/blog-assets/astrbot-napcat-baota/22-add-llm.webp" alt="添加 LLM"></p>
+<p>添加模型后,继续检查默认 LLM.默认 LLM 没选好时,平台连接可能正常,但消息进来后 AstrBot 不知道该调用哪个模型.</p>
+<p><img src="/zai-tu-zhong-gallery/blog-assets/astrbot-napcat-baota/23-default-llm.webp" alt="选择默认 LLM"></p>
+<p>配置完成后,可以先在 AstrBot WebUI 的聊天页测试一句话</p>
+<h2 id="10-配置-astrbot-与-napcat-的连接">10. 配置 AstrBot 与 NapCat 的连接<a class="heading-anchor" aria-label="复制标题链接" href="#10-配置-astrbot-与-napcat-的连接">#</a></h2>
+<p>这一步是整条链路的重点：</p>
+<ul>
+<li>AstrBot 作为反向 WebSocket 服务端</li>
+<li>NapCat 作为 WebSocket 客户端</li>
+<li>NapCat 连接到 AstrBot</li>
+</ul>
+<h3 id="在-astrbot-中创建-onebot-v11">在 AstrBot 中创建 OneBot v11<a class="heading-anchor" aria-label="复制标题链接" href="#在-astrbot-中创建-onebot-v11">#</a></h3>
+<p>进入 AstrBot WebUI,点击左侧“机器人”,创建一个 OneBot v11 / aiocqhttp 机器人</p>
+<p>建议这样填：</p>
+<ul>
+<li>ID 可以写成 <code>default</code>、<code>qq-napcat</code> 或其他容易识别的名字</li>
+<li>启用开关打开</li>
+<li>反向 WebSocket 主机地址填 <code>0.0.0.0</code></li>
+<li>反向 WebSocket 端口填 <code>6199</code></li>
+<li>token 只有在 NapCat 网络配置里也设置了 token 时才需要填写,新手可以先两边都留空</li>
+<li>保存配置,并确认 AstrBot 容器或宝塔端口里已经暴露 <code>6199</code></li>
+</ul>
+<p><img src="/zai-tu-zhong-gallery/blog-assets/astrbot-napcat-baota/24-create-onebot-robot.webp" alt="AstrBot 创建 OneBot v11 机器人"></p>
+<h3 id="在-napcat-中新增-websocket-客户端">在 NapCat 中新增 WebSocket 客户端<a class="heading-anchor" aria-label="复制标题链接" href="#在-napcat-中新增-websocket-客户端">#</a></h3>
+<p>进入 NapCat WebUI 的“网络配置”,新增一个 WebSocket 客户端</p>
+<p><img src="/zai-tu-zhong-gallery/blog-assets/astrbot-napcat-baota/25-create-napcat-ws-client.webp" alt="NapCat 新增 WebSocket 客户端"></p>
+<p>启用后填写 AstrBot 的 ws 地址</p>
+<p>常用 URL：</p>
+<div class="expressive-code"><figure class="frame"><figcaption class="header"></figcaption><pre data-language="text" class="wrap" style="--ecMaxLine:18ch"><code><div class="ec-line"><div class="code"><span style="--0:#e1e4e8">ws://服务器IP:6199/ws</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="ws://服务器IP:6199/ws"><div></div></button></div></figure></div>
+<p><img src="/zai-tu-zhong-gallery/blog-assets/astrbot-napcat-baota/26-napcat-ws-client-settings.webp" alt="NapCat WebSocket 客户端设置"></p>
+<p>如果 AstrBot 和 NapCat 都在 Docker 里,并且你已经把两个容器加入同一个 Docker 网络,可以尝试：</p>
+<div class="expressive-code"><figure class="frame"><figcaption class="header"></figcaption><pre data-language="text" class="wrap" style="--ecMaxLine:20ch"><code><div class="ec-line"><div class="code"><span style="--0:#e1e4e8">ws://astrbot:6199/ws</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="ws://astrbot:6199/ws"><div></div></button></div></figure></div>
+<p>如果只有 NapCat 是 Docker,通常使用：</p>
+<div class="expressive-code"><figure class="frame"><figcaption class="header"></figcaption><pre data-language="text" class="wrap" style="--ecMaxLine:18ch"><code><div class="ec-line"><div class="code"><span style="--0:#e1e4e8">ws://宿主机IP:6199/ws</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="ws://宿主机IP:6199/ws"><div></div></button></div></figure></div>
+<p>回到 AstrBot 控制台或平台日志,看到 OneBot v11 / aiocqhttp 适配器已连接,就说明 NapCat 已经连上 AstrBot</p>
+<p><img src="/zai-tu-zhong-gallery/blog-assets/astrbot-napcat-baota/27-astrbot-napcat-connected-log.webp" alt="AstrBot 显示 NapCat 已连接"></p>
+<p>如果连接失败,优先检查：</p>
+<ul>
+<li><code>6199</code> 是否开放</li>
+<li>NapCat URL 是否写成 <code>ws://服务器IP:6199/ws</code></li>
+<li>AstrBot 的 OneBot v11 机器人是否启用</li>
+<li>token 是否两边一致,或者两边都留空</li>
+</ul>
+<h2 id="11-发送-qq-消息测试">11. 发送 QQ 消息测试<a class="heading-anchor" aria-label="复制标题链接" href="#11-发送-qq-消息测试">#</a></h2>
+<p>用另一个 QQ 给 bot 号发一句普通消息,例如“你好”</p>
+<p>不要一开始就发很长的提示词,先验证最短链路是否能跑通</p>
+<p>检查顺序：</p>
+<ol>
+<li>QQ 端：bot 号能收到消息</li>
+<li>NapCat 端：日志里能看到收到 QQ 消息并转发</li>
+<li>AstrBot 端：控制台或日志里能看到 OneBot v11 收到事件</li>
+<li>模型端：AstrBot 调用模型成功,没有 API Key 或余额错误</li>
+<li>QQ 端：bot 返回一条模型回复</li>
+</ol>
+<p>QQ 端能看到回复,说明最终用户侧已经能看到结果</p>
+<p><img src="/zai-tu-zhong-gallery/blog-assets/astrbot-napcat-baota/28-qq-bot-reply.webp" alt="QQ 端收到 bot 回复"></p>
+<p>NapCat 日志显示收到 QQ 消息并发送回复</p>
+<p><img src="/zai-tu-zhong-gallery/blog-assets/astrbot-napcat-baota/29-napcat-message-log.webp" alt="NapCat 收发消息日志"></p>
+<p>AstrBot 日志显示收到事件、调用模型并发送消息</p>
+<p><img src="/zai-tu-zhong-gallery/blog-assets/astrbot-napcat-baota/30-astrbot-message-log.webp" alt="AstrBot 收发消息日志"></p>
+<p>只要 QQ 端能看到回复,NapCat 日志有收发记录,AstrBot 日志有事件和发送记录,三者同时成立时,部署、连接和测试这条链路就基本完成了</p>
+<h2 id="完成检查清单">完成检查清单<a class="heading-anchor" aria-label="复制标题链接" href="#完成检查清单">#</a></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>检查项</th><th>通过表现</th></tr></thead><tbody><tr><td>AstrBot WebUI</td><td><code>http://服务器IP:6185</code> 可以打开</td></tr><tr><td>NapCat WebUI</td><td><code>http://服务器IP:6099</code> 可以打开并登录</td></tr><tr><td>QQ bot</td><td>NapCat 显示 QQ 已登录</td></tr><tr><td>OneBot v11</td><td>AstrBot 日志显示适配器已连接</td></tr><tr><td>模型</td><td>WebUI 测试或 QQ 消息能得到回复</td></tr></tbody></table>
+<h2 id="常见问题">常见问题<a class="heading-anchor" aria-label="复制标题链接" href="#常见问题">#</a></h2>
+<h3 id="webui-打不开">WebUI 打不开<a class="heading-anchor" aria-label="复制标题链接" href="#webui-打不开">#</a></h3>
+<p>检查安全组和宝塔防火墙是否都放行；容器是否运行；URL 是否带端口</p>
+<h3 id="端口放行了还是访问不了">端口放行了还是访问不了<a class="heading-anchor" aria-label="复制标题链接" href="#端口放行了还是访问不了">#</a></h3>
+<p>云服务商安全组、宝塔系统防火墙、Docker 端口映射要同时正确</p>
+<h3 id="napcat-token-找不到">NapCat token 找不到<a class="heading-anchor" aria-label="复制标题链接" href="#napcat-token-找不到">#</a></h3>
+<p>打开 <code>napcat</code> 容器日志,搜索 <code>token</code> 或 <code>WebUI User Panel Url</code></p>
+<h3 id="qq-登录失败">QQ 登录失败<a class="heading-anchor" aria-label="复制标题链接" href="#qq-登录失败">#</a></h3>
+<p>确认账号能在手机 QQ 登录；完成安全验证；避免频繁重试</p>
+<h3 id="astrbot-收不到-qq-消息">AstrBot 收不到 QQ 消息<a class="heading-anchor" aria-label="复制标题链接" href="#astrbot-收不到-qq-消息">#</a></h3>
+<p>检查 NapCat 网络配置 URL,<code>6199</code> 是否暴露,AstrBot OneBot v11 是否启用</p>
+<h3 id="模型配置后不回复">模型配置后不回复<a class="heading-anchor" aria-label="复制标题链接" href="#模型配置后不回复">#</a></h3>
+<p>检查 API Key、余额、Base URL、模型名；先在 AstrBot WebUI 里单独测试模型</p>
+<h3 id="docker-内互联失败">Docker 内互联失败<a class="heading-anchor" aria-label="复制标题链接" href="#docker-内互联失败">#</a></h3>
+<p>两个容器都在 Docker 时,尝试加入同一 Docker 网络后使用：</p>
+<div class="expressive-code"><figure class="frame"><figcaption class="header"></figcaption><pre data-language="text" class="wrap" style="--ecMaxLine:20ch"><code><div class="ec-line"><div class="code"><span style="--0:#e1e4e8">ws://astrbot:6199/ws</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="ws://astrbot:6199/ws"><div></div></button></div></figure></div>
+<h2 id="安全提醒">安全提醒<a class="heading-anchor" aria-label="复制标题链接" href="#安全提醒">#</a></h2>
+<ul>
+<li>不要公开 token、API Key、服务器 IP、QQ 登录二维码和后台截图</li>
+<li>不建议用常用 QQ 大号做 bot,也不要把 bot 直接拉进不熟悉的群进行压力测试</li>
+<li>配置、人设提示词、重要插件数据建议及时备份,修改前先保存旧配置</li>
+<li>如果你同时使用多个记忆类插件,先确认它们的数据读写范围,避免互相覆盖或重复注入</li>
+<li>测试完成后,可以把临时放宽的端口规则收紧,只保留实际需要的端口</li>
+</ul>
+<h2 id="参考资料">参考资料<a class="heading-anchor" aria-label="复制标题链接" href="#参考资料">#</a></h2>
+<ul>
+<li>AstrBot 文档：<a href="https://docs.astrbot.app/">https://docs.astrbot.app/</a></li>
+<li>AstrBot OneBot v11 接入文档：<a href="https://docs.astrbot.app/platform/aiocqhttp.html">https://docs.astrbot.app/platform/aiocqhttp.html</a></li>
+<li>Bilibili 主页：<a href="https://space.bilibili.com/494350222">https://space.bilibili.com/494350222</a></li>
+</ul></div><footer class="blank-article-end"><span class="blank-end-mark" aria-hidden="true"></span><p class="blank-kicker">END / 写到这里</p><p>感谢阅读。</p><a class="blank-text-link" href="/zai-tu-zhong-gallery/themes/blank/blog/">回到文章目录 <svg width="17" height="17" viewBox="0 0 24 24" data-icon="tabler:arrow-right"><symbol id="ai:tabler:arrow-right"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-6 6l6-6m-6-6l6 6"/></symbol><use href="#ai:tabler:arrow-right"></use></svg></a></footer></article></div></main><footer class="blank-footer"><div class="blank-footer-top"><a class="blank-footer-brand" href="/zai-tu-zhong-gallery/themes/blank/">Yuimi Lab<span aria-hidden="true">.</span></a><div class="blank-footer-links"><a href="https://github.com/pigcy" target="_blank" rel="noopener noreferrer">GitHub <svg width="14" height="14" viewBox="0 0 24 24" data-icon="tabler:external-link"><symbol id="ai:tabler:external-link"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6m-7 1l9-9m-5 0h5v5"/></symbol><use href="#ai:tabler:external-link"></use></svg></a><a href="https://space.bilibili.com/399977149/" target="_blank" rel="noopener noreferrer">Bilibili <svg width="14" height="14" viewBox="0 0 24 24" data-icon="tabler:external-link"><use href="#ai:tabler:external-link"></use></svg></a><a href="/zai-tu-zhong-gallery/themes/blank/about/">关于我 <svg width="15" height="15" viewBox="0 0 24 24" data-icon="tabler:arrow-right"><use href="#ai:tabler:arrow-right"></use></svg></a></div></div><div class="blank-footer-bottom"><span>© 2026 喝益胃 / Yuimi-chaya</span><span>记录、创造，以及生活。</span><a href="#blank-main" class="blank-back-top">回到顶部 <svg width="14" height="14" viewBox="0 0 24 24" data-icon="tabler:arrow-up"><symbol id="ai:tabler:arrow-up"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v14m6-8l-6-6m-6 6l6-6"/></symbol><use href="#ai:tabler:arrow-up"></use></svg></a></div><noscript><div class="blank-noscript-themes"><a href="/zai-tu-zhong-gallery/themes/fuyukawa-kagari/blog/astrbot-napcat-baota-deploy/">Fuyukawa Kagari</a><a href="/zai-tu-zhong-gallery/themes/blank/blog/astrbot-napcat-baota-deploy/">Blank</a><a href="/zai-tu-zhong-gallery/blog/astrbot-napcat-baota-deploy/">Kisara</a></div></noscript></footer><nav id="blank-theme-menu" class="blank-context-menu" data-blank-context-menu hidden aria-label="主题与页面"><p class="blank-kicker">APPEARANCE / 主题</p><button type="button" data-theme-select="fuyukawa-kagari" aria-pressed="false"><span class="blank-menu-index">01</span><span>Fuyukawa Kagari</span></button><button type="button" data-theme-select="blank" aria-pressed="true"><span class="blank-menu-index">02</span><span>Blank</span><span class="blank-menu-current" aria-hidden="true"></span></button><button type="button" data-theme-select="kisara" aria-pressed="false"><span class="blank-menu-index">03</span><span>Kisara</span></button><hr><a href="/zai-tu-zhong-gallery/themes/blank/"><svg width="17" height="17" viewBox="0 0 24 24" data-icon="tabler:home"><symbol id="ai:tabler:home"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M5 12H3l9-9l9 9h-2M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M9 21v-6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6"/></g></symbol><use href="#ai:tabler:home"></use></svg>返回首页</a><a href="#blank-main"><svg width="17" height="17" viewBox="0 0 24 24" data-icon="tabler:arrow-up"><use href="#ai:tabler:arrow-up"></use></svg>回到顶部</a></nav><script data-astro-rerun>
+  (() => {
+    window.__yuimiThemeLongPressCleanup?.();
+
+    const lifecycle = new AbortController();
+    const signal = lifecycle.signal;
+    const longPressDelay = 620;
+    const movementTolerance = 10;
+    let pressTimer = 0;
+    let startX = 0;
+    let startY = 0;
+    let startScrollX = 0;
+    let startScrollY = 0;
+    let activePointerId = null;
+    let suppressContextMenuUntil = 0;
+    let suppressClickUntil = 0;
+    let suppressNextClick = false;
+
+    const isTouchPointer = (event) => event.pointerType === "touch";
+    const isEditableTarget = (target) => target instanceof Element
+      && Boolean(target.closest("button, input, textarea, select, option, [contenteditable='true'], [data-no-long-press]"));
+    const isArticleTarget = (target) => document.body?.dataset.yuimiArticlePage === "true"
+      && target instanceof Element
+      && Boolean(target.closest("article"));
+    const isIgnoredTarget = (target) => isEditableTarget(target) || isArticleTarget(target);
+    const isSelectionLocked = () => document.body?.dataset.yuimiSelectionLock === "true";
+
+    const clearPress = () => {
+      if (pressTimer) window.clearTimeout(pressTimer);
+      pressTimer = 0;
+      activePointerId = null;
+    };
+
+    const openThemeMenu = () => {
+      if (activePointerId === null) return;
+      suppressContextMenuUntil = Date.now() + 900;
+      suppressClickUntil = performance.now() + 260;
+      suppressNextClick = true;
+      window.dispatchEvent(new CustomEvent("yuimi:context-menu-request", {
+        detail: {
+          clientX: Math.round(startX),
+          clientY: Math.round(startY),
+          source: "long-press"
+        }
+      }));
+    };
+
+    const beginPress = (pointerId, clientX, clientY, target) => {
+      if (isIgnoredTarget(target)) return;
+      clearPress();
+      activePointerId = pointerId;
+      startX = clientX;
+      startY = clientY;
+      startScrollX = window.scrollX;
+      startScrollY = window.scrollY;
+      pressTimer = window.setTimeout(() => {
+        pressTimer = 0;
+        openThemeMenu();
+      }, longPressDelay);
+    };
+
+    const movePress = (pointerId, clientX, clientY) => {
+      if (pointerId !== activePointerId) return;
+      if (Math.hypot(clientX - startX, clientY - startY) > movementTolerance) clearPress();
+    };
+
+    const endPress = (pointerId) => {
+      if (pointerId === activePointerId) clearPress();
+    };
+
+    const handlePointerDown = (event) => {
+      if (!isTouchPointer(event)) return;
+      beginPress(event.pointerId, event.clientX, event.clientY, event.target);
+    };
+
+    const handlePointerMove = (event) => {
+      movePress(event.pointerId, event.clientX, event.clientY);
+    };
+
+    const handlePointerEnd = (event) => {
+      endPress(event.pointerId);
+    };
+
+    const handleTouchStart = (event) => {
+      if (event.touches.length !== 1) return;
+      const touch = event.touches[0];
+      beginPress(touch.identifier, touch.clientX, touch.clientY, event.target);
+    };
+
+    const handleTouchMove = (event) => {
+      const touch = Array.from(event.touches).find((item) => item.identifier === activePointerId);
+      if (touch) movePress(touch.identifier, touch.clientX, touch.clientY);
+    };
+
+    const handleTouchEnd = (event) => {
+      const touch = Array.from(event.changedTouches).find((item) => item.identifier === activePointerId);
+      if (touch) endPress(touch.identifier);
+    };
+
+    const suppressNativeContextMenu = (event) => {
+      if (Date.now() >= suppressContextMenuUntil) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    };
+
+    const suppressSyntheticClick = (event) => {
+      if (!suppressNextClick || performance.now() >= suppressClickUntil) {
+        suppressNextClick = false;
+        return;
+      }
+      suppressNextClick = false;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    };
+
+    const handleScroll = () => {
+      if (activePointerId === null) return;
+      if (Math.hypot(window.scrollX - startScrollX, window.scrollY - startScrollY) > movementTolerance) clearPress();
+    };
+
+    const preventLockedSelection = (event) => {
+      if (!isSelectionLocked() || isEditableTarget(event.target)) return;
+      event.preventDefault();
+    };
+
+    const preventLockedDrag = (event) => {
+      const target = event.target instanceof Element ? event.target : null;
+      if (isSelectionLocked() && target?.closest("img, picture, canvas, video, svg")) event.preventDefault();
+    };
+
+    if ("PointerEvent" in window) {
+      window.addEventListener("pointerdown", handlePointerDown, { capture: true, passive: true, signal });
+      window.addEventListener("pointermove", handlePointerMove, { capture: true, passive: true, signal });
+      window.addEventListener("pointerup", handlePointerEnd, { capture: true, passive: true, signal });
+      window.addEventListener("pointercancel", handlePointerEnd, { capture: true, passive: true, signal });
+    } else {
+      window.addEventListener("touchstart", handleTouchStart, { capture: true, passive: true, signal });
+      window.addEventListener("touchmove", handleTouchMove, { capture: true, passive: true, signal });
+      window.addEventListener("touchend", handleTouchEnd, { capture: true, passive: true, signal });
+      window.addEventListener("touchcancel", clearPress, { capture: true, passive: true, signal });
+    }
+    window.addEventListener("contextmenu", suppressNativeContextMenu, { capture: true, signal });
+    window.addEventListener("click", suppressSyntheticClick, { capture: true, signal });
+    window.addEventListener("scroll", handleScroll, { passive: true, signal });
+    document.addEventListener("selectstart", preventLockedSelection, { capture: true, signal });
+    document.addEventListener("dragstart", preventLockedDrag, { capture: true, signal });
+    document.addEventListener("visibilitychange", clearPress, { signal });
+
+    if (isSelectionLocked()) {
+      document.querySelectorAll("img, video").forEach((asset) => asset.setAttribute("draggable", "false"));
+    }
+
+    const cleanup = () => {
+      if (pressTimer) window.clearTimeout(pressTimer);
+      pressTimer = 0;
+      lifecycle.abort();
+      if (window.__yuimiThemeLongPressCleanup === cleanup) {
+        window.__yuimiThemeLongPressCleanup = null;
+      }
+    };
+    window.__yuimiThemeLongPressCleanup = cleanup;
+  })();
+</script><script type="module" src="/zai-tu-zhong-gallery/_astro/BlankLayout.astro_astro_type_script_index_0_lang.B8_34qvW.js"></script></body></html>

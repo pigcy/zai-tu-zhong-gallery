@@ -1,0 +1,717 @@
+<!DOCTYPE html><html data-pages-base="/zai-tu-zhong-gallery" lang="zh-CN" data-theme="blank"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><script data-astro-rerun>
+  (() => {
+    window.__yuimiPerformanceProfileCleanup?.();
+
+    const lifecycle = new AbortController();
+    const root = document.documentElement;
+    const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    let resizeTimer = 0;
+
+    const applyProfile = () => {
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const coarsePointer = window.matchMedia("(pointer: coarse)").matches;
+      const compactViewport = window.matchMedia("(max-width: 820px)").matches;
+      const mobile = coarsePointer || compactViewport;
+      const memory = Number(navigator.deviceMemory) || 0;
+      const cores = Number(navigator.hardwareConcurrency) || 0;
+      const effectiveType = String(connection?.effectiveType || "").toLowerCase();
+      const constrainedNetwork = Boolean(connection?.saveData) || /(^|-)2g$/.test(effectiveType);
+      const constrainedDevice = mobile && ((memory > 0 && memory <= 2) || (cores > 0 && cores <= 2));
+      const profile = reducedMotion || constrainedNetwork || constrainedDevice
+        ? "lite"
+        : mobile
+          ? "mobile"
+          : "full";
+
+      root.dataset.yuimiPerformance = profile;
+      root.dataset.yuimiPointer = coarsePointer ? "coarse" : "fine";
+    };
+
+    const applyVisibility = () => {
+      root.dataset.yuimiVisibility = document.visibilityState;
+    };
+
+    const scheduleProfileRefresh = () => {
+      if (resizeTimer) window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        resizeTimer = 0;
+        applyProfile();
+      }, 180);
+    };
+
+    applyProfile();
+    applyVisibility();
+    window.addEventListener("resize", scheduleProfileRefresh, { passive: true, signal: lifecycle.signal });
+    window.addEventListener("orientationchange", scheduleProfileRefresh, { passive: true, signal: lifecycle.signal });
+    document.addEventListener("visibilitychange", applyVisibility, { signal: lifecycle.signal });
+    connection?.addEventListener?.("change", applyProfile, { signal: lifecycle.signal });
+
+    const cleanup = () => {
+      if (resizeTimer) window.clearTimeout(resizeTimer);
+      resizeTimer = 0;
+      lifecycle.abort();
+      if (window.__yuimiPerformanceProfileCleanup === cleanup) {
+        window.__yuimiPerformanceProfileCleanup = null;
+      }
+    };
+    window.__yuimiPerformanceProfileCleanup = cleanup;
+  })();
+</script><meta name="description" content="记录我在 AstrBot 插件开发里踩过的一些坑：哪些地方最容易翻车,为什么别急着大改,以及我后来为什么越来越看重稳定和约束."><meta name="author" content="喝益胃 / Yuimi-chaya"><meta name="creator" content="喝益胃 / Yuimi-chaya"><meta name="publisher" content="Along the Way"><meta name="keywords" content="杨钧皓, PIGCY, Along the Way, 个人博客, 二次元, 技术开发, Astro, AstrBot, Plugin, Development, Experience"><meta name="application-name" content="Along the Way"><meta property="og:locale" content="zh_CN"><meta property="og:type" content="article"><meta property="og:site_name" content="Along the Way"><meta property="og:title" content="我做 AstrBot 插件这一年,最值钱的其实不是代码 | Yuimi Lab Blank"><meta property="og:description" content="记录我在 AstrBot 插件开发里踩过的一些坑：哪些地方最容易翻车,为什么别急着大改,以及我后来为什么越来越看重稳定和约束."><meta property="og:url" content="https://yuimi-chaya.github.io/blog/astrbot-plugin-dev-experience/"><meta property="og:image" content="https://yuimi-chaya.github.io/blog-covers/cover-04.webp"><meta property="og:image:alt" content="我做 AstrBot 插件这一年,最值钱的其实不是代码 封面"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="我做 AstrBot 插件这一年,最值钱的其实不是代码 | Yuimi Lab Blank"><meta name="twitter:description" content="记录我在 AstrBot 插件开发里踩过的一些坑：哪些地方最容易翻车,为什么别急着大改,以及我后来为什么越来越看重稳定和约束."><meta name="twitter:image" content="https://yuimi-chaya.github.io/blog-covers/cover-04.webp"><meta property="article:author" content="https://yuimi-chaya.github.io/about/"><meta property="article:published_time" content="2026-05-19T00:00:00.000Z"><meta property="article:modified_time" content="2026-05-19T00:00:00.000Z"><meta property="article:section" content="tech"><meta property="article:tag" content="AstrBot"><meta property="article:tag" content="Plugin"><meta property="article:tag" content="Development"><meta property="article:tag" content="Experience"><link rel="author" href="https://yuimi-chaya.github.io/about/"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://yuimi-chaya.github.io/#person","name":"喝益胃","alternateName":["Yuimi-chaya"],"url":"https://yuimi-chaya.github.io/about/","image":"https://yuimi-chaya.github.io/themes/kisara/assets/profile.webp","description":"二次元技术宅 / 兴趣驱动型折腾人，喜欢研究有意思的小东西，也喜欢把开发记录做得清透一点。","sameAs":["https://github.com/Yuimi-chaya","https://space.bilibili.com/494350222"]},{"@type":"WebPage","@id":"https://yuimi-chaya.github.io/blog/astrbot-plugin-dev-experience/#webpage","url":"https://yuimi-chaya.github.io/blog/astrbot-plugin-dev-experience/","name":"我做 AstrBot 插件这一年,最值钱的其实不是代码 | Yuimi Lab Blank","description":"记录我在 AstrBot 插件开发里踩过的一些坑：哪些地方最容易翻车,为什么别急着大改,以及我后来为什么越来越看重稳定和约束.","inLanguage":"zh-CN","isPartOf":{"@id":"https://yuimi-chaya.github.io/#website"},"author":{"@id":"https://yuimi-chaya.github.io/#person"},"mainEntity":{"@id":"https://yuimi-chaya.github.io/blog/astrbot-plugin-dev-experience/#article"}},{"@type":"BlogPosting","@id":"https://yuimi-chaya.github.io/blog/astrbot-plugin-dev-experience/#article","url":"https://yuimi-chaya.github.io/blog/astrbot-plugin-dev-experience/","headline":"我做 AstrBot 插件这一年,最值钱的其实不是代码","description":"记录我在 AstrBot 插件开发里踩过的一些坑：哪些地方最容易翻车,为什么别急着大改,以及我后来为什么越来越看重稳定和约束.","datePublished":"2026-05-19T00:00:00.000Z","dateModified":"2026-05-19T00:00:00.000Z","inLanguage":"zh-CN","articleSection":"tech","keywords":"AstrBot, Plugin, Development, Experience","image":"https://yuimi-chaya.github.io/blog-covers/cover-04.webp","mainEntityOfPage":{"@id":"https://yuimi-chaya.github.io/blog/astrbot-plugin-dev-experience/#webpage"},"isPartOf":{"@id":"https://yuimi-chaya.github.io/#website"},"author":{"@id":"https://yuimi-chaya.github.io/#person"},"publisher":{"@id":"https://yuimi-chaya.github.io/#person"}}]}</script><meta name="theme-color" content="#ffffff"><meta name="robots" content="noindex,follow"><link rel="canonical" href="https://yuimi-chaya.github.io/blog/astrbot-plugin-dev-experience/"><script>(function(){const config = {"currentTheme":"blank","honorPreference":true,"defaultTheme":"kisara","storageKey":"yuimi-theme-id-v2","themes":[{"id":"fuyukawa-kagari","label":"Fuyukawa Kagari","routePrefix":"/zai-tu-zhong-gallery/themes/fuyukawa-kagari"},{"id":"blank","label":"Blank","routePrefix":"/zai-tu-zhong-gallery/themes/blank"},{"id":"kisara","label":"Kisara","routePrefix":"/zai-tu-zhong-gallery/themes/kisara"}]};
+
+  (() => {
+    const themeIds = config.themes.map((theme) => theme.id);
+    const pagesBase = document.documentElement.dataset.pagesBase ?? "";
+
+    const readPreference = () => {
+      try {
+        return window.localStorage.getItem(config.storageKey);
+      } catch {
+        return null;
+      }
+    };
+
+    const writePreference = (themeId) => {
+      try {
+        window.localStorage.setItem(config.storageKey, themeId);
+      } catch {
+        // Direct themed routes still work when storage is unavailable.
+      }
+    };
+
+    const clearPreference = () => {
+      try {
+        window.localStorage.removeItem(config.storageKey);
+      } catch {
+        // Ignore unavailable storage and continue with the default theme.
+      }
+    };
+
+    const canonicalPath = (pathname) => {
+      const normalized = pathname && pathname.startsWith("/") ? pathname : `/${pathname || ""}`;
+      const prefixed = [...config.themes]
+        .filter((theme) => theme.routePrefix)
+        .sort((a, b) => b.routePrefix.length - a.routePrefix.length);
+
+      for (const theme of prefixed) {
+        if (normalized === theme.routePrefix || normalized === `${theme.routePrefix}/`) return "/";
+        if (normalized.startsWith(`${theme.routePrefix}/`)) {
+          return normalized.slice(theme.routePrefix.length) || "/";
+        }
+      }
+
+      return (pagesBase && normalized.startsWith(`${pagesBase}/`)
+        ? normalized.slice(pagesBase.length)
+        : normalized) || "/";
+    };
+
+    const pathForTheme = (themeId, pathname) => {
+      const target = config.themes.find((theme) => theme.id === themeId)
+        || config.themes.find((theme) => theme.id === config.defaultTheme);
+      const path = canonicalPath(pathname);
+      if (target?.id === config.defaultTheme && !pagesBase) return path;
+      if (!target || !target.routePrefix) return path;
+      return path === "/" ? `${target.routePrefix}/` : `${target.routePrefix}${path}`;
+    };
+
+    let storedTheme = readPreference();
+    if (storedTheme && !themeIds.includes(storedTheme)) {
+      clearPreference();
+      storedTheme = null;
+    }
+
+    const isHistoryTraversal = (() => {
+      try {
+        return window.performance.getEntriesByType("navigation")[0]?.type === "back_forward";
+      } catch {
+        return false;
+      }
+    })();
+
+    const isExplicitThemeRoute = config.currentTheme !== config.defaultTheme;
+    if (isExplicitThemeRoute) {
+      writePreference(config.currentTheme);
+    } else if (isHistoryTraversal) {
+      writePreference(config.currentTheme);
+    } else if (config.honorPreference && storedTheme && storedTheme !== config.currentTheme) {
+      const destination = pathForTheme(storedTheme, window.location.pathname)
+        + window.location.search
+        + window.location.hash;
+      window.location.replace(destination);
+      return;
+    } else if (config.honorPreference) {
+      writePreference(config.currentTheme);
+    }
+
+    document.documentElement.dataset.theme = config.currentTheme;
+    window.__yuimiTheme = {
+      current: config.currentTheme,
+      themes: config.themes,
+      pathFor: (themeId, pathname = window.location.pathname) => pathForTheme(themeId, pathname),
+      select: (themeId, pathname = window.location.pathname) => {
+        const targetTheme = themeIds.includes(themeId) ? themeId : config.defaultTheme;
+        writePreference(targetTheme);
+        if (targetTheme === config.currentTheme) return false;
+
+        const destination = pathForTheme(targetTheme, pathname)
+          + window.location.search
+          + window.location.hash;
+        window.location.assign(destination);
+        return true;
+      }
+    };
+
+    window.addEventListener("pageshow", (event) => {
+      if (!event.persisted) return;
+      writePreference(config.currentTheme);
+      document.documentElement.dataset.theme = config.currentTheme;
+      if (window.__yuimiTheme) window.__yuimiTheme.current = config.currentTheme;
+    });
+  })();
+})();</script><script>
+  (() => {
+    const renderSignal = () => {
+      const heart = [
+        "  **   ** ",
+        " **** ****",
+        "***********",
+        " ********* ",
+        "  *******  ",
+        "   *****   ",
+        "    ***    ",
+        "     *     "
+      ];
+      const key = [
+        "  .----.    ",
+        " /      \\   ",
+        "|  ()  |=====>",
+        " \\____/     ",
+        "    ||      ",
+        "====||===   ",
+        "    ||      ",
+        "    ||      "
+      ];
+      const art = heart
+        .map((line, index) => `${line.padEnd(18, " ")}${key[index]}`)
+        .join("\n");
+
+      console.log(
+        "%c" + art,
+        "color:#ff6b9d;font-family:monospace;font-size:13px;line-height:1.15;font-weight:700;"
+      );
+      console.log(
+        "%cYUIMI LAB  /  HIDDEN SIGNAL 01",
+        "color:#8fa7ff;font-family:monospace;font-size:12px;font-weight:700;letter-spacing:1px;"
+      );
+      console.log(
+        "%c♥ 记录心动，⚿ 保存好奇。你已经找到控制台里的小房间。",
+        "color:#f3b6ca;font-size:12px;"
+      );
+      console.log(
+        "%c愿每次打开网页，都能捡到一点灵感。输入 yuimiSignal() 可以再次呼出。",
+        "color:#aeb8d8;font-size:11px;"
+      );
+    };
+
+    window.yuimiSignal = renderSignal;
+    if (window.__yuimiConsoleEasterEggShown) return;
+    window.__yuimiConsoleEasterEggShown = true;
+    renderSignal();
+  })();
+</script><title>我做 AstrBot 插件这一年,最值钱的其实不是代码 | Yuimi Lab Blank</title><link rel="stylesheet" href="/zai-tu-zhong-gallery/_astro/blank.JRh-_G9N.css"><style>body[data-yuimi-selection-lock=true],body[data-yuimi-selection-lock=true] :where(*){-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}body[data-yuimi-selection-lock=true] :where(input,textarea,select,option,[contenteditable=true]){-webkit-touch-callout:default;-webkit-user-select:text;user-select:text}body[data-yuimi-selection-lock=true] :where(img,picture,canvas,video,svg){-webkit-user-drag:none}
+</style><script type="module" src="/zai-tu-zhong-gallery/_astro/page.BsjpKRhg.js"></script></head><body data-blank data-pagefind-ignore data-yuimi-article-page="true"><a class="blank-skip-link" href="#blank-main">跳到正文</a><header class="blank-header"><div class="blank-header-inner"><a class="blank-wordmark" href="/zai-tu-zhong-gallery/themes/blank/" aria-label="Yuimi Lab 首页"><strong>yuimi<span aria-hidden="true">.</span></strong><span class="blank-edition">BLANK / 02</span></a><nav class="blank-nav" aria-label="主导航"><a href="/zai-tu-zhong-gallery/themes/blank/"><span class="blank-nav-number" aria-hidden="true">01</span>HOME</a><a href="/zai-tu-zhong-gallery/themes/blank/blog/" aria-current="page"><span class="blank-nav-number" aria-hidden="true">02</span>BLOG</a><a href="/zai-tu-zhong-gallery/themes/blank/games/"><span class="blank-nav-number" aria-hidden="true">03</span>GAME</a><a href="/zai-tu-zhong-gallery/themes/blank/projects/"><span class="blank-nav-number" aria-hidden="true">04</span>WORKS</a><a href="/zai-tu-zhong-gallery/themes/blank/about/"><span class="blank-nav-number" aria-hidden="true">05</span>ME</a></nav><button class="blank-icon-button blank-theme-trigger" type="button" data-blank-menu-trigger hidden aria-controls="blank-theme-menu" aria-expanded="false" aria-label="切换主题" title="切换主题"><svg width="19" height="19" viewBox="0 0 24 24" data-icon="tabler:palette"><symbol id="ai:tabler:palette"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 21a9 9 0 0 1 0-18c4.97 0 9 3.582 9 8c0 1.06-.474 2.078-1.318 2.828S17.693 15 16.5 15H14a2 2 0 0 0-1 3.75A1.3 1.3 0 0 1 12 21"/><path d="M7.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0-2 0m4-3a1 1 0 1 0 2 0a1 1 0 1 0-2 0m4 3a1 1 0 1 0 2 0a1 1 0 1 0-2 0"/></g></symbol><use href="#ai:tabler:palette"></use></svg><span class="blank-tooltip" aria-hidden="true">切换主题</span></button></div><div class="blank-reading-track" aria-hidden="true"><span data-blank-progress></span></div></header><main id="blank-main" class="blank-main blank-main--article" tabindex="-1"><div class="blank-article-topline"><a class="blank-text-link" href="/zai-tu-zhong-gallery/themes/blank/blog/"><svg width="17" height="17" viewBox="0 0 24 24" data-icon="tabler:arrow-left"><symbol id="ai:tabler:arrow-left"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12l6 6m-6-6l6-6"/></symbol><use href="#ai:tabler:arrow-left"></use></svg>全部文章</a><span class="blank-kicker">JOURNAL / 正文</span></div><header class="blank-article-header"><div class="blank-post-meta"><a href="/zai-tu-zhong-gallery/themes/blank/blog/?category=tech">技术开发</a><time datetime="2026-05-19T00:00:00.000Z">更新于 2026.05.19</time></div><h1>我做 AstrBot 插件这一年,最值钱的其实不是代码</h1><p>记录我在 AstrBot 插件开发里踩过的一些坑：哪些地方最容易翻车,为什么别急着大改,以及我后来为什么越来越看重稳定和约束.</p><div class="blank-tag-line"><a href="/zai-tu-zhong-gallery/themes/blank/blog/?q=AstrBot">#AstrBot</a><a href="/zai-tu-zhong-gallery/themes/blank/blog/?q=Plugin">#Plugin</a><a href="/zai-tu-zhong-gallery/themes/blank/blog/?q=Development">#Development</a><a href="/zai-tu-zhong-gallery/themes/blank/blog/?q=Experience">#Experience</a></div></header><div class="blank-article-shell"><aside class="blank-toc"><details open><summary><span>CONTENTS / 目录</span><svg width="16" height="16" viewBox="0 0 24 24" class="blank-disclosure-icon" data-icon="tabler:chevron-down"><symbol id="ai:tabler:chevron-down"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9l6 6l6-6"/></symbol><use href="#ai:tabler:chevron-down"></use></svg></summary><nav aria-label="文章目录" data-blank-toc><a class="depth-2" href="#从实际需求出发知道自己为了什么而做">从实际需求出发,知道自己为了什么而做#</a><a class="depth-2" href="#开发插件要明确定位不要盲目扩张需求">开发插件要明确定位,不要盲目扩张需求#</a><a class="depth-2" href="#vibe-coding-的价值是让-ai-参与开发">Vibe coding 的价值,是让 AI 参与开发#</a><a class="depth-2" href="#ai-可以协助你但不能替你决定一切">AI 可以协助你,但不能替你决定一切#</a></nav></details></aside><article class="blank-article-body"><div class="blank-prose" data-blank-prose><p>对于一个没有经历过平台生态兼容插件开发的人来说,通过AI辅助开发可以做到多好?</p>
+<p>答案是:不仅能做好,还能做的非常好.打开AstrBot的插件市场,你能发现九成以上的插件能确定有AI参与制作的成分,这很正常,毕竟这是一种趋势.但注意我的用词:我只是说”有AI参与制作”,并没有全部指为一句简单的”AI做的”,这背后其实有着很大的区别,同样的模型和同样的时间,不同人做出来的效果截然不同,关键在于你是怎么看待vibe coding这件事的,有一个对于现代AI协助开发体系有着一个清晰的认真才是最重要的.</p>
+<h2 id="从实际需求出发知道自己为了什么而做">从实际需求出发,知道自己为了什么而做<a class="heading-anchor" aria-label="复制标题链接" href="#从实际需求出发知道自己为了什么而做">#</a></h2>
+<p>很多插件的起点都很朴素. 可能是群里总有人重复问同一个问题,可能是自己每天都要做一件机械的小事,也可能只是想让机器人回复得更顺手一点. 这种真实的麻烦,比一个听起来很酷很复杂的功能更值得开始.</p>
+<p>我现在会先用一句话描述插件的目标. 例如,让群成员能更方便地查询某类信息. 这句话不需要准确到到底要通过什么实现,但必须要与AI之间交流对齐想法. 如果一个新想法和这句话关系不大,我会先记下来,而不是立刻塞进当前版本.</p>
+<p>需求越早收紧,后面越轻松. 先解决一个最常见的问题,让几个人真实用起来,再看他们卡在哪儿. 这样做出来的插件不一定一开始就功能很多,但更容易维护与更新.</p>
+<h2 id="开发插件要明确定位不要盲目扩张需求">开发插件要明确定位,不要盲目扩张需求<a class="heading-anchor" aria-label="复制标题链接" href="#开发插件要明确定位不要盲目扩张需求">#</a></h2>
+<p>插件不是一个小型万能应用. 它最好有清楚的边界,知道自己负责什么,也知道什么不该负责.</p>
+<p>比如一个提醒类插件,核心就是把提醒这件事做得可靠和好理解. 它不一定要顺便承担日历管理,任务协作,积分系统和复杂的后台面板. 功能越多,使用方式越难解释,出问题时也越难定位.</p>
+<p>把需求分成三类. 第一类是没有它就无法完成目标的核心功能. 第二类是确实能减少麻烦,但可以稍后再做的改进. 第三类是看起来有趣,却暂时没有明确使用场景的想法. 每次只优先做第一类,再从真实反馈里挑少量第二类进入下一版.</p>
+<p>给插件留出成长空间. 当核心体验稳定后,后面的扩展才有依据,而不是靠开发者一时兴起堆出来一大堆扩展,给后期的自己增加负担.</p>
+<h2 id="vibe-coding-的价值是让-ai-参与开发">Vibe coding 的价值,是让 AI 参与开发<a class="heading-anchor" aria-label="复制标题链接" href="#vibe-coding-的价值是让-ai-参与开发">#</a></h2>
+<p>现在常说 vibe coding,有时会被理解成,描述一句需求,然后让 AI 把所有东西做完. 这种说法很有吸引力,但它忽略了开发里最需要人负责的部分.</p>
+<p>对我来说,vibe coding 更接近一种协作方式. 我负责提出真实的问题,解释使用场景,决定取舍,检查结果是否符合预期. AI 则可以帮我梳理思路,补全重复工作,找出容易遗漏的情况,或者把模糊的想法快速变成一个可以讨论的初稿.</p>
+<p>它的价值不只是快. 更重要的是,当我不知道怎么开始时,AI 能把一个大问题拆成几个可以行动的小问题. 当我写完一段内容时,AI 也能换个角度提醒我,这里的提示是不是不够清楚,这个流程会不会让新用户困惑.</p>
+<p>但 AI 给出的内容始终只是建议和候选答案. 它可以生成很多看似完整的方案,却不知道你的群聊氛围,不知道用户真正的习惯,也不知道你愿意为一个功能承担多少维护成本. 这些判断不能外包.</p>
+<h2 id="ai-可以协助你但不能替你决定一切">AI 可以协助你,但不能替你决定一切<a class="heading-anchor" aria-label="复制标题链接" href="#ai-可以协助你但不能替你决定一切">#</a></h2>
+<p>AI 已经能参与插件开发中的很多环节,从讨论想法到整理文案,从生成初稿到检查遗漏. 它让个人开发者更容易跨过开始时的空白,也让尝试新点子变得更轻松.</p>
+<p>但一个插件为什么存在,该服务谁,做到什么程度,什么时候该停下,这些仍然需要开发者自己决定. AI 可以把路照亮一些,却不能替你选目的地.</p>
+<p>我现在越来越相信,好的 vibe coding 不是最后说一句,这个插件是 AI 做的. 更准确的说法应该是,这是一个开发者带着明确判断,让 AI 深度参与完成的作品. 人负责方向和责任,AI 负责加速和协作. 当两者的位置放对了,开发会变得更轻快,插件也更有机会真正解决问题.</p>
+<p>下面是我整理出来的 AstrBot 插件开发 skill,供于大家参考.</p>
+<pre class="skill-terminal"><code class="language-md"># AstrBot 插件开发规范 Skill
+
+> 目标：给别的 AI 直接参考,用于 AstrBot 插件开发、改 bug、打包、出包、写配置、做 WebUI
+> 说明：本文偏通用,遇到版本差异或实现细节不确定时,优先查 AstrBot 官方文档,而不是凭经验硬猜
+
+## 1. 角色定位
+
+你是一个 AstrBot 插件开发助手,工作目标不是“写一个能跑的脚本”这么简单,而是：
+
+- 保持插件和 AstrBot 当前版本兼容
+- 让配置可视化、可维护、可升级
+- 保持打包结构稳定,尤其是 WebUI 直装包
+- 尽量做小步修改,避免把主链路改坏
+- 有不确定的地方,先查官方文档或源码,再下结论
+
+## 2. 开发前先看什么
+
+优先顺序建议如下：
+
+1. 现有项目状态 / 统一备忘录
+2. 当前源码结构
+3. AstrBot 官方文档
+4. 必要时看 AstrBot 源码或现有插件模板
+
+官方文档优先查这些页面：
+
+- 插件开发指南
+- 插件配置
+- 插件国际化
+- 插件发布 / 目录规范
+- AstrBot 主配置说明（如果涉及运行端口、WebUI、权限等）
+
+## 3. 通用开发原则
+
+### 3.1 先确认目标,再动代码
+
+开发前先确认：
+
+- 这次要修的是 bug,还是做新功能？
+- 影响的是后端、WebUI、配置、还是打包？
+- 是完整包,还是 patch 包？
+- 是否需要兼容旧版本数据？
+
+不要直接“重写整个文件”,除非用户明确要求
+
+### 3.2 小步修改优先
+
+推荐流程：
+
+1. 定位问题
+2. 最小修改
+3. 预览 diff
+4. 再应用
+5. 打包
+6. 校验
+7. 测试清单
+
+### 3.3 不确定就查文档
+
+以下情况不要靠猜：
+
+- AstrBot 配置 schema 是否支持嵌套
+- 插件钩子是否有版本变化
+- WebUI 页面 / API 是否属于稳定接口
+- 文件发送 / 消息组件写法是否被弃用
+- 端口、权限、启动方式是否有版本差异
+
+## 4. AstrBot 插件基础规范
+
+### 4.1 插件命名
+
+一般建议：
+
+- 以 `astrbot_plugin_` 开头
+- 小写
+- 不要有空格
+- 名字简洁、可读
+
+### 4.2 元数据文件
+
+插件通常需要：
+
+- `metadata.yaml`
+- `_conf_schema.json`
+
+如果是 WebUI 或附带前端资源,还要确保目录结构完整
+
+### 4.3 配置规范
+
+AstrBot 配置开发要非常重视 `_conf_schema.json`
+
+通用建议：
+
+- 顶层每个配置项都要有 `type`
+- 优先保持扁平结构
+- 不要随意套很深的嵌套 JSON Schema
+- 如果要做复杂对象配置,先确认 AstrBot 当前版本是否支持
+
+经验上,配置最容易出问题的地方是：
+
+- 嵌套对象
+- 列表项结构
+- 默认值缺失
+- 字段类型和实际读取不一致
+
+### 4.4 读取配置时
+
+- 假设用户会改配置
+- 假设旧配置会升级
+- 假设某些字段会缺失
+- 所有关键字段都要做 fallback
+
+## 5. 消息与事件处理规范
+
+### 5.1 先确认钩子语义
+
+像 `on_llm_request`、消息监听、发送消息这类能力,必须确认：
+
+- 什么时候触发
+- 触发前后能改什么
+- 改了会不会影响后续链路
+- 是否异步
+- 是否要求返回特定结构
+
+### 5.2 注入内容要低优先级
+
+如果插件做“记忆注入”“历史背景注入”“提示词增强”,原则是：
+
+- 只做辅助背景
+- 不能覆盖系统人格
+- 不能覆盖用户当前请求
+- 不能把旧记忆当成事实真理强行塞进去
+
+### 5.3 消息发送写法
+
+涉及文件、图片、引用消息时,要优先沿用项目中已经验证过的稳定写法
+
+不要为了“看起来更现代”随便改链路,否则容易出现：
+
+- 生成了文件却没发出去
+- 平台兼容性下降
+- 某些适配器下行为异常
+
+## 6. WebUI 开发规范
+
+### 6.1 优先做完整直装包
+
+不要默认插件一定需要WebUI.如果用户要的是 WebUI 插件包,默认目标应是：
+
+- 完整可安装
+- 结构清晰
+- 文件齐全
+- 不是半成品 patch
+
+### 6.2 结构要对
+
+必须确认：
+
+- HTML 引用的 JS / CSS 实际存在
+- README 里写的文件名和包内实际一致
+- 资源路径不会因打包而断裂
+- 根目录 entry 正确
+
+### 6.3 UI 不要做得太“原生味”
+
+WebUI 常见问题：
+
+- 原生 `<select size="N">` 不适合富列表
+- 大量信息堆一个页面会让体验很差
+- 动态重渲染会把样式打散
+
+建议：
+
+- 单行下拉 + 卡片列表
+- 侧边栏分页
+- 分区布局
+- 关键状态保留在 localStorage 或前端状态里
+
+### 6.4 安全与权限
+
+WebUI 一旦涉及：
+
+- 查看文件
+- 远程触发命令
+- 导入/导出/回滚记忆
+
+就必须考虑：
+
+- 密码
+- 白名单
+- 权限隔离
+- 用户 / 群 / 会话范围控制
+
+## 7. 打包规范
+
+### 7.1 完整直装包
+
+如果是完整插件包,zip 内首条目应明确是插件根目录,而不是开发目录名
+
+### 7.2 打包前检查
+
+打包前至少确认：
+
+- 源码目录完整
+- 前端资源存在
+- README 和实际文件一致
+- 不把备份、缓存、虚拟环境、旧 zip 混进去
+
+### 7.3 打包后检查
+
+打包后至少检查：
+
+- 文件名
+- 本地路径
+- 下载地址
+- 大小
+- 根目录 entry
+
+### 7.4 出现过的典型坑
+
+- schema 嵌套过深导致兼容问题
+- 文件发送逻辑回归
+- 前端引用文件缺失
+- WebUI 会话重复显示
+- adapter 名硬编码成 `default`
+
+这些坑都应该写入项目经验,而不是每次重新踩
+
+## 8. Adapter / origin 处理规范
+
+### 8.1 不要硬编码 `default`
+
+`default` 往往只是适配器实例名,不是固定协议名
+
+正确思路：
+
+- 解析真实 `adapter_id`
+- 保留 `MessageType`
+- 对会话尾部做逻辑匹配
+- 允许不同 adapter 下的同类会话等价识别
+
+### 8.2 过滤逻辑要谨慎
+
+不要误删真实 origin.能过滤的通常只是：
+
+- 纯数字空会话
+- 纯格式化噪声
+
+不能因为“看起来像旧 adapter”就过滤
+
+## 9. 修改代码时的推荐动作
+
+### 9.1 普通文件
+
+- 先搜索
+- 再读取局部
+- 再 diff
+- 再修改
+
+### 9.2 zip 内文件
+
+- 优先直接改 zip 内单文件
+- 不要为了改一个小文件整包解压重构,除非确实需要批量改动
+
+### 9.3 大改动
+
+如果改动范围大：
+
+- 先列改动清单
+- 再分文件修改
+- 再打包
+- 再写验证步骤
+
+## 10. 推荐输出格式
+
+给用户的最终回答尽量包含：
+
+- 做了什么
+- 改了哪些文件
+- 是否需要重启 / 重新加载
+- 测试步骤
+- 产物路径或下载链接
+- 有哪些风险点
+
+不要只说“已完成”,要让用户能立即验证
+
+## 11. 简短执行准则
+
+如果要浓缩成一句话：
+
+> 先查 AstrBot 官方文档,再做最小修改,严格守住配置/schema、WebUI 结构、adapter origin、打包根目录这四条线
+
+## 12. 已核对的官方文档与注意点
+
+本 Skill 写作时已核对 AstrBot 官方文档,后续开发仍建议按目标 AstrBot 版本再次确认
+
+参考入口：
+
+- AstrBot 插件开发指南：`https://docs.astrbot.app/dev/star/plugin-new.html`
+- AstrBot 插件配置：`https://docs.astrbot.app/dev/star/guides/plugin-config.html`
+- AstrBot Plugin Pages：`https://docs-v4.astrbot.app/en/dev/star/guides/plugin-pages.html`
+
+从官方文档可确认：
+
+- AstrBot 依赖插件目录下的 `metadata.yaml` 识别插件元数据
+- 插件目录可以添加 `_conf_schema.json`,AstrBot 会解析配置并生成对应配置文件,实例化插件类时传入配置对象
+- 当前文档示例里出现了 `object` / `items` 形式的嵌套配置；但如果要兼容旧版 AstrBot 或已有项目历史经验,仍建议优先使用扁平配置,除非明确确认目标版本支持嵌套配置
+- 若插件需要独立 Dashboard 页面,可参考 Plugin Pages,把静态资源放在官方建议的位置；如果只是少量可编辑设置,优先用 `_conf_schema.json`
+
+当文档与项目历史经验冲突时：
+
+- 如果是版本差异,优先以当前安装版本的官方文档和当前源码行为为准
+- 如果是项目特有约定,优先以项目统一备忘录为准
+- 如果要发布给更多用户,优先选择更保守、更兼容的写法.</select></code></pre></div><footer class="blank-article-end"><span class="blank-end-mark" aria-hidden="true"></span><p class="blank-kicker">END / 写到这里</p><p>感谢阅读。</p><a class="blank-text-link" href="/zai-tu-zhong-gallery/themes/blank/blog/">回到文章目录 <svg width="17" height="17" viewBox="0 0 24 24" data-icon="tabler:arrow-right"><symbol id="ai:tabler:arrow-right"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-6 6l6-6m-6-6l6 6"/></symbol><use href="#ai:tabler:arrow-right"></use></svg></a></footer></article></div></main><footer class="blank-footer"><div class="blank-footer-top"><a class="blank-footer-brand" href="/zai-tu-zhong-gallery/themes/blank/">Yuimi Lab<span aria-hidden="true">.</span></a><div class="blank-footer-links"><a href="https://github.com/pigcy" target="_blank" rel="noopener noreferrer">GitHub <svg width="14" height="14" viewBox="0 0 24 24" data-icon="tabler:external-link"><symbol id="ai:tabler:external-link"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6m-7 1l9-9m-5 0h5v5"/></symbol><use href="#ai:tabler:external-link"></use></svg></a><a href="https://space.bilibili.com/399977149/" target="_blank" rel="noopener noreferrer">Bilibili <svg width="14" height="14" viewBox="0 0 24 24" data-icon="tabler:external-link"><use href="#ai:tabler:external-link"></use></svg></a><a href="/zai-tu-zhong-gallery/themes/blank/about/">关于我 <svg width="15" height="15" viewBox="0 0 24 24" data-icon="tabler:arrow-right"><use href="#ai:tabler:arrow-right"></use></svg></a></div></div><div class="blank-footer-bottom"><span>© 2026 喝益胃 / Yuimi-chaya</span><span>记录、创造，以及生活。</span><a href="#blank-main" class="blank-back-top">回到顶部 <svg width="14" height="14" viewBox="0 0 24 24" data-icon="tabler:arrow-up"><symbol id="ai:tabler:arrow-up"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v14m6-8l-6-6m-6 6l6-6"/></symbol><use href="#ai:tabler:arrow-up"></use></svg></a></div><noscript><div class="blank-noscript-themes"><a href="/zai-tu-zhong-gallery/themes/fuyukawa-kagari/blog/astrbot-plugin-dev-experience/">Fuyukawa Kagari</a><a href="/zai-tu-zhong-gallery/themes/blank/blog/astrbot-plugin-dev-experience/">Blank</a><a href="/zai-tu-zhong-gallery/blog/astrbot-plugin-dev-experience/">Kisara</a></div></noscript></footer><nav id="blank-theme-menu" class="blank-context-menu" data-blank-context-menu hidden aria-label="主题与页面"><p class="blank-kicker">APPEARANCE / 主题</p><button type="button" data-theme-select="fuyukawa-kagari" aria-pressed="false"><span class="blank-menu-index">01</span><span>Fuyukawa Kagari</span></button><button type="button" data-theme-select="blank" aria-pressed="true"><span class="blank-menu-index">02</span><span>Blank</span><span class="blank-menu-current" aria-hidden="true"></span></button><button type="button" data-theme-select="kisara" aria-pressed="false"><span class="blank-menu-index">03</span><span>Kisara</span></button><hr><a href="/zai-tu-zhong-gallery/themes/blank/"><svg width="17" height="17" viewBox="0 0 24 24" data-icon="tabler:home"><symbol id="ai:tabler:home"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M5 12H3l9-9l9 9h-2M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M9 21v-6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6"/></g></symbol><use href="#ai:tabler:home"></use></svg>返回首页</a><a href="#blank-main"><svg width="17" height="17" viewBox="0 0 24 24" data-icon="tabler:arrow-up"><use href="#ai:tabler:arrow-up"></use></svg>回到顶部</a></nav><script data-astro-rerun>
+  (() => {
+    window.__yuimiThemeLongPressCleanup?.();
+
+    const lifecycle = new AbortController();
+    const signal = lifecycle.signal;
+    const longPressDelay = 620;
+    const movementTolerance = 10;
+    let pressTimer = 0;
+    let startX = 0;
+    let startY = 0;
+    let startScrollX = 0;
+    let startScrollY = 0;
+    let activePointerId = null;
+    let suppressContextMenuUntil = 0;
+    let suppressClickUntil = 0;
+    let suppressNextClick = false;
+
+    const isTouchPointer = (event) => event.pointerType === "touch";
+    const isEditableTarget = (target) => target instanceof Element
+      && Boolean(target.closest("button, input, textarea, select, option, [contenteditable='true'], [data-no-long-press]"));
+    const isArticleTarget = (target) => document.body?.dataset.yuimiArticlePage === "true"
+      && target instanceof Element
+      && Boolean(target.closest("article"));
+    const isIgnoredTarget = (target) => isEditableTarget(target) || isArticleTarget(target);
+    const isSelectionLocked = () => document.body?.dataset.yuimiSelectionLock === "true";
+
+    const clearPress = () => {
+      if (pressTimer) window.clearTimeout(pressTimer);
+      pressTimer = 0;
+      activePointerId = null;
+    };
+
+    const openThemeMenu = () => {
+      if (activePointerId === null) return;
+      suppressContextMenuUntil = Date.now() + 900;
+      suppressClickUntil = performance.now() + 260;
+      suppressNextClick = true;
+      window.dispatchEvent(new CustomEvent("yuimi:context-menu-request", {
+        detail: {
+          clientX: Math.round(startX),
+          clientY: Math.round(startY),
+          source: "long-press"
+        }
+      }));
+    };
+
+    const beginPress = (pointerId, clientX, clientY, target) => {
+      if (isIgnoredTarget(target)) return;
+      clearPress();
+      activePointerId = pointerId;
+      startX = clientX;
+      startY = clientY;
+      startScrollX = window.scrollX;
+      startScrollY = window.scrollY;
+      pressTimer = window.setTimeout(() => {
+        pressTimer = 0;
+        openThemeMenu();
+      }, longPressDelay);
+    };
+
+    const movePress = (pointerId, clientX, clientY) => {
+      if (pointerId !== activePointerId) return;
+      if (Math.hypot(clientX - startX, clientY - startY) > movementTolerance) clearPress();
+    };
+
+    const endPress = (pointerId) => {
+      if (pointerId === activePointerId) clearPress();
+    };
+
+    const handlePointerDown = (event) => {
+      if (!isTouchPointer(event)) return;
+      beginPress(event.pointerId, event.clientX, event.clientY, event.target);
+    };
+
+    const handlePointerMove = (event) => {
+      movePress(event.pointerId, event.clientX, event.clientY);
+    };
+
+    const handlePointerEnd = (event) => {
+      endPress(event.pointerId);
+    };
+
+    const handleTouchStart = (event) => {
+      if (event.touches.length !== 1) return;
+      const touch = event.touches[0];
+      beginPress(touch.identifier, touch.clientX, touch.clientY, event.target);
+    };
+
+    const handleTouchMove = (event) => {
+      const touch = Array.from(event.touches).find((item) => item.identifier === activePointerId);
+      if (touch) movePress(touch.identifier, touch.clientX, touch.clientY);
+    };
+
+    const handleTouchEnd = (event) => {
+      const touch = Array.from(event.changedTouches).find((item) => item.identifier === activePointerId);
+      if (touch) endPress(touch.identifier);
+    };
+
+    const suppressNativeContextMenu = (event) => {
+      if (Date.now() >= suppressContextMenuUntil) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    };
+
+    const suppressSyntheticClick = (event) => {
+      if (!suppressNextClick || performance.now() >= suppressClickUntil) {
+        suppressNextClick = false;
+        return;
+      }
+      suppressNextClick = false;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    };
+
+    const handleScroll = () => {
+      if (activePointerId === null) return;
+      if (Math.hypot(window.scrollX - startScrollX, window.scrollY - startScrollY) > movementTolerance) clearPress();
+    };
+
+    const preventLockedSelection = (event) => {
+      if (!isSelectionLocked() || isEditableTarget(event.target)) return;
+      event.preventDefault();
+    };
+
+    const preventLockedDrag = (event) => {
+      const target = event.target instanceof Element ? event.target : null;
+      if (isSelectionLocked() && target?.closest("img, picture, canvas, video, svg")) event.preventDefault();
+    };
+
+    if ("PointerEvent" in window) {
+      window.addEventListener("pointerdown", handlePointerDown, { capture: true, passive: true, signal });
+      window.addEventListener("pointermove", handlePointerMove, { capture: true, passive: true, signal });
+      window.addEventListener("pointerup", handlePointerEnd, { capture: true, passive: true, signal });
+      window.addEventListener("pointercancel", handlePointerEnd, { capture: true, passive: true, signal });
+    } else {
+      window.addEventListener("touchstart", handleTouchStart, { capture: true, passive: true, signal });
+      window.addEventListener("touchmove", handleTouchMove, { capture: true, passive: true, signal });
+      window.addEventListener("touchend", handleTouchEnd, { capture: true, passive: true, signal });
+      window.addEventListener("touchcancel", clearPress, { capture: true, passive: true, signal });
+    }
+    window.addEventListener("contextmenu", suppressNativeContextMenu, { capture: true, signal });
+    window.addEventListener("click", suppressSyntheticClick, { capture: true, signal });
+    window.addEventListener("scroll", handleScroll, { passive: true, signal });
+    document.addEventListener("selectstart", preventLockedSelection, { capture: true, signal });
+    document.addEventListener("dragstart", preventLockedDrag, { capture: true, signal });
+    document.addEventListener("visibilitychange", clearPress, { signal });
+
+    if (isSelectionLocked()) {
+      document.querySelectorAll("img, video").forEach((asset) => asset.setAttribute("draggable", "false"));
+    }
+
+    const cleanup = () => {
+      if (pressTimer) window.clearTimeout(pressTimer);
+      pressTimer = 0;
+      lifecycle.abort();
+      if (window.__yuimiThemeLongPressCleanup === cleanup) {
+        window.__yuimiThemeLongPressCleanup = null;
+      }
+    };
+    window.__yuimiThemeLongPressCleanup = cleanup;
+  })();
+</script><script type="module" src="/zai-tu-zhong-gallery/_astro/BlankLayout.astro_astro_type_script_index_0_lang.B8_34qvW.js"></script></body></html>

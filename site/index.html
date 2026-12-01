@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<link rel="canonical" href="https://pigcy.github.io/zai-tu-zhong-gallery/themes/fuyukawa-kagari/">
+<title>Along the Way</title>
+<script>
+  const home = "/zai-tu-zhong-gallery/themes/fuyukawa-kagari/";
+  const routes = { "#gallery": "gallery/", "#journal": "blog/", "#about": "about/" };
+  const destination = home + (routes[location.hash] ?? "");
+  location.replace(destination + location.search + (routes[location.hash] ? "" : location.hash));
+</script>
+<p><a href="/zai-tu-zhong-gallery/themes/fuyukawa-kagari/">进入 Along the Way</a></p>
+</html>

@@ -1,0 +1,1689 @@
+<!DOCTYPE html><html data-pages-base="/zai-tu-zhong-gallery" lang="zh-CN" data-theme="kisara"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><script data-astro-rerun>
+  (() => {
+    window.__yuimiPerformanceProfileCleanup?.();
+
+    const lifecycle = new AbortController();
+    const root = document.documentElement;
+    const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    let resizeTimer = 0;
+
+    const applyProfile = () => {
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const coarsePointer = window.matchMedia("(pointer: coarse)").matches;
+      const compactViewport = window.matchMedia("(max-width: 820px)").matches;
+      const mobile = coarsePointer || compactViewport;
+      const memory = Number(navigator.deviceMemory) || 0;
+      const cores = Number(navigator.hardwareConcurrency) || 0;
+      const effectiveType = String(connection?.effectiveType || "").toLowerCase();
+      const constrainedNetwork = Boolean(connection?.saveData) || /(^|-)2g$/.test(effectiveType);
+      const constrainedDevice = mobile && ((memory > 0 && memory <= 2) || (cores > 0 && cores <= 2));
+      const profile = reducedMotion || constrainedNetwork || constrainedDevice
+        ? "lite"
+        : mobile
+          ? "mobile"
+          : "full";
+
+      root.dataset.yuimiPerformance = profile;
+      root.dataset.yuimiPointer = coarsePointer ? "coarse" : "fine";
+    };
+
+    const applyVisibility = () => {
+      root.dataset.yuimiVisibility = document.visibilityState;
+    };
+
+    const scheduleProfileRefresh = () => {
+      if (resizeTimer) window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        resizeTimer = 0;
+        applyProfile();
+      }, 180);
+    };
+
+    applyProfile();
+    applyVisibility();
+    window.addEventListener("resize", scheduleProfileRefresh, { passive: true, signal: lifecycle.signal });
+    window.addEventListener("orientationchange", scheduleProfileRefresh, { passive: true, signal: lifecycle.signal });
+    document.addEventListener("visibilitychange", applyVisibility, { signal: lifecycle.signal });
+    connection?.addEventListener?.("change", applyProfile, { signal: lifecycle.signal });
+
+    const cleanup = () => {
+      if (resizeTimer) window.clearTimeout(resizeTimer);
+      resizeTimer = 0;
+      lifecycle.abort();
+      if (window.__yuimiPerformanceProfileCleanup === cleanup) {
+        window.__yuimiPerformanceProfileCleanup = null;
+      }
+    };
+    window.__yuimiPerformanceProfileCleanup = cleanup;
+  })();
+</script><meta name="description" content="Yuimi Lab 的友联页面，留给正在互相发现的小站。"><meta name="author" content="杨钧皓 / PIGCY"><meta name="creator" content="杨钧皓 / PIGCY"><meta name="publisher" content="Along the Way"><meta name="keywords" content="杨钧皓, PIGCY, Along the Way, 个人博客, 二次元, 技术开发, Astro"><meta name="application-name" content="Along the Way"><meta property="og:locale" content="zh_CN"><meta property="og:type" content="website"><meta property="og:site_name" content="Along the Way"><meta property="og:title" content="Friends | Kisara"><meta property="og:description" content="Yuimi Lab 的友联页面，留给正在互相发现的小站。"><meta property="og:url" content="https://yuimi-chaya.github.io/friends/"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Friends | Kisara"><meta name="twitter:description" content="Yuimi Lab 的友联页面，留给正在互相发现的小站。"><link rel="author" href="https://yuimi-chaya.github.io/about/"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://yuimi-chaya.github.io/#person","name":"杨钧皓","alternateName":["PIGCY"],"url":"https://yuimi-chaya.github.io/about/","image":"https://yuimi-chaya.github.io/themes/kisara/assets/profile.webp","description":"二次元技术宅 / 兴趣驱动型折腾人，喜欢研究有意思的小东西，也喜欢把开发记录做得清透一点。"},{"@type":"WebPage","@id":"https://yuimi-chaya.github.io/friends/#webpage","url":"https://yuimi-chaya.github.io/friends/","name":"Friends | Kisara","description":"Yuimi Lab 的友联页面，留给正在互相发现的小站。","inLanguage":"zh-CN","isPartOf":{"@id":"https://yuimi-chaya.github.io/#website"},"author":{"@id":"https://yuimi-chaya.github.io/#person"}}]}</script><meta name="theme-color" content="#111636"><meta name="robots" content="noindex,follow"><link rel="icon" type="image/x-icon" href="/zai-tu-zhong-gallery/themes/kisara/favicon.ico?v=heart-only"><link rel="canonical" href="https://yuimi-chaya.github.io/friends/"><link rel="stylesheet" href="/zai-tu-zhong-gallery/_astro/friends.BWfwt-Sg.css"><script>(function(){const config = {"currentTheme":"kisara","honorPreference":true,"defaultTheme":"kisara","storageKey":"yuimi-theme-id-v2","themes":[{"id":"fuyukawa-kagari","label":"Fuyukawa Kagari","routePrefix":"/zai-tu-zhong-gallery/themes/fuyukawa-kagari"},{"id":"blank","label":"Blank","routePrefix":"/zai-tu-zhong-gallery/themes/blank"},{"id":"kisara","label":"Kisara","routePrefix":"/zai-tu-zhong-gallery/themes/kisara"}]};
+
+  (() => {
+    const themeIds = config.themes.map((theme) => theme.id);
+    const pagesBase = document.documentElement.dataset.pagesBase ?? "";
+
+    const readPreference = () => {
+      try {
+        return window.localStorage.getItem(config.storageKey);
+      } catch {
+        return null;
+      }
+    };
+
+    const writePreference = (themeId) => {
+      try {
+        window.localStorage.setItem(config.storageKey, themeId);
+      } catch {
+        // Direct themed routes still work when storage is unavailable.
+      }
+    };
+
+    const clearPreference = () => {
+      try {
+        window.localStorage.removeItem(config.storageKey);
+      } catch {
+        // Ignore unavailable storage and continue with the default theme.
+      }
+    };
+
+    const canonicalPath = (pathname) => {
+      const normalized = pathname && pathname.startsWith("/") ? pathname : `/${pathname || ""}`;
+      const prefixed = [...config.themes]
+        .filter((theme) => theme.routePrefix)
+        .sort((a, b) => b.routePrefix.length - a.routePrefix.length);
+
+      for (const theme of prefixed) {
+        if (normalized === theme.routePrefix || normalized === `${theme.routePrefix}/`) return "/";
+        if (normalized.startsWith(`${theme.routePrefix}/`)) {
+          return normalized.slice(theme.routePrefix.length) || "/";
+        }
+      }
+
+      return (pagesBase && normalized.startsWith(`${pagesBase}/`)
+        ? normalized.slice(pagesBase.length)
+        : normalized) || "/";
+    };
+
+    const pathForTheme = (themeId, pathname) => {
+      const target = config.themes.find((theme) => theme.id === themeId)
+        || config.themes.find((theme) => theme.id === config.defaultTheme);
+      const path = canonicalPath(pathname);
+      if (target?.id === config.defaultTheme && !pagesBase) return path;
+      if (!target || !target.routePrefix) return path;
+      return path === "/" ? `${target.routePrefix}/` : `${target.routePrefix}${path}`;
+    };
+
+    let storedTheme = readPreference();
+    if (storedTheme && !themeIds.includes(storedTheme)) {
+      clearPreference();
+      storedTheme = null;
+    }
+
+    const isHistoryTraversal = (() => {
+      try {
+        return window.performance.getEntriesByType("navigation")[0]?.type === "back_forward";
+      } catch {
+        return false;
+      }
+    })();
+
+    const isExplicitThemeRoute = config.currentTheme !== config.defaultTheme;
+    if (isExplicitThemeRoute) {
+      writePreference(config.currentTheme);
+    } else if (isHistoryTraversal) {
+      writePreference(config.currentTheme);
+    } else if (config.honorPreference && storedTheme && storedTheme !== config.currentTheme) {
+      const destination = pathForTheme(storedTheme, window.location.pathname)
+        + window.location.search
+        + window.location.hash;
+      window.location.replace(destination);
+      return;
+    } else if (config.honorPreference) {
+      writePreference(config.currentTheme);
+    }
+
+    document.documentElement.dataset.theme = config.currentTheme;
+    window.__yuimiTheme = {
+      current: config.currentTheme,
+      themes: config.themes,
+      pathFor: (themeId, pathname = window.location.pathname) => pathForTheme(themeId, pathname),
+      select: (themeId, pathname = window.location.pathname) => {
+        const targetTheme = themeIds.includes(themeId) ? themeId : config.defaultTheme;
+        writePreference(targetTheme);
+        if (targetTheme === config.currentTheme) return false;
+
+        const destination = pathForTheme(targetTheme, pathname)
+          + window.location.search
+          + window.location.hash;
+        window.location.assign(destination);
+        return true;
+      }
+    };
+
+    window.addEventListener("pageshow", (event) => {
+      if (!event.persisted) return;
+      writePreference(config.currentTheme);
+      document.documentElement.dataset.theme = config.currentTheme;
+      if (window.__yuimiTheme) window.__yuimiTheme.current = config.currentTheme;
+    });
+  })();
+})();</script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="swap"><script type="module" src="/zai-tu-zhong-gallery/_astro/ClientRouter.astro_astro_type_script_index_0_lang.C_qd0siN.js"></script><script>
+  (() => {
+    const renderSignal = () => {
+      const heart = [
+        "  **   ** ",
+        " **** ****",
+        "***********",
+        " ********* ",
+        "  *******  ",
+        "   *****   ",
+        "    ***    ",
+        "     *     "
+      ];
+      const key = [
+        "  .----.    ",
+        " /      \\   ",
+        "|  ()  |=====>",
+        " \\____/     ",
+        "    ||      ",
+        "====||===   ",
+        "    ||      ",
+        "    ||      "
+      ];
+      const art = heart
+        .map((line, index) => `${line.padEnd(18, " ")}${key[index]}`)
+        .join("\n");
+
+      console.log(
+        "%c" + art,
+        "color:#ff6b9d;font-family:monospace;font-size:13px;line-height:1.15;font-weight:700;"
+      );
+      console.log(
+        "%cYUIMI LAB  /  HIDDEN SIGNAL 01",
+        "color:#8fa7ff;font-family:monospace;font-size:12px;font-weight:700;letter-spacing:1px;"
+      );
+      console.log(
+        "%c♥ 记录心动，⚿ 保存好奇。你已经找到控制台里的小房间。",
+        "color:#f3b6ca;font-size:12px;"
+      );
+      console.log(
+        "%c愿每次打开网页，都能捡到一点灵感。输入 yuimiSignal() 可以再次呼出。",
+        "color:#aeb8d8;font-size:11px;"
+      );
+    };
+
+    window.yuimiSignal = renderSignal;
+    if (window.__yuimiConsoleEasterEggShown) return;
+    window.__yuimiConsoleEasterEggShown = true;
+    renderSignal();
+  })();
+</script><script type="module">var e=45e3,t=[`/zai-tu-zhong-gallery/games/`,`/zai-tu-zhong-gallery/projects/`,`/zai-tu-zhong-gallery/blog/`,`/zai-tu-zhong-gallery/about/`],n=new Map,r=new Set,i=()=>document.documentElement.dataset.yuimiPerformance??`full`,a=(e=!1)=>{let t=navigator.connection;return!navigator.onLine||t?.saveData||t?.effectiveType&&/2g/i.test(t.effectiveType)||i()===`lite`?!1:!e||i()===`full`},o=()=>i()===`full`?2:1,s=e=>e===`/`||[`/zai-tu-zhong-gallery/games`,`/zai-tu-zhong-gallery/projects`,`/zai-tu-zhong-gallery/blog`,`/zai-tu-zhong-gallery/about`].some(t=>e===t||e.startsWith(`${t}/`)),c=e=>{try{let t=new URL(e,window.location.href);return t.hash=``,t.origin!==window.location.origin||!s(t.pathname)||t.pathname===window.location.pathname&&t.search===window.location.search?null:t.href}catch{return null}},l=e=>fetch(e,{cache:`default`,credentials:`same-origin`,priority:`low`}),u=async(e,t)=>{let n=new DOMParser().parseFromString(e,`text/html`),i=new Set(Array.from(document.querySelectorAll(`link[rel="stylesheet"][href]`)).map(e=>e.href)),a=Array.from(n.querySelectorAll(`link[rel="stylesheet"][href]`)).map(e=>{try{return new URL(e.getAttribute(`href`)??``,t)}catch{return null}}).filter(e=>!!(e&&e.origin===window.location.origin)).map(e=>e.href).filter(e=>!i.has(e)&&!r.has(e));await Promise.allSettled(a.map(async e=>{r.add(e);try{await l(e)}catch{r.delete(e)}}))},d=t=>{let r=n.get(t);if(r&&(!r.completedAt||Date.now()-r.completedAt<e))return r.promise;r&&n.delete(t);let i={completedAt:0,promise:Promise.resolve()};return i.promise=(async()=>{let e=await l(t),n=e.headers.get(`content-type`)??``;if(!e.ok||!n.includes(`text/html`))throw Error(`Route warmup returned a non-HTML response.`);await u(await e.text(),e.url||t),i.completedAt=Date.now()})().catch(()=>{n.delete(t)}),n.set(t,i),i.promise};(()=>{let r=window.__yuimiKisaraRouteWarmup;if(r){r.refresh();return}let i=new AbortController,s=window,l=[],u=new Set,f=0,p=0,m=0,h=()=>{p&&s.cancelIdleCallback&&s.cancelIdleCallback(p),m&&window.clearTimeout(m),p=0,m=0},g=()=>{if(!l.length||p||m||!a())return;let e=()=>{p=0,m=0;let e=o();for(;f<e&&l.length;){let e=l.shift();if(!e)break;u.delete(e),f+=1,d(e).finally(()=>{--f,g()})}};s.requestIdleCallback?p=s.requestIdleCallback(e,{timeout:1800}):m=window.setTimeout(e,500)},_=t=>{let r=c(t),i=r?n.get(r):null,a=!!(i&&(!i.completedAt||Date.now()-i.completedAt<e));!r||a||u.has(r)||(u.add(r),l.push(r),g())},v=()=>{if(!a(!0))return;let e=Array.from(document.querySelectorAll(`a[data-kisara-route-warmup="load"][href]`)).map(e=>e.href);e.sort((e,n)=>{let r=new URL(e,window.location.href).pathname,i=new URL(n,window.location.href).pathname,a=t.indexOf(r),o=t.indexOf(i);return(a<0?t.length:a)-(o<0?t.length:o)}),e.slice(0,2).forEach(_)},y=e=>{if(!a())return;let t=e.target instanceof Element?e.target.closest(`a[href]`):null;if(!(t instanceof HTMLAnchorElement))return;let n=c(t.href);n&&d(n)};document.addEventListener(`astro:page-load`,v,{signal:i.signal}),document.addEventListener(`pointerover`,y,{passive:!0,signal:i.signal}),document.addEventListener(`focusin`,y,{signal:i.signal}),document.addEventListener(`pointerdown`,y,{passive:!0,signal:i.signal}),window.addEventListener(`online`,v,{signal:i.signal});let b={refresh:v,dispose:()=>{h(),i.abort(),l.length=0,u.clear(),window.__yuimiKisaraRouteWarmup===b&&(window.__yuimiKisaraRouteWarmup=void 0)}};window.__yuimiKisaraRouteWarmup=b,document.readyState===`loading`?document.addEventListener(`DOMContentLoaded`,v,{once:!0,signal:i.signal}):v()})();</script><script>
+      (() => {
+        if (window.__yuimiKisaraEasterLedger?.version === 1) return;
+
+        const storageKey = "yuimi-kisara-opening-hints-v1";
+        const eventName = "yuimi:kisara-opening-hint-achieved";
+        const validIds = new Set([
+          "chibi-jealousy",
+          "chibi-apple",
+          "found-self",
+          "photo-archive",
+          "memory-return"
+        ]);
+        const achieved = new Set();
+
+        try {
+          const stored = JSON.parse(sessionStorage.getItem(storageKey) ?? "null");
+          const storedIds = Array.isArray(stored)
+            ? stored
+            : stored?.version === 1 && Array.isArray(stored.achieved)
+              ? stored.achieved
+              : [];
+          storedIds.forEach((id) => {
+            if (validIds.has(id)) achieved.add(id);
+          });
+        } catch {}
+
+        const persist = () => {
+          try {
+            sessionStorage.setItem(storageKey, JSON.stringify({
+              version: 1,
+              achieved: [...achieved]
+            }));
+          } catch {}
+        };
+
+        window.__yuimiKisaraEasterLedger = {
+          version: 1,
+          has: (id) => achieved.has(id),
+          mark: (id) => {
+            if (!validIds.has(id) || achieved.has(id)) return false;
+            achieved.add(id);
+            persist();
+            window.dispatchEvent(new CustomEvent(eventName, { detail: { id } }));
+            return true;
+          },
+          values: () => [...achieved]
+        };
+        persist();
+      })();
+    </script><script>
+      (() => {
+        const version = 1;
+        const storageKey = "yuimi-kisara-lovebrain-v1";
+        const eventName = "yuimi:kisara-lovebrain-progress";
+        const validPages = new Set(["games", "blog", "projects", "about"]);
+        const stageIds = new Set(["chibi-jealousy", "chibi-apple"]);
+        const requiredPages = ["games", "blog", "projects", "about"];
+        if (window.__yuimiKisaraLovebrainProgress?.version === version) return;
+
+        const visited = new Set();
+        let spareKeyTriggered = false;
+        let stageTriggered = false;
+        try {
+          const stored = JSON.parse(sessionStorage.getItem(storageKey) ?? "null");
+          const storedVisited = Array.isArray(stored?.visited) ? stored.visited : [];
+          storedVisited.forEach((page) => {
+            if (validPages.has(page)) visited.add(page);
+          });
+          spareKeyTriggered = stored?.spareKeyTriggered === true;
+          stageTriggered = stored?.stageTriggered === true;
+        } catch {}
+
+        const legacyLedger = window.__yuimiKisaraEasterLedger;
+        if (legacyLedger?.has?.("photo-archive")) spareKeyTriggered = true;
+        if (legacyLedger?.has?.("chibi-jealousy") || legacyLedger?.has?.("chibi-apple")) {
+          stageTriggered = true;
+        }
+
+        const isEligible = () => requiredPages.every((page) => visited.has(page))
+          && spareKeyTriggered
+          && stageTriggered;
+        const snapshot = () => ({
+          version,
+          key: storageKey,
+          visited: [...visited],
+          spareKeyTriggered,
+          stageTriggered,
+          eligible: isEligible()
+        });
+        const persist = () => {
+          try {
+            sessionStorage.setItem(storageKey, JSON.stringify({
+              version,
+              visited: [...visited],
+              spareKeyTriggered,
+              stageTriggered
+            }));
+          } catch {}
+        };
+        const publish = (reason, detail = {}) => {
+          window.dispatchEvent(new CustomEvent(eventName, {
+            detail: { reason, ...detail, ...snapshot() }
+          }));
+        };
+        const markVisit = (page) => {
+          if (!validPages.has(page) || visited.has(page)) return false;
+          visited.add(page);
+          persist();
+          publish("visit", { pageKey: page });
+          return true;
+        };
+        const markSpareKey = () => {
+          if (spareKeyTriggered) return false;
+          spareKeyTriggered = true;
+          persist();
+          publish("spare-key");
+          return true;
+        };
+        const markStage = (id) => {
+          if (!stageIds.has(id) || stageTriggered) return false;
+          stageTriggered = true;
+          persist();
+          publish("stage", { stageId: id });
+          return true;
+        };
+        const recordCurrentPage = () => {
+          const page = document.body?.dataset.kisaraPage;
+          if (page) markVisit(page);
+        };
+
+        window.__yuimiKisaraLovebrainProgress = {
+          version,
+          key: storageKey,
+          snapshot,
+          isEligible,
+          markVisit,
+          markSpareKey,
+          markStage
+        };
+        persist();
+        window.addEventListener("yuimi:kisara-opening-hint-achieved", (event) => {
+          const id = event instanceof CustomEvent ? event.detail?.id : "";
+          if (id === "photo-archive") markSpareKey();
+          else if (stageIds.has(id)) markStage(id);
+        });
+        document.addEventListener("astro:page-load", recordCurrentPage);
+      })();
+    </script><script>(function(){const isHome = false;
+
+      (() => {
+        window.__yuimiKisaraHomeBootController?.dispose?.();
+        const html = document.documentElement;
+        let timer = 0;
+
+        const clearTimer = () => {
+          if (timer) window.clearTimeout(timer);
+          timer = 0;
+        };
+
+        const isHomeDocument = (documentLike) => Boolean(
+          documentLike?.body?.classList.contains("kisara-home-page")
+        );
+
+        const clear = () => {
+          clearTimer();
+          html.removeAttribute("data-kisara-home-boot");
+          html.removeAttribute("data-kisara-home-ready");
+        };
+
+        const arm = () => {
+          clearTimer();
+          html.setAttribute("data-kisara-home-boot", "pending");
+          html.removeAttribute("data-kisara-home-ready");
+          timer = window.setTimeout(() => {
+            timer = 0;
+            if (!html.hasAttribute("data-kisara-home-ready")) {
+              html.removeAttribute("data-kisara-home-boot");
+            }
+          }, 4500);
+        };
+
+        const markReady = () => {
+          if (!isHomeDocument(document)) return;
+          clearTimer();
+          html.setAttribute("data-kisara-home-ready", "true");
+          html.removeAttribute("data-kisara-home-boot");
+        };
+
+        const handleBeforeSwap = (event) => {
+          if (isHomeDocument(event.newDocument)) arm();
+          else clear();
+        };
+        const handleAfterSwap = () => {
+          if (isHomeDocument(document)) arm();
+          else clear();
+        };
+
+        document.addEventListener("astro:before-swap", handleBeforeSwap);
+        document.addEventListener("astro:after-swap", handleAfterSwap);
+        window.__yuimiKisaraHomeBootController = {
+          arm,
+          clear,
+          markReady,
+          dispose: () => {
+            clearTimer();
+            document.removeEventListener("astro:before-swap", handleBeforeSwap);
+            document.removeEventListener("astro:after-swap", handleAfterSwap);
+          }
+        };
+
+        if (isHome) arm();
+        else clear();
+      })();
+    })();</script><script>(function(){const audioConfig = {"tracks":[{"id":"taisaku-kanryo","title":"対策完了","src":"/zai-tu-zhong-gallery/themes/kisara/audio/taisaku-kanryo.mp3"},{"id":"bayron-city","title":"ベイロンシティ","src":"/zai-tu-zhong-gallery/themes/kisara/audio/bayron-city.mp3"},{"id":"ai-no-chikara","title":"愛の力","src":"/zai-tu-zhong-gallery/themes/kisara/audio/ai-no-chikara.mp3"},{"id":"aikagi","title":"合鍵","src":"/zai-tu-zhong-gallery/themes/kisara/audio/aikagi.mp3"},{"id":"kokoro-no-oku","title":"心の奥","src":"/zai-tu-zhong-gallery/themes/kisara/audio/kokoro-no-oku.mp3"},{"id":"mitakunai-kako","title":"見たくない過去","src":"/zai-tu-zhong-gallery/themes/kisara/audio/mitakunai-kako.mp3"},{"id":"chanto-tabeteru","title":"ちゃんと食べてる？","src":"/zai-tu-zhong-gallery/themes/kisara/audio/chanto-tabeteru.mp3"},{"id":"ichaicha-mousou","title":"イチャイチャ（妄想）","src":"/zai-tu-zhong-gallery/themes/kisara/audio/ichaicha-mousou.mp3"},{"id":"kanashii-kako","title":"悲しい過去","src":"/zai-tu-zhong-gallery/themes/kisara/audio/kanashii-kako.mp3"},{"id":"honki-mode","title":"本気モード","src":"/zai-tu-zhong-gallery/themes/kisara/audio/honki-mode.mp3"},{"id":"kioku-no-yukue","title":"記憶の行方","src":"/zai-tu-zhong-gallery/themes/kisara/audio/kioku-no-yukue.mp3"}],"secretTracks":[{"id":"kokoro-spare-key","title":"ココロスペアキー","src":"/zai-tu-zhong-gallery/themes/kisara/audio/kokoro-spare-key.mp3","variant":"demon","persistAcrossReload":false,"consumeAfterPlayback":true},{"id":"kioku-kikan","title":"记忆归还","src":"/zai-tu-zhong-gallery/themes/kisara/audio/kioku-kikan.mp3","variant":"memory","persistAcrossReload":false,"consumeAfterPlayback":true},{"id":"darekare-scramble","title":"誰彼スクランブル","src":"/zai-tu-zhong-gallery/themes/kisara/audio/darekare-scramble.mp3","variant":"scramble","persistAcrossReload":false,"consumeAfterPlayback":true},{"id":"lovebrain-ed","title":"恋愛脳","src":"/zai-tu-zhong-gallery/themes/kisara/audio/renai-nou.mp3","variant":"lovebrain","persistAcrossReload":false,"consumeAfterPlayback":true,"returnToNormalAfterPlayback":true}],"storageKey":"yuimi-kisara-playlist-v2","legacyStorageKey":"yuimi-kisara-audio-v1","secretSessionKey":"yuimi-kisara-secret-playlist-v1","volume":0.48};
+const isHome = false;
+
+      (() => {
+        if (window.__yuimiKisaraAudioBootstrap?.audio instanceof HTMLAudioElement) return;
+
+        const bootstrap = {
+          audio: null,
+          tracks: audioConfig.tracks,
+          trackId: audioConfig.tracks[0]?.id ?? "",
+          enabled: true,
+          persistedResumeIntent: false,
+          restoredFromStorage: false,
+          restoreTime: 0,
+          playPromise: null,
+          blocked: false,
+          settled: false,
+          claimed: false
+        };
+        window.__yuimiKisaraAudioBootstrap = bootstrap;
+        if (!Array.isArray(audioConfig.tracks) || audioConfig.tracks.length === 0) return;
+
+        let storedState = null;
+        try {
+          const stored = JSON.parse(localStorage.getItem(audioConfig.storageKey) ?? "null");
+          if (stored && typeof stored === "object") {
+            storedState = stored;
+            bootstrap.restoredFromStorage = true;
+          }
+        } catch {}
+
+        if (!storedState) {
+          try {
+            const legacy = JSON.parse(sessionStorage.getItem(audioConfig.legacyStorageKey) ?? "null");
+            if (legacy && typeof legacy === "object") {
+              storedState = legacy;
+              bootstrap.restoredFromStorage = true;
+            }
+          } catch {}
+        }
+
+        if (typeof storedState?.enabled === "boolean") {
+          bootstrap.enabled = storedState.enabled;
+          bootstrap.persistedResumeIntent = storedState.enabled;
+        }
+        if (Number.isFinite(storedState?.currentTime)) {
+          bootstrap.restoreTime = Math.max(0, storedState.currentTime);
+        }
+
+        let storedSecretSession = null;
+        try {
+          const stored = JSON.parse(sessionStorage.getItem(audioConfig.secretSessionKey) ?? "null");
+          if (stored && typeof stored === "object") {
+            const persistentSecretIds = new Set(
+              audioConfig.secretTracks
+                .filter((track) => track.persistAcrossReload !== false)
+                .map((track) => track.id)
+            );
+            const legacySecretId = audioConfig.secretTracks[0]?.id ?? "";
+            const storedUnlockedIds = Array.isArray(stored.unlockedIds)
+              ? stored.unlockedIds
+              : stored.unlocked && legacySecretId
+                ? [legacySecretId]
+                : [];
+            const unlockedIds = storedUnlockedIds.filter((id) => persistentSecretIds.has(id));
+            const activeTrackId = unlockedIds.includes(stored.activeTrackId) ? stored.activeTrackId : "";
+            if (unlockedIds.length > 0) {
+              storedSecretSession = {
+                ...stored,
+                unlockedIds,
+                unlocked: true,
+                active: Boolean(stored.active && activeTrackId),
+                activeTrackId,
+                playbackMode: activeTrackId && stored.playbackMode === "interrupt" ? "interrupt" : "playlist",
+                secretTime: activeTrackId ? Math.max(0, Number(stored.secretTime) || 0) : 0
+              };
+              sessionStorage.setItem(audioConfig.secretSessionKey, JSON.stringify(storedSecretSession));
+            } else {
+              sessionStorage.removeItem(audioConfig.secretSessionKey);
+            }
+          }
+        } catch {}
+        if (storedSecretSession) window.__yuimiKisaraSecretAudioSession = storedSecretSession;
+
+        const unlockedSecretIds = new Set(
+          Array.isArray(storedSecretSession?.unlockedIds) ? storedSecretSession.unlockedIds : []
+        );
+        const unlockedSecretTracks = audioConfig.secretTracks.filter((candidate) => unlockedSecretIds.has(candidate.id));
+        bootstrap.tracks = [...audioConfig.tracks, ...unlockedSecretTracks];
+
+        const storedTrackId = typeof storedState?.trackId === "string" ? storedState.trackId : "";
+        let track = audioConfig.tracks.find((candidate) => candidate.id === storedTrackId)
+          ?? audioConfig.tracks[0];
+        const activeSecretTrack = storedSecretSession?.active
+          ? unlockedSecretTracks.find((candidate) => candidate.id === storedSecretSession.activeTrackId)
+          : null;
+        if (activeSecretTrack) {
+          track = activeSecretTrack;
+          bootstrap.enabled = storedSecretSession.secretEnabled !== false;
+          bootstrap.persistedResumeIntent = storedSecretSession.normalEnabled !== false;
+          bootstrap.restoreTime = Math.max(0, Number(storedSecretSession.secretTime) || 0);
+          bootstrap.restoredFromStorage = true;
+        }
+        bootstrap.trackId = track.id;
+
+        try {
+          const audio = new Audio();
+          audio.dataset.kisaraThemeAudio = "";
+          audio.dataset.kisaraAudioBootstrap = "head";
+          audio.preload = isHome ? "none" : "auto";
+          audio.playsInline = true;
+          audio.setAttribute("playsinline", "");
+          audio.volume = audioConfig.volume;
+          bootstrap.audio = audio;
+          let audioStarted = false;
+
+          const restorePosition = () => {
+            const time = bootstrap.restoreTime;
+            if (!(time > 0)) return;
+            try {
+              if (Number.isFinite(audio.duration) && audio.duration > 0) {
+                audio.currentTime = time >= audio.duration - 0.5
+                  ? 0
+                  : Math.min(time, audio.duration - 0.25);
+              } else {
+                audio.currentTime = time;
+              }
+            } catch {}
+          };
+
+          audio.addEventListener("loadedmetadata", restorePosition, { once: true });
+          const startAudio = () => {
+            if (audioStarted) return bootstrap.playPromise ?? Promise.resolve(!audio.paused);
+            audioStarted = true;
+            audio.preload = "auto";
+            audio.src = track.src;
+            audio.load();
+
+            if (!bootstrap.enabled) {
+              bootstrap.settled = true;
+              return Promise.resolve(false);
+            }
+
+            return Promise.resolve(audio.play())
+              .then(() => {
+                bootstrap.blocked = false;
+                return true;
+              })
+              .catch(() => {
+                bootstrap.blocked = !audio.error;
+                return false;
+              })
+              .finally(() => {
+                bootstrap.settled = true;
+              });
+          };
+
+          bootstrap.playPromise = isHome && document.readyState === "loading"
+            ? new Promise((resolve) => {
+                document.addEventListener("DOMContentLoaded", () => resolve(startAudio()), { once: true });
+              })
+            : startAudio();
+        } catch {
+          bootstrap.settled = true;
+        }
+      })();
+    })();</script><title>Friends | Kisara</title><link rel="stylesheet" href="/zai-tu-zhong-gallery/_astro/kisara.B0KuWhn-.css"><style>.astro-route-announcer{clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;width:1px;height:1px;position:absolute;top:0;left:0;overflow:hidden}
+body[data-yuimi-selection-lock=true],body[data-yuimi-selection-lock=true] :where(*){-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}body[data-yuimi-selection-lock=true] :where(input,textarea,select,option,[contenteditable=true]){-webkit-touch-callout:default;-webkit-user-select:text;user-select:text}body[data-yuimi-selection-lock=true] :where(img,picture,canvas,video,svg){-webkit-user-drag:none}
+@keyframes astroFadeInOut{0%{opacity:1}to{opacity:0}}@keyframes astroFadeIn{0%{opacity:0;mix-blend-mode:plus-lighter}to{opacity:1;mix-blend-mode:plus-lighter}}@keyframes astroFadeOut{0%{opacity:1;mix-blend-mode:plus-lighter}to{opacity:0;mix-blend-mode:plus-lighter}}@keyframes astroSlideFromRight{0%{transform:translate(100%)}}@keyframes astroSlideFromLeft{0%{transform:translate(-100%)}}@keyframes astroSlideToRight{to{transform:translate(100%)}}@keyframes astroSlideToLeft{to{transform:translate(-100%)}}@media (prefers-reduced-motion){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*),[data-astro-transition-scope]{animation:none!important}}
+</style><script type="module" src="/zai-tu-zhong-gallery/_astro/page.BsjpKRhg.js"></script></head><body class="kisara-inner-page" data-kisara-page="friends" data-yuimi-selection-lock="true" data-pagefind-ignore="true"><a class="kisara-skip-link" href="#kisara-main">跳到正文</a><header class="kisara-header is-inner-header"><a class="kisara-brand" href="/zai-tu-zhong-gallery/" aria-label="Kisara 主题首页"><span class="kisara-brand-mark" aria-hidden="true"></span><span><strong>YUIMI LAB</strong><small>KISARA / 03</small></span></a><nav class="kisara-nav" aria-label="Kisara theme navigation"><a href="/zai-tu-zhong-gallery/" data-astro-prefetch="hover"><svg width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" data-icon="tabler:home-heart"><symbol id="ai:tabler:home-heart"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m21 12l-9-9l-9 9h2v7a2 2 0 0 0 2 2h6"/><path d="M9 21v-6a2 2 0 0 1 2-2h2c.39 0 .754.112 1.061.304M19 21.5l2.518-2.58a1.74 1.74 0 0 0 0-2.413a1.627 1.627 0 0 0-2.346 0l-.168.172l-.168-.172a1.627 1.627 0 0 0-2.346 0a1.74 1.74 0 0 0 0 2.412l2.51 2.59z"/></g></symbol><use href="#ai:tabler:home-heart"></use></svg><span>HOME</span></a><a href="/zai-tu-zhong-gallery/blog/" data-astro-prefetch="hover"><svg width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" data-icon="tabler:book-2"><symbol id="ai:tabler:book-2"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M19 4v16H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M19 16H7a2 2 0 0 0-2 2M9 8h6"/></g></symbol><use href="#ai:tabler:book-2"></use></svg><span>BLOG</span></a><a href="/zai-tu-zhong-gallery/games/" data-astro-prefetch="hover"><svg width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" data-icon="tabler:device-gamepad-2"><symbol id="ai:tabler:device-gamepad-2"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 5h3.5a5 5 0 0 1 0 10H10l-4.015 4.227a2.3 2.3 0 0 1-3.923-2.035l1.634-8.173A5 5 0 0 1 8.6 5z"/><path d="m14 15l4.07 4.284a2.3 2.3 0 0 0 3.925-2.023l-1.6-8.232M8 9v2m-1-1h2m5 0h2"/></g></symbol><use href="#ai:tabler:device-gamepad-2"></use></svg><span>GAME</span></a><a href="/zai-tu-zhong-gallery/projects/" data-astro-prefetch="hover"><svg width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" data-icon="tabler:code"><symbol id="ai:tabler:code"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m7 8l-4 4l4 4m10-8l4 4l-4 4M14 4l-4 16"/></symbol><use href="#ai:tabler:code"></use></svg><span>WORKS</span></a><a href="/zai-tu-zhong-gallery/about/" data-astro-prefetch="hover"><svg width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" data-icon="tabler:user-heart"><symbol id="ai:tabler:user-heart"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0-8 0M6 21v-2a4 4 0 0 1 4-4h.5m7.5 7l3.35-3.284a2.143 2.143 0 0 0 .005-3.071a2.24 2.24 0 0 0-3.129-.006l-.224.22l-.223-.22a2.24 2.24 0 0 0-3.128-.006a2.143 2.143 0 0 0-.006 3.071z"/></symbol><use href="#ai:tabler:user-heart"></use></svg><span>ME</span></a></nav><button class="kisara-theme-button" type="button" data-kisara-theme-button aria-label="选择主题" title="选择主题" aria-expanded="false"><svg width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" data-icon="tabler:palette"><symbol id="ai:tabler:palette"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 21a9 9 0 0 1 0-18c4.97 0 9 3.582 9 8c0 1.06-.474 2.078-1.318 2.828S17.693 15 16.5 15H14a2 2 0 0 0-1 3.75A1.3 1.3 0 0 1 12 21"/><path d="M7.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0-2 0m4-3a1 1 0 1 0 2 0a1 1 0 1 0-2 0m4 3a1 1 0 1 0 2 0a1 1 0 1 0-2 0"/></g></symbol><use href="#ai:tabler:palette"></use></svg></button></header><div class="kisara-theme-panel" data-kisara-theme-panel hidden><div class="kisara-panel-heading"><span>SELECT THEME</span><button type="button" data-kisara-panel-close aria-label="关闭主题选择器" title="关闭"><svg width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" data-icon="tabler:x"><symbol id="ai:tabler:x"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L6 18M6 6l12 12"/></symbol><use href="#ai:tabler:x"></use></svg></button></div><button type="button" data-theme-select="fuyukawa-kagari" aria-pressed="false"><i aria-hidden="true"></i>Fuyukawa Kagari</button><button type="button" data-theme-select="blank" aria-pressed="false"><i aria-hidden="true"></i>Blank</button><button type="button" data-theme-select="kisara" aria-pressed="true"><i aria-hidden="true"></i>Kisara</button></div><div data-astro-transition-persist="kisara-audio-player" class="kisara-audio-player" data-kisara-audio-player><audio data-kisara-theme-audio preload="none" playsinline></audio><button class="kisara-audio-control" type="button" data-kisara-audio-control data-state="loading" aria-label="播放主题音乐《対策完了》" aria-pressed="false" title="播放主题音乐《対策完了》"><span class="kisara-audio-emblem" aria-hidden="true"><img class="kisara-audio-memory-image" src="/zai-tu-zhong-gallery/themes/kisara/assets/memory-return-player.webp" alt="" width="480" height="270" loading="eager" decoding="async"><span class="kisara-audio-icon kisara-audio-icon-play"></span><span class="kisara-audio-icon kisara-audio-icon-pause"></span><span class="kisara-audio-bars"><i></i><i></i><i></i><i></i><i></i></span></span><span class="kisara-audio-copy"><strong data-kisara-audio-title>対策完了</strong><small data-kisara-audio-status aria-live="polite">01 / 11 · LINKING</small><span class="kisara-audio-trace" aria-hidden="true"><i></i></span></span></button><div class="kisara-audio-nav" role="group" aria-label="切换歌单曲目"><button type="button" data-kisara-audio-prev aria-label="上一首" title="上一首"><svg width="1em" height="1em" viewBox="0 0 24 24" data-icon="tabler:chevron-left"><symbol id="ai:tabler:chevron-left"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m15 6l-6 6l6 6"/></symbol><use href="#ai:tabler:chevron-left"></use></svg></button><button type="button" data-kisara-audio-next aria-label="下一首" title="下一首"><svg width="1em" height="1em" viewBox="0 0 24 24" data-icon="tabler:chevron-right"><symbol id="ai:tabler:chevron-right"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 6l6 6l-6 6"/></symbol><use href="#ai:tabler:chevron-right"></use></svg></button></div><span class="kisara-audio-secret-hearts" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><script>(function(){const audioConfig = {"tracks":[{"id":"taisaku-kanryo","title":"対策完了","src":"/zai-tu-zhong-gallery/themes/kisara/audio/taisaku-kanryo.mp3"},{"id":"bayron-city","title":"ベイロンシティ","src":"/zai-tu-zhong-gallery/themes/kisara/audio/bayron-city.mp3"},{"id":"ai-no-chikara","title":"愛の力","src":"/zai-tu-zhong-gallery/themes/kisara/audio/ai-no-chikara.mp3"},{"id":"aikagi","title":"合鍵","src":"/zai-tu-zhong-gallery/themes/kisara/audio/aikagi.mp3"},{"id":"kokoro-no-oku","title":"心の奥","src":"/zai-tu-zhong-gallery/themes/kisara/audio/kokoro-no-oku.mp3"},{"id":"mitakunai-kako","title":"見たくない過去","src":"/zai-tu-zhong-gallery/themes/kisara/audio/mitakunai-kako.mp3"},{"id":"chanto-tabeteru","title":"ちゃんと食べてる？","src":"/zai-tu-zhong-gallery/themes/kisara/audio/chanto-tabeteru.mp3"},{"id":"ichaicha-mousou","title":"イチャイチャ（妄想）","src":"/zai-tu-zhong-gallery/themes/kisara/audio/ichaicha-mousou.mp3"},{"id":"kanashii-kako","title":"悲しい過去","src":"/zai-tu-zhong-gallery/themes/kisara/audio/kanashii-kako.mp3"},{"id":"honki-mode","title":"本気モード","src":"/zai-tu-zhong-gallery/themes/kisara/audio/honki-mode.mp3"},{"id":"kioku-no-yukue","title":"記憶の行方","src":"/zai-tu-zhong-gallery/themes/kisara/audio/kioku-no-yukue.mp3"}],"secretTracks":[{"id":"kokoro-spare-key","title":"ココロスペアキー","src":"/zai-tu-zhong-gallery/themes/kisara/audio/kokoro-spare-key.mp3","variant":"demon","persistAcrossReload":false,"consumeAfterPlayback":true},{"id":"kioku-kikan","title":"记忆归还","src":"/zai-tu-zhong-gallery/themes/kisara/audio/kioku-kikan.mp3","variant":"memory","persistAcrossReload":false,"consumeAfterPlayback":true},{"id":"darekare-scramble","title":"誰彼スクランブル","src":"/zai-tu-zhong-gallery/themes/kisara/audio/darekare-scramble.mp3","variant":"scramble","persistAcrossReload":false,"consumeAfterPlayback":true},{"id":"lovebrain-ed","title":"恋愛脳","src":"/zai-tu-zhong-gallery/themes/kisara/audio/renai-nou.mp3","variant":"lovebrain","persistAcrossReload":false,"consumeAfterPlayback":true,"returnToNormalAfterPlayback":true}],"secretEventName":"yuimi:kisara-secret-audio","secretConsumedSessionKey":"yuimi-kisara-secret-consumed-v1","secretSessionKey":"yuimi-kisara-secret-playlist-v1","storageKey":"yuimi-kisara-playlist-v2","legacyStorageKey":"yuimi-kisara-audio-v1","volume":0.48};
+
+  (() => {
+    const player = document.querySelector("[data-kisara-audio-player]");
+    const placeholderAudio = player?.querySelector("[data-kisara-theme-audio]");
+    const control = player?.querySelector("[data-kisara-audio-control]");
+    const title = player?.querySelector("[data-kisara-audio-title]");
+    const status = player?.querySelector("[data-kisara-audio-status]");
+    const previous = player?.querySelector("[data-kisara-audio-prev]");
+    const next = player?.querySelector("[data-kisara-audio-next]");
+    if (!(placeholderAudio instanceof HTMLAudioElement) || !(control instanceof HTMLButtonElement)) return;
+
+    window.__yuimiKisaraAudioLifecycle?.abort();
+    window.__yuimiKisaraSecretAudioController?.abort();
+    const lifecycle = new AbortController();
+    const { signal } = lifecycle;
+    window.__yuimiKisaraAudioLifecycle = lifecycle;
+
+    const bootstrap = window.__yuimiKisaraAudioBootstrap;
+    const canAdoptBootstrap = bootstrap?.audio instanceof HTMLAudioElement && !bootstrap.claimed;
+    const audio = canAdoptBootstrap ? bootstrap.audio : placeholderAudio;
+    if (canAdoptBootstrap) {
+      bootstrap.claimed = true;
+      placeholderAudio.replaceWith(audio);
+    }
+
+    const baseTracks = audioConfig.tracks;
+    const secretTracks = Array.isArray(audioConfig.secretTracks) ? audioConfig.secretTracks : [];
+    const secretTrackIds = new Set(secretTracks.map((track) => track.id));
+    const singleUseSecretTrackIds = new Set(
+      secretTracks
+        .filter((track) => track.singleUseSession === true)
+        .map((track) => track.id)
+    );
+    const persistentSecretTrackIds = new Set(
+      secretTracks
+        .filter((track) => track.persistAcrossReload !== false)
+        .map((track) => track.id)
+    );
+    const legacySecretTrack = secretTracks[0];
+    const secretSessionKey = audioConfig.secretSessionKey;
+    const secretConsumedSessionKey = audioConfig.secretConsumedSessionKey;
+    const consumedSessionSecretIds = window.__yuimiKisaraConsumedSecretAudioIds instanceof Set
+      ? window.__yuimiKisaraConsumedSecretAudioIds
+      : new Set();
+    try {
+      const storedConsumedIds = JSON.parse(sessionStorage.getItem(secretConsumedSessionKey) ?? "[]");
+      if (Array.isArray(storedConsumedIds)) {
+        storedConsumedIds.forEach((id) => {
+          if (singleUseSecretTrackIds.has(id)) consumedSessionSecretIds.add(id);
+        });
+      }
+    } catch {}
+    window.__yuimiKisaraConsumedSecretAudioIds = consumedSessionSecretIds;
+    let storedSecretSession = null;
+    try {
+      const stored = JSON.parse(sessionStorage.getItem(secretSessionKey) ?? "null");
+      if (stored && typeof stored === "object") {
+        const storedUnlockedIds = Array.isArray(stored.unlockedIds)
+          ? stored.unlockedIds
+          : stored.unlocked && legacySecretTrack
+            ? [legacySecretTrack.id]
+            : [];
+        const unlockedIds = storedUnlockedIds.filter((id) => persistentSecretTrackIds.has(id));
+        const activeTrackId = unlockedIds.includes(stored.activeTrackId) ? stored.activeTrackId : "";
+        if (unlockedIds.length > 0) {
+          storedSecretSession = {
+            ...stored,
+            unlockedIds,
+            unlocked: true,
+            active: Boolean(stored.active && activeTrackId),
+            activeTrackId,
+            playbackMode: activeTrackId && stored.playbackMode === "interrupt" ? "interrupt" : "playlist",
+            secretTime: activeTrackId ? Math.max(0, Number(stored.secretTime) || 0) : 0
+          };
+          sessionStorage.setItem(secretSessionKey, JSON.stringify(storedSecretSession));
+        } else {
+          sessionStorage.removeItem(secretSessionKey);
+        }
+      }
+    } catch {}
+    const secretSession = window.__yuimiKisaraSecretAudioSession ?? {
+      unlockedIds: [],
+      unlocked: false,
+      active: false,
+      activeTrackId: "",
+      playbackMode: "playlist",
+      normalTrackId: "",
+      normalTime: 0,
+      normalEnabled: true,
+      secretEnabled: true,
+      secretTime: 0,
+      ...(storedSecretSession ?? {})
+    };
+    const unlockedIds = new Set(
+      Array.isArray(secretSession.unlockedIds)
+        ? secretSession.unlockedIds.filter((id) => secretTrackIds.has(id))
+        : secretSession.unlocked && legacySecretTrack
+          ? [legacySecretTrack.id]
+          : []
+    );
+    if (!secretSession.activeTrackId && secretSession.active) {
+      const currentSecret = secretTracks.find((track) => (
+        audio.currentSrc.includes(track.src) || audio.src.includes(track.src)
+      ));
+      secretSession.activeTrackId = currentSecret?.id ?? legacySecretTrack?.id ?? "";
+    }
+    secretSession.unlockedIds = [...unlockedIds];
+    secretSession.unlocked = unlockedIds.size > 0;
+    secretSession.playbackMode = secretSession.playbackMode === "interrupt" ? "interrupt" : "playlist";
+    window.__yuimiKisaraSecretAudioSession = secretSession;
+    const acceptedSecretGrantIds = window.__yuimiKisaraAcceptedSecretAudioGrants instanceof Set
+      ? window.__yuimiKisaraAcceptedSecretAudioGrants
+      : new Set();
+    window.__yuimiKisaraAcceptedSecretAudioGrants = acceptedSecretGrantIds;
+    const orderedUnlockedSecretTracks = () => [...unlockedIds]
+      .map((id) => secretTracks.find((track) => track.id === id))
+      .filter(Boolean);
+    const tracks = [
+      ...baseTracks,
+      ...orderedUnlockedSecretTracks()
+    ];
+    const storageKey = audioConfig.storageKey;
+    const legacyStorageKey = audioConfig.legacyStorageKey;
+    const stateLabels = {
+      loading: "LINKING",
+      playing: "PLAYING",
+      paused: "PAUSED",
+      memory: "MEMORY / HOLD",
+      blocked: "READY / PLAY",
+      error: "OFFLINE"
+    };
+    const memoryStateLabels = {
+      loading: "MEMORY ALIGNING",
+      playing: "MEMORY RETURNING",
+      paused: "MEMORY HELD",
+      memory: "MEMORY / HOLD",
+      blocked: "MEMORY READY",
+      error: "MEMORY LOST"
+    };
+    const scrambleStateLabels = {
+      loading: "SIGNAL LINKING",
+      playing: "SCRAMBLE / LIVE",
+      paused: "SIGNAL HELD",
+      memory: "SIGNAL / HOLD",
+      blocked: "SIGNAL READY",
+      error: "SIGNAL LOST"
+    };
+    const lovebrainStateLabels = {
+      loading: "COLOR LINKING",
+      playing: "LOVE BRAIN / LIVE",
+      paused: "LOVE BRAIN / HELD",
+      memory: "LOVE BRAIN / HOLD",
+      blocked: "LOVE BRAIN / READY",
+      error: "LOVE BRAIN / LOST"
+    };
+    let enabled = true;
+    let trackIndex = 0;
+    let restoreTime = 0;
+    let lastStoredTime = -1;
+    let lastSecretStoredTime = -1;
+    let autoplayBlocked = false;
+    let playbackPromise = null;
+    let currentUiState = "loading";
+    let loadToken = 0;
+    let playbackToken = 0;
+    let switchingTrack = false;
+    let persistedResumeIntent = false;
+    let unlockNoticeTimer = 0;
+    const audioSuspension = window.__yuimiKisaraAudioSuspension ?? {
+      active: false,
+      id: "",
+      resumeRequested: false,
+      owners: new Set()
+    };
+    if (!(audioSuspension.owners instanceof Set)) {
+      audioSuspension.owners = audioSuspension.active && audioSuspension.id
+        ? new Set([audioSuspension.id])
+        : new Set();
+    }
+    window.__yuimiKisaraAudioSuspension = audioSuspension;
+    const suspensionOwners = audioSuspension.owners;
+    const isAudioSuspended = () => suspensionOwners.size > 0;
+    const persistInterval = document.documentElement.dataset.yuimiPerformance === "full" ? 5 : 10;
+
+    signal.addEventListener("abort", () => {
+      loadToken += 1;
+      playbackToken += 1;
+      if (unlockNoticeTimer) window.clearTimeout(unlockNoticeTimer);
+      unlockNoticeTimer = 0;
+    }, { once: true });
+
+    let restoredFromStorage = false;
+    if (canAdoptBootstrap) {
+      enabled = bootstrap.enabled !== false;
+      persistedResumeIntent = Boolean(bootstrap.persistedResumeIntent);
+      const bootstrapIndex = tracks.findIndex((track) => track.id === bootstrap.trackId);
+      if (bootstrapIndex >= 0) trackIndex = bootstrapIndex;
+      if (Number.isFinite(bootstrap.restoreTime)) restoreTime = Math.max(0, bootstrap.restoreTime);
+      restoredFromStorage = Boolean(bootstrap.restoredFromStorage);
+    } else {
+      try {
+        const stored = JSON.parse(localStorage.getItem(storageKey) ?? "null");
+        if (stored && typeof stored === "object") {
+          if (typeof stored.enabled === "boolean") {
+            enabled = stored.enabled;
+            persistedResumeIntent = stored.enabled;
+          }
+          if (typeof stored.trackId === "string") {
+            const storedIndex = tracks.findIndex((track) => track.id === stored.trackId);
+            if (storedIndex >= 0) trackIndex = storedIndex;
+          }
+          if (Number.isFinite(stored.currentTime)) restoreTime = Math.max(0, stored.currentTime);
+          restoredFromStorage = true;
+        }
+      } catch {}
+    }
+
+    if (!restoredFromStorage) {
+      try {
+        const legacy = JSON.parse(sessionStorage.getItem(legacyStorageKey) ?? "null");
+        if (legacy && typeof legacy === "object") {
+          if (typeof legacy.enabled === "boolean") {
+            enabled = legacy.enabled;
+            persistedResumeIntent = legacy.enabled;
+          }
+          if (Number.isFinite(legacy.currentTime)) restoreTime = Math.max(0, legacy.currentTime);
+        }
+      } catch {}
+    }
+
+    if (secretSession.activeTrackId && unlockedIds.has(secretSession.activeTrackId)) {
+      const secretIndex = tracks.findIndex((track) => track.id === secretSession.activeTrackId);
+      if (secretIndex >= 0) {
+        const activeSecret = tracks[secretIndex];
+        const sourceMatches = audio.currentSrc.includes(activeSecret.src) || audio.src.includes(activeSecret.src);
+        trackIndex = secretIndex;
+        secretSession.active = true;
+        enabled = secretSession.secretEnabled !== false;
+        restoreTime = sourceMatches && Number.isFinite(audio.currentTime)
+          ? Math.max(0, audio.currentTime)
+          : Math.max(0, Number(secretSession.secretTime) || 0);
+      }
+    }
+
+    audio.volume = audioConfig.volume;
+
+    const activeTrack = () => tracks[trackIndex];
+    const isSecretTrack = (track = activeTrack()) => secretTrackIds.has(track?.id);
+
+    const persistSecretSession = () => {
+      const track = activeTrack();
+      const secretActive = isSecretTrack(track);
+      const secretTime = secretActive && Number.isFinite(audio.currentTime)
+        ? Math.max(0, audio.currentTime)
+        : 0;
+      const persistentUnlockedIds = [...unlockedIds].filter((id) => persistentSecretTrackIds.has(id));
+      const persistentSecretActive = secretActive && persistentSecretTrackIds.has(track.id);
+      secretSession.unlockedIds = [...unlockedIds];
+      secretSession.unlocked = unlockedIds.size > 0;
+      secretSession.active = secretActive;
+      secretSession.activeTrackId = secretActive ? track.id : "";
+      secretSession.secretTime = secretTime;
+      if (secretActive) secretSession.secretEnabled = enabled;
+      try {
+        if (persistentUnlockedIds.length > 0) {
+          sessionStorage.setItem(secretSessionKey, JSON.stringify({
+            unlockedIds: persistentUnlockedIds,
+            active: persistentSecretActive,
+            activeTrackId: persistentSecretActive ? track.id : "",
+            playbackMode: persistentSecretActive ? secretSession.playbackMode : "playlist",
+            normalTrackId: secretSession.normalTrackId,
+            normalTime: secretSession.normalTime,
+            normalEnabled: secretSession.normalEnabled,
+            secretEnabled: secretSession.secretEnabled,
+            secretTime: persistentSecretActive ? secretTime : 0
+          }));
+        } else {
+          sessionStorage.removeItem(secretSessionKey);
+        }
+        lastSecretStoredTime = secretTime;
+      } catch {}
+    };
+
+    const setUiState = (state) => {
+      const playing = state === "playing";
+      const suspended = state === "memory";
+      const track = activeTrack();
+      currentUiState = state;
+      control.dataset.state = state;
+      player?.classList.toggle("is-playing", playing);
+      player?.classList.toggle("is-interlude-suspended", suspended);
+      control.setAttribute("aria-pressed", String(playing));
+      control.setAttribute("aria-disabled", String(suspended));
+      control.setAttribute(
+        "aria-label",
+        suspended
+          ? `记忆回放中，主题音乐《${track.title}》已暂时挂起`
+          : playing
+            ? `暂停主题音乐《${track.title}》`
+            : `播放主题音乐《${track.title}》`
+      );
+      control.title = suspended
+        ? `记忆回放中：《${track.title}》将在退出后恢复`
+        : playing
+          ? `暂停主题音乐《${track.title}》`
+          : `播放主题音乐《${track.title}》`;
+      if (previous instanceof HTMLButtonElement) previous.disabled = suspended;
+      if (next instanceof HTMLButtonElement) next.disabled = suspended;
+      if (status) {
+        const labels = track.variant === "memory"
+          ? memoryStateLabels
+          : track.variant === "scramble"
+            ? scrambleStateLabels
+            : track.variant === "lovebrain"
+              ? lovebrainStateLabels
+              : stateLabels;
+        if (isSecretTrack(track)) {
+          const unlockedSecrets = tracks.slice(baseTracks.length);
+          const secretPosition = unlockedSecrets.findIndex((candidate) => candidate.id === track.id) + 1;
+          const position = String(Math.max(1, secretPosition)).padStart(2, "0");
+          const total = String(Math.max(1, unlockedSecrets.length)).padStart(2, "0");
+          status.textContent = track.variant === "memory"
+            ? labels[state] ?? labels.paused
+            : track.variant === "scramble"
+              ? `EXTRA SIGNAL · ${labels[state] ?? labels.paused}`
+              : track.variant === "lovebrain"
+                ? labels[state] ?? labels.paused
+                : `SECRET ${position} / ${total} · ${labels[state] ?? labels.paused}`;
+        } else {
+          const position = String(trackIndex + 1).padStart(2, "0");
+          const total = String(baseTracks.length).padStart(2, "0");
+          status.textContent = `${position} / ${total} · ${stateLabels[state] ?? stateLabels.paused}`;
+        }
+      }
+    };
+
+    const updateTrackUi = () => {
+      const track = activeTrack();
+      const secretActive = isSecretTrack(track);
+      const previousTrack = tracks[(trackIndex - 1 + tracks.length) % tracks.length];
+      const nextTrack = tracks[(trackIndex + 1) % tracks.length];
+      if (title) title.textContent = track.title;
+      player?.classList.toggle("is-secret-track", secretActive);
+      player?.classList.toggle("is-secret-memory", secretActive && track.variant === "memory");
+      player?.classList.toggle("is-secret-scramble", secretActive && track.variant === "scramble");
+      player?.classList.toggle("is-secret-lovebrain", secretActive && track.variant === "lovebrain");
+      if (player instanceof HTMLElement) {
+        player.dataset.secretVariant = secretActive ? track.variant || "secret" : "";
+        player.dataset.trackId = track.id;
+      }
+      if (previous instanceof HTMLButtonElement) {
+        previous.title = `上一首：${previousTrack.title}`;
+        previous.setAttribute("aria-label", `上一首：${previousTrack.title}`);
+      }
+      if (next instanceof HTMLButtonElement) {
+        next.title = `下一首：${nextTrack.title}`;
+        next.setAttribute("aria-label", `下一首：${nextTrack.title}`);
+      }
+      setUiState(currentUiState);
+    };
+
+    const persistState = () => {
+      const secretActive = isSecretTrack();
+      const currentTime = secretActive
+        ? Math.max(0, Number(secretSession.normalTime) || 0)
+        : Number.isFinite(audio.currentTime) ? audio.currentTime : restoreTime;
+      const persistentEnabled = secretActive ? secretSession.normalEnabled !== false : enabled;
+      const persistentTrack = secretActive
+        ? baseTracks.find((track) => track.id === secretSession.normalTrackId) ?? baseTracks[0]
+        : activeTrack();
+      persistedResumeIntent = persistentEnabled;
+      if (!secretActive) {
+        secretSession.normalTrackId = persistentTrack.id;
+        secretSession.normalTime = currentTime;
+        secretSession.normalEnabled = enabled;
+      }
+      if (bootstrap) {
+        bootstrap.enabled = persistentEnabled;
+        bootstrap.persistedResumeIntent = persistentEnabled;
+        bootstrap.trackId = persistentTrack.id;
+        bootstrap.restoreTime = currentTime;
+      }
+      try {
+        localStorage.setItem(storageKey, JSON.stringify({
+          enabled: persistentEnabled,
+          trackId: persistentTrack.id,
+          currentTime
+        }));
+        sessionStorage.removeItem(legacyStorageKey);
+        lastStoredTime = currentTime;
+      } catch {}
+      persistSecretSession();
+    };
+
+    const restorePosition = (time) => {
+      if (time <= 0) return;
+      try {
+        if (Number.isFinite(audio.duration) && audio.duration > 0) {
+          audio.currentTime = time >= audio.duration - 0.5 ? 0 : Math.min(time, audio.duration - 0.25);
+        } else {
+          audio.currentTime = time;
+        }
+      } catch {}
+    };
+
+    const requestPlayback = () => {
+      if (isAudioSuspended()) {
+        audio.pause();
+        setUiState("memory");
+        return Promise.resolve(false);
+      }
+      if (!enabled) {
+        audio.pause();
+        setUiState("paused");
+        return Promise.resolve(false);
+      }
+      if (!audio.paused) {
+        autoplayBlocked = false;
+        setUiState("playing");
+        return Promise.resolve(true);
+      }
+      if (playbackPromise) return playbackPromise;
+
+      const token = ++playbackToken;
+      setUiState("loading");
+      playbackPromise = Promise.resolve(audio.play())
+        .then(() => {
+          if (signal.aborted || token !== playbackToken) return false;
+          autoplayBlocked = false;
+          setUiState("playing");
+          return true;
+        })
+        .catch(() => {
+          if (signal.aborted || token !== playbackToken) return false;
+          autoplayBlocked = !audio.error;
+          setUiState(audio.error ? "error" : "blocked");
+          return false;
+        })
+        .finally(() => {
+          if (!signal.aborted && token === playbackToken) playbackPromise = null;
+        });
+      return playbackPromise;
+    };
+
+    const handleAudioSuspension = (event) => {
+      const detail = event instanceof CustomEvent && event.detail && typeof event.detail === "object"
+        ? event.detail
+        : {};
+      const id = typeof detail.id === "string" && detail.id ? detail.id : "interlude";
+      if (detail.active === true) {
+        if (suspensionOwners.size === 0) audioSuspension.resumeRequested = enabled;
+        suspensionOwners.add(id);
+        audioSuspension.active = true;
+        audioSuspension.id = [...suspensionOwners][0] ?? id;
+        playbackToken += 1;
+        playbackPromise = null;
+        audio.pause();
+        setUiState("memory");
+        return;
+      }
+      if (!suspensionOwners.has(id)) return;
+      suspensionOwners.delete(id);
+      audioSuspension.active = suspensionOwners.size > 0;
+      audioSuspension.id = [...suspensionOwners][0] ?? "";
+      if (suspensionOwners.size > 0) {
+        audio.pause();
+        setUiState("memory");
+        return;
+      }
+      const shouldResume = audioSuspension.resumeRequested && enabled;
+      audioSuspension.resumeRequested = false;
+      if (shouldResume) requestPlayback();
+      else setUiState("paused");
+    };
+
+    const adoptBootstrapPlayback = () => {
+      if (!bootstrap?.playPromise) return false;
+      const token = ++playbackToken;
+      setUiState("loading");
+      playbackPromise = Promise.resolve(bootstrap.playPromise)
+        .then(() => {
+          if (signal.aborted || token !== playbackToken) return false;
+          const playing = !audio.paused && !audio.ended;
+          autoplayBlocked = !playing && !audio.error && Boolean(bootstrap.blocked);
+          setUiState(playing ? "playing" : audio.error ? "error" : autoplayBlocked ? "blocked" : "loading");
+          return playing;
+        })
+        .catch(() => {
+          if (signal.aborted || token !== playbackToken) return false;
+          autoplayBlocked = !audio.error;
+          setUiState(audio.error ? "error" : "blocked");
+          return false;
+        })
+        .finally(() => {
+          if (!signal.aborted && token === playbackToken) playbackPromise = null;
+        });
+      return true;
+    };
+
+    const selectTrack = (nextIndex, options = {}) => {
+      const normalizedIndex = (nextIndex + tracks.length) % tracks.length;
+      const requestedTime = Number.isFinite(options.time) ? Math.max(0, options.time) : 0;
+      const shouldPlay = typeof options.autoplay === "boolean" ? options.autoplay : enabled;
+      const shouldPersist = options.persist !== false;
+      const playImmediately = options.immediate === true;
+      const token = ++loadToken;
+      const currentWasSecret = isSecretTrack();
+      const nextTrack = tracks[normalizedIndex];
+      const nextIsSecret = isSecretTrack(nextTrack);
+
+      if (!currentWasSecret && nextIsSecret) persistState();
+
+      playbackToken += 1;
+      playbackPromise = null;
+      switchingTrack = true;
+      audio.pause();
+      trackIndex = normalizedIndex;
+      secretSession.active = nextIsSecret;
+      secretSession.activeTrackId = nextIsSecret ? nextTrack.id : "";
+      if (nextIsSecret) {
+        const preserveInterrupt = currentWasSecret
+          && secretSession.playbackMode === "interrupt"
+          && options.secretMode !== "playlist";
+        secretSession.playbackMode = options.secretMode === "interrupt" || preserveInterrupt
+          ? "interrupt"
+          : "playlist";
+        secretSession.secretEnabled = shouldPlay;
+      } else {
+        secretSession.playbackMode = "playlist";
+      }
+      restoreTime = requestedTime;
+      audio.src = activeTrack().src;
+      audio.load();
+      if (bootstrap) {
+        bootstrap.trackId = activeTrack().id;
+        bootstrap.restoreTime = requestedTime;
+        bootstrap.playPromise = null;
+        bootstrap.blocked = false;
+        bootstrap.settled = false;
+      }
+      updateTrackUi();
+      setUiState(shouldPlay ? "loading" : "paused");
+      if (shouldPersist) persistState();
+      else persistSecretSession();
+      if (shouldPlay && playImmediately) requestPlayback();
+
+      const finishLoading = () => {
+        if (signal.aborted || token !== loadToken) return;
+        restorePosition(requestedTime);
+        switchingTrack = false;
+        if (shouldPlay) {
+          if (!playImmediately) requestPlayback();
+          else if (!audio.paused && !audio.ended) setUiState("playing");
+        } else {
+          setUiState("paused");
+          persistState();
+        }
+      };
+
+      if (audio.readyState >= 1) queueMicrotask(finishLoading);
+      else audio.addEventListener("loadedmetadata", finishLoading, { once: true, signal });
+    };
+
+    const stepTrack = (direction) => {
+      autoplayBlocked = false;
+      const currentTrack = activeTrack();
+      const currentIsConsumableSecret = isSecretTrack(currentTrack)
+        && currentTrack?.consumeAfterPlayback === true;
+      const returnToNormal = currentTrack?.returnToNormalAfterPlayback === true;
+      const requestedTrack = returnToNormal
+        ? baseTracks.find((track) => track.id === secretSession.normalTrackId) ?? baseTracks[0]
+        : tracks[(trackIndex + direction + tracks.length) % tracks.length];
+
+      if (currentIsConsumableSecret && requestedTrack?.id) {
+        const shouldPlay = returnToNormal || secretSession.playbackMode === "interrupt"
+          ? secretSession.normalEnabled !== false
+          : enabled;
+        const consumedId = currentTrack.id;
+        consumeSecretTrack(consumedId);
+        secretSession.playbackMode = "playlist";
+        enabled = shouldPlay;
+        const nextIndex = tracks.findIndex((track) => track.id === requestedTrack.id);
+        selectTrack(nextIndex >= 0 ? nextIndex : 0, {
+          time: returnToNormal ? Math.max(0, Number(secretSession.normalTime) || 0) : 0,
+          autoplay: shouldPlay,
+          secretMode: "playlist"
+        });
+        window.dispatchEvent(new CustomEvent("yuimi:kisara-secret-audio-consumed", {
+          detail: { trackId: consumedId, reason: "manual-skip" }
+        }));
+        return;
+      }
+
+      if (isSecretTrack() && secretSession.playbackMode === "interrupt") {
+        enabled = secretSession.normalEnabled !== false;
+      }
+      secretSession.playbackMode = "playlist";
+      const nextIndex = (trackIndex + direction + tracks.length) % tracks.length;
+      selectTrack(nextIndex, { time: 0, autoplay: enabled, secretMode: "playlist" });
+    };
+
+    const syncUnlockedSecretTracks = () => {
+      const activeId = activeTrack()?.id;
+      tracks.splice(
+        baseTracks.length,
+        tracks.length - baseTracks.length,
+        ...orderedUnlockedSecretTracks()
+      );
+      const preservedIndex = tracks.findIndex((track) => track.id === activeId);
+      if (preservedIndex >= 0) trackIndex = preservedIndex;
+    };
+
+    const consumeSecretTrack = (trackId) => {
+      if (!secretTrackIds.has(trackId) || !unlockedIds.has(trackId)) return false;
+      unlockedIds.delete(trackId);
+      secretSession.unlockedIds = [...unlockedIds];
+      secretSession.unlocked = unlockedIds.size > 0;
+      secretSession.active = false;
+      secretSession.activeTrackId = "";
+      secretSession.secretTime = 0;
+      secretSession.playbackMode = "playlist";
+      syncUnlockedSecretTracks();
+      return true;
+    };
+
+    const consumeSingleUseGrant = (trackId) => {
+      if (!singleUseSecretTrackIds.has(trackId)) return true;
+      if (consumedSessionSecretIds.has(trackId)) return false;
+      consumedSessionSecretIds.add(trackId);
+      try {
+        sessionStorage.setItem(secretConsumedSessionKey, JSON.stringify([...consumedSessionSecretIds]));
+      } catch {}
+      return true;
+    };
+
+    const unlockSecretTrack = (event) => {
+      const detail = event instanceof CustomEvent && event.detail && typeof event.detail === "object"
+        ? event.detail
+        : {};
+      const requestedId = typeof detail.trackId === "string" ? detail.trackId : legacySecretTrack?.id;
+      const secretTrack = secretTracks.find((track) => track.id === requestedId);
+      if (!secretTrack) return;
+      if (!consumeSingleUseGrant(secretTrack.id)) return;
+      const grantId = typeof detail.grantId === "string" ? detail.grantId.trim() : "";
+      if (grantId && acceptedSecretGrantIds.has(grantId)) return;
+      if (grantId) {
+        acceptedSecretGrantIds.add(grantId);
+        if (acceptedSecretGrantIds.size > 32) {
+          const oldestGrantId = acceptedSecretGrantIds.values().next().value;
+          if (oldestGrantId) acceptedSecretGrantIds.delete(oldestGrantId);
+        }
+      }
+      const shouldPlayNow = detail.autoplay === true;
+      const requestedPlaybackMode = detail.playbackMode === "playlist" ? "playlist" : "interrupt";
+      if (!unlockedIds.has(secretTrack.id)) {
+        unlockedIds.add(secretTrack.id);
+        secretSession.unlockedIds = [...unlockedIds];
+        secretSession.unlocked = true;
+        syncUnlockedSecretTracks();
+        persistSecretSession();
+      }
+      if (secretTrack.id === "kioku-kikan") {
+        window.__yuimiKisaraEasterLedger?.mark("memory-return");
+      }
+
+      if (!shouldPlayNow) {
+        updateTrackUi();
+        if (status) {
+          if (unlockNoticeTimer) window.clearTimeout(unlockNoticeTimer);
+          status.textContent = secretTrack.variant === "memory"
+            ? "SECRET MEMORY · ARCHIVED"
+            : secretTrack.variant === "scramble"
+              ? "EXTRA SIGNAL · CAPTURED"
+              : secretTrack.variant === "lovebrain"
+                ? "LOVE BRAIN · READY"
+                : "SECRET TRACK · UNLOCKED";
+          unlockNoticeTimer = window.setTimeout(() => {
+            unlockNoticeTimer = 0;
+            setUiState(currentUiState);
+          }, 2200);
+        }
+        return;
+      }
+
+      if (!isSecretTrack()) {
+        persistState();
+        secretSession.normalTrackId = activeTrack().id;
+        secretSession.normalTime = Number.isFinite(audio.currentTime) ? Math.max(0, audio.currentTime) : restoreTime;
+        secretSession.normalEnabled = enabled;
+      }
+      enabled = true;
+      autoplayBlocked = false;
+      const secretIndex = tracks.findIndex((track) => track.id === secretTrack.id);
+      if (secretIndex >= 0) {
+        selectTrack(secretIndex, {
+          time: 0,
+          autoplay: true,
+          persist: false,
+          immediate: true,
+          secretMode: requestedPlaybackMode
+        });
+      }
+    };
+
+    window.addEventListener(audioConfig.secretEventName, unlockSecretTrack, { signal });
+    window.addEventListener("yuimi:kisara-audio-suspension", handleAudioSuspension, { signal });
+
+    control.addEventListener("click", () => {
+      if (isAudioSuspended()) return;
+      if (audio.paused) {
+        enabled = true;
+        if (isSecretTrack()) {
+          secretSession.secretEnabled = true;
+          secretSession.normalEnabled = true;
+        }
+        else persistedResumeIntent = true;
+        autoplayBlocked = false;
+        persistState();
+        requestPlayback();
+        return;
+      }
+
+      enabled = false;
+      if (isSecretTrack()) {
+        secretSession.secretEnabled = false;
+        secretSession.normalEnabled = false;
+      }
+      else persistedResumeIntent = false;
+      autoplayBlocked = false;
+      audio.pause();
+      setUiState("paused");
+      persistState();
+    }, { signal });
+
+    previous?.addEventListener("click", () => {
+      if (!isAudioSuspended()) stepTrack(-1);
+    }, { signal });
+    next?.addEventListener("click", () => {
+      if (!isAudioSuspended()) stepTrack(1);
+    }, { signal });
+
+    const unlockPlayback = (event) => {
+      if (isAudioSuspended() || !enabled || !audio.paused) return;
+      const target = event.target instanceof Element ? event.target : null;
+      if (target?.closest("[data-kisara-audio-control]")) return;
+      if (!autoplayBlocked && currentUiState !== "loading") return;
+      playbackToken += 1;
+      playbackPromise = null;
+      autoplayBlocked = false;
+      if (bootstrap) {
+        bootstrap.playPromise = null;
+        bootstrap.blocked = false;
+        bootstrap.settled = true;
+      }
+      requestPlayback();
+    };
+
+    window.addEventListener("pointerdown", unlockPlayback, { passive: true, signal });
+    window.addEventListener("mousedown", unlockPlayback, { passive: true, signal });
+    window.addEventListener("touchend", unlockPlayback, { passive: true, signal });
+    window.addEventListener("click", unlockPlayback, { passive: true, signal });
+    window.addEventListener("keydown", unlockPlayback, { signal });
+    document.addEventListener("click", (event) => {
+      const target = event.target instanceof Element ? event.target : null;
+      const link = target?.closest("a[href]");
+      if (!(link instanceof HTMLAnchorElement) || link.target === "_blank" || link.hasAttribute("download")) return;
+      const destination = new URL(link.href, document.baseURI);
+      if (destination.origin !== window.location.origin) return;
+      persistState();
+    }, { capture: true, signal });
+    window.addEventListener("pageshow", () => {
+      if (!isAudioSuspended() && enabled && audio.paused && !autoplayBlocked) requestPlayback();
+    }, { signal });
+    window.addEventListener("pagehide", persistState, { signal });
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden") persistState();
+      else if (!isAudioSuspended() && enabled && audio.paused && !autoplayBlocked) requestPlayback();
+    }, { signal });
+
+    audio.addEventListener("playing", () => {
+      if (isAudioSuspended()) {
+        audio.pause();
+        setUiState("memory");
+        return;
+      }
+      autoplayBlocked = false;
+      setUiState("playing");
+    }, { signal });
+    audio.addEventListener("pause", () => {
+      if (!switchingTrack) setUiState(isAudioSuspended() ? "memory" : enabled ? "loading" : "paused");
+    }, { signal });
+    audio.addEventListener("waiting", () => {
+      if (isAudioSuspended()) setUiState("memory");
+      else if (enabled) setUiState("loading");
+    }, { signal });
+    audio.addEventListener("error", () => setUiState("error"), { signal });
+    audio.addEventListener("ended", () => {
+      restoreTime = 0;
+      const endedTrack = activeTrack();
+      if (
+        isSecretTrack(endedTrack)
+        && endedTrack?.consumeAfterPlayback === true
+      ) {
+        const wasInterrupt = secretSession.playbackMode === "interrupt";
+        const returnToNormal = endedTrack?.returnToNormalAfterPlayback === true || wasInterrupt;
+        const consumedId = endedTrack.id;
+        const nextTrackId = returnToNormal
+          ? secretSession.normalTrackId
+          : tracks[(trackIndex + 1) % tracks.length]?.id ?? baseTracks[0]?.id;
+        const nextTrackTime = returnToNormal
+          ? Math.max(0, Number(secretSession.normalTime) || 0)
+          : 0;
+        const shouldResume = returnToNormal ? secretSession.normalEnabled !== false : true;
+        consumeSecretTrack(consumedId);
+        const nextIndex = tracks.findIndex((track) => track.id === nextTrackId);
+        enabled = shouldResume;
+        selectTrack(nextIndex >= 0 ? nextIndex : 0, {
+          time: nextTrackTime,
+          autoplay: shouldResume,
+          persist: !wasInterrupt || endedTrack?.returnToNormalAfterPlayback === true,
+          secretMode: "playlist"
+        });
+        window.dispatchEvent(new CustomEvent("yuimi:kisara-secret-audio-consumed", {
+          detail: { trackId: consumedId, reason: "ended" }
+        }));
+        return;
+      }
+      if (isSecretTrack() && secretSession.playbackMode === "interrupt") {
+        const normalIndex = baseTracks.findIndex((track) => track.id === secretSession.normalTrackId);
+        enabled = secretSession.normalEnabled !== false;
+        selectTrack(normalIndex >= 0 ? normalIndex : 0, {
+          time: Math.max(0, Number(secretSession.normalTime) || 0),
+          autoplay: enabled,
+          persist: false
+        });
+        return;
+      }
+      secretSession.playbackMode = "playlist";
+      selectTrack((trackIndex + 1) % tracks.length, {
+        time: 0,
+        autoplay: true,
+        secretMode: "playlist"
+      });
+    }, { signal });
+    audio.addEventListener("timeupdate", () => {
+      restoreTime = audio.currentTime;
+      if (isSecretTrack()) {
+        if (Math.abs(audio.currentTime - lastSecretStoredTime) >= persistInterval) persistSecretSession();
+      } else if (Math.abs(audio.currentTime - lastStoredTime) >= persistInterval) {
+        persistState();
+      }
+    }, { signal });
+
+    updateTrackUi();
+    if (isAudioSuspended()) {
+      audio.pause();
+      setUiState("memory");
+      return;
+    }
+    if (isSecretTrack() && audio.currentSrc.includes(activeTrack().src)) {
+      setUiState(!audio.paused && !audio.ended ? "playing" : enabled ? "loading" : "paused");
+      if (enabled && audio.paused) requestPlayback();
+      return;
+    }
+    if (canAdoptBootstrap) {
+      if (!enabled) {
+        setUiState("paused");
+      } else if (!bootstrap.settled && adoptBootstrapPlayback()) {
+        // The head bootstrap already owns the first play request.
+      } else if (!audio.paused && !audio.ended) {
+        setUiState("playing");
+      } else if (audio.error) {
+        setUiState("error");
+      } else if (bootstrap.blocked) {
+        autoplayBlocked = true;
+        setUiState("blocked");
+      } else {
+        requestPlayback();
+      }
+    } else {
+      selectTrack(trackIndex, { time: restoreTime, autoplay: enabled, persist: false });
+    }
+  })();
+})();</script><main id="kisara-main" class="kisara-main"><section class="kisara-friends" data-kisara-friends aria-labelledby="kisara-friends-title"><div class="kisara-friends-backdrop" aria-hidden="true"><div class="kisara-friends-backdrop-image"></div><span class="kisara-friends-colorwash"></span><span class="kisara-friends-orbit orbit-one"></span><span class="kisara-friends-orbit orbit-two"></span><span class="kisara-friends-orbit orbit-three"></span><i class="kisara-friends-thread thread-one"></i><i class="kisara-friends-thread thread-two"></i><i class="kisara-friends-thread thread-three"></i></div><header class="kisara-friends-heading"><p class="kisara-friends-kicker"><span>ED / 06</span><i></i><small>FRIEND ROUTE</small></p><h1 id="kisara-friends-title">keep the route<br><em>open.</em></h1><p class="kisara-friends-lead">有些链接不是目录里的地址，而是某一次认真看完之后，仍然愿意互相留下的坐标。</p><p class="kisara-friends-note">这里预留给友联。等名字和网址被写入以后，空位会成为新的彩线交点。</p></header><div class="kisara-friends-stage" data-friends-stage><div class="kisara-friends-stage-head"><span>YUIMI LAB / FRIENDS</span><strong>LINKS THAT STAY</strong></div><div class="kisara-friends-stage-core" aria-hidden="true"><span class="kisara-friends-core-heart"><svg width="1em" height="1em" viewBox="0 0 24 24" data-icon="tabler:heart"><symbol id="ai:tabler:heart"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.5 12.572L12 20l-7.5-7.428A5 5 0 1 1 12 6.006a5 5 0 1 1 7.5 6.572"/></symbol><use href="#ai:tabler:heart"></use></svg></span><i></i><i></i><i></i></div><ol class="kisara-friends-list" aria-label="友联栏位"><li class="kisara-friends-slot"><span class="kisara-friends-slot-code">01</span><span class="kisara-friends-slot-copy"><strong>OPEN ROUTE</strong><small>留给下一条互相发现的链接</small></span><span class="kisara-friends-slot-line" aria-hidden="true"></span><span class="kisara-friends-slot-mark" aria-hidden="true">↗</span></li><li class="kisara-friends-slot"><span class="kisara-friends-slot-code">02</span><span class="kisara-friends-slot-copy"><strong>OPEN ROUTE</strong><small>站点名称 / 一句介绍</small></span><span class="kisara-friends-slot-line" aria-hidden="true"></span><span class="kisara-friends-slot-mark" aria-hidden="true">↗</span></li><li class="kisara-friends-slot"><span class="kisara-friends-slot-code">03</span><span class="kisara-friends-slot-copy"><strong>OPEN ROUTE</strong><small>可以放博客、作品集或小站</small></span><span class="kisara-friends-slot-line" aria-hidden="true"></span><span class="kisara-friends-slot-mark" aria-hidden="true">↗</span></li><li class="kisara-friends-slot"><span class="kisara-friends-slot-code">04</span><span class="kisara-friends-slot-copy"><strong>OPEN ROUTE</strong><small>等待下一次连接被写下</small></span><span class="kisara-friends-slot-line" aria-hidden="true"></span><span class="kisara-friends-slot-mark" aria-hidden="true">↗</span></li></ol><p class="kisara-friends-stage-foot"><span>NO DEADLINE</span><i></i><small>keep something beautiful in orbit</small></p></div><aside class="kisara-friends-side-note"><span class="kisara-friends-side-mark" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" data-icon="tabler:link"><symbol id="ai:tabler:link"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 15l6-6m-4-3l.463-.536a5 5 0 0 1 7.071 7.072L18 13m-5 5l-.397.534a5.07 5.07 0 0 1-7.127 0a4.97 4.97 0 0 1 0-7.071L6 11"/></symbol><use href="#ai:tabler:link"></use></svg></span><div><small>LINK SLOTS / 04</small><strong>等待被写下的名字</strong></div></aside><a class="kisara-friends-back-link" href="/zai-tu-zhong-gallery/about/"><svg width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" data-icon="tabler:arrow-left"><symbol id="ai:tabler:arrow-left"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12l6 6m-6-6l6-6"/></symbol><use href="#ai:tabler:arrow-left"></use></svg><span>BACK TO ME / PROFILE</span></a></section><script data-astro-rerun>
+    (() => {
+      window.__yuimiKisaraFriendsCleanup?.();
+      const root = document.querySelector("[data-kisara-friends]");
+      const stage = root?.querySelector("[data-friends-stage]");
+      if (!(root instanceof HTMLElement) || !(stage instanceof HTMLElement)) return;
+
+      const lifecycle = new AbortController();
+      const { signal } = lifecycle;
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const applyPointer = (clientX, clientY) => {
+        if (reducedMotion) return;
+        const bounds = root.getBoundingClientRect();
+        if (!bounds.width || !bounds.height) return;
+        const x = ((clientX - bounds.left) / bounds.width - 0.5) * 2;
+        const y = ((clientY - bounds.top) / bounds.height - 0.5) * 2;
+        root.style.setProperty("--friends-pointer-x", `${(x * 18).toFixed(2)}px`);
+        root.style.setProperty("--friends-pointer-y", `${(y * 14).toFixed(2)}px`);
+        stage.style.setProperty("--friends-stage-tilt", `${(x * 1.5).toFixed(2)}deg`);
+      };
+      const resetPointer = () => {
+        root.style.setProperty("--friends-pointer-x", "0px");
+        root.style.setProperty("--friends-pointer-y", "0px");
+        stage.style.setProperty("--friends-stage-tilt", "0deg");
+      };
+
+      root.addEventListener("pointermove", (event) => {
+        if (event.pointerType === "touch") return;
+        applyPointer(event.clientX, event.clientY);
+      }, { signal });
+      root.addEventListener("pointerleave", resetPointer, { signal });
+
+      const cleanup = () => {
+        lifecycle.abort();
+        if (window.__yuimiKisaraFriendsCleanup === cleanup) window.__yuimiKisaraFriendsCleanup = null;
+      };
+      window.__yuimiKisaraFriendsCleanup = cleanup;
+      document.addEventListener("astro:before-swap", cleanup, { once: true, signal });
+    })();
+  </script></main><footer class="kisara-footer"><section class="kisara-chibi-stage" data-kisara-chibi-stage aria-label="Q 版角色互动舞台" data-astro-cid-jszvghec><header class="kisara-chibi-heading" data-astro-cid-jszvghec><span data-astro-cid-jszvghec>AFTER HOURS / BAYRON CITY</span><h2 data-astro-cid-jszvghec>散场之后<span data-astro-cid-jszvghec>.</span></h2><p data-astro-cid-jszvghec>木更 / 绫乃 / 修 / 莎朗</p></header><div class="kisara-chibi-baseline" aria-hidden="true" data-astro-cid-jszvghec></div><div class="kisara-apple-cutscene" data-chibi-apple-cutscene aria-hidden="true" data-astro-cid-jszvghec><span class="kisara-apple-wash" data-astro-cid-jszvghec></span><span class="kisara-apple-speedlines" data-astro-cid-jszvghec><i data-astro-cid-jszvghec></i><i data-astro-cid-jszvghec></i><i data-astro-cid-jszvghec></i></span><span class="kisara-apple-media" data-chibi-apple-media data-astro-cid-jszvghec><video data-chibi-apple-video data-src="/zai-tu-zhong-gallery/themes/kisara/assets/effects/apple-throw.webm" width="740" height="540" muted playsinline preload="none" data-astro-cid-jszvghec></video><img data-chibi-apple-fallback data-src="/zai-tu-zhong-gallery/themes/kisara/assets/effects/apple-throw.webp" width="640" height="468" alt="" draggable="false" data-astro-cid-jszvghec></span><span class="kisara-apple-impact" data-astro-cid-jszvghec><i data-astro-cid-jszvghec></i></span></div><button class="kisara-chibi-reset" type="button" data-chibi-reset aria-label="复位 Q 版角色" title="复位角色" data-astro-cid-jszvghec><svg width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-jszvghec="true" data-icon="tabler:refresh"><symbol id="ai:tabler:refresh"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 11A8.1 8.1 0 0 0 4.5 9M4 5v4h4m-4 4a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"/></symbol><use href="#ai:tabler:refresh"></use></svg></button><button class="kisara-chibi" type="button" data-chibi="kisara" aria-label="拖动木更" title="拖动木更靠近其他角色" style="--chibi-order: 0" data-astro-cid-jszvghec><span class="kisara-chibi-bubble" data-chibi-bubble aria-hidden="true" data-astro-cid-jszvghec></span><span class="kisara-chibi-arrival" data-astro-cid-jszvghec><span class="kisara-chibi-figure" data-astro-cid-jszvghec><img src="/zai-tu-zhong-gallery/themes/kisara/assets/chibi/kisara.webp" width="360" height="458" alt="" draggable="false" loading="lazy" decoding="async" data-astro-cid-jszvghec></span></span><span class="kisara-chibi-shadow" aria-hidden="true" data-astro-cid-jszvghec></span><span class="kisara-chibi-name" aria-hidden="true" data-astro-cid-jszvghec>木更</span></button><button class="kisara-chibi" type="button" data-chibi="ayano" aria-label="拖动绫乃" title="拖动绫乃靠近其他角色" style="--chibi-order: 1" data-astro-cid-jszvghec><span class="kisara-chibi-bubble" data-chibi-bubble aria-hidden="true" data-astro-cid-jszvghec></span><span class="kisara-chibi-arrival" data-astro-cid-jszvghec><span class="kisara-chibi-figure" data-astro-cid-jszvghec><img src="/zai-tu-zhong-gallery/themes/kisara/assets/chibi/ayano.webp" width="298" height="472" alt="" draggable="false" loading="lazy" decoding="async" data-astro-cid-jszvghec></span></span><span class="kisara-chibi-shadow" aria-hidden="true" data-astro-cid-jszvghec></span><span class="kisara-chibi-name" aria-hidden="true" data-astro-cid-jszvghec>绫乃</span></button><button class="kisara-chibi" type="button" data-chibi="shu" aria-label="拖动修" title="拖动修靠近其他角色" style="--chibi-order: 2" data-astro-cid-jszvghec><span class="kisara-chibi-bubble" data-chibi-bubble aria-hidden="true" data-astro-cid-jszvghec></span><span class="kisara-chibi-arrival" data-astro-cid-jszvghec><span class="kisara-chibi-figure" data-astro-cid-jszvghec><img src="/zai-tu-zhong-gallery/themes/kisara/assets/chibi/shu.webp" width="354" height="532" alt="" draggable="false" loading="lazy" decoding="async" data-astro-cid-jszvghec></span></span><span class="kisara-chibi-shadow" aria-hidden="true" data-astro-cid-jszvghec></span><span class="kisara-chibi-name" aria-hidden="true" data-astro-cid-jszvghec>修</span></button><button class="kisara-chibi" type="button" data-chibi="sharon" aria-label="拖动莎朗" title="拖动莎朗靠近其他角色" style="--chibi-order: 3" data-astro-cid-jszvghec><span class="kisara-chibi-bubble" data-chibi-bubble aria-hidden="true" data-astro-cid-jszvghec></span><span class="kisara-chibi-arrival" data-astro-cid-jszvghec><span class="kisara-chibi-figure" data-astro-cid-jszvghec><img src="/zai-tu-zhong-gallery/themes/kisara/assets/chibi/sharon.webp" width="392" height="482" alt="" draggable="false" loading="lazy" decoding="async" data-astro-cid-jszvghec></span></span><span class="kisara-chibi-shadow" aria-hidden="true" data-astro-cid-jszvghec></span><span class="kisara-chibi-name" aria-hidden="true" data-astro-cid-jszvghec>莎朗</span></button><span class="sr-only" data-chibi-live aria-live="polite" data-astro-cid-jszvghec></span></section><script type="module" src="/zai-tu-zhong-gallery/_astro/KisaraChibiStage.astro_astro_type_script_index_0_lang.B8XqLYnd.js"></script><div class="kisara-footer-meta"><span class="kisara-footer-signal">YUIMI LAB / KISARA</span><div><a href="https://github.com/pigcy" target="_blank" rel="noreferrer"><svg width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" data-icon="tabler:brand-github"><symbol id="ai:tabler:brand-github"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2c2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2a4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6c-.6.6-.6 1.2-.5 2V21"/></symbol><use href="#ai:tabler:brand-github"></use></svg>GITHUB</a><a href="https://space.bilibili.com/399977149/" target="_blank" rel="noreferrer"><svg width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" data-icon="tabler:brand-bilibili"><symbol id="ai:tabler:brand-bilibili"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4zm5-7l2 3m6-3l-2 3m-5 7v-2m6 0v2"/></symbol><use href="#ai:tabler:brand-bilibili"></use></svg>BILIBILI</a></div><span>© 2026 喝益胃 / YUIMI LAB</span></div></footer><div class="kisara-scrollbar is-idle" data-kisara-scrollbar role="progressbar" aria-label="页面滚动进度" aria-controls="kisara-main" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="kisara-scrollbar-progress" aria-hidden="true"></span><span class="kisara-scrollbar-thumb" data-kisara-scrollbar-thumb aria-hidden="true"><i></i></span></div><nav class="kisara-context-menu" data-kisara-context-menu hidden tabindex="-1" aria-label="Kisara 主题快捷菜单"><header class="kisara-context-head"><span class="kisara-context-emblem" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" data-icon="tabler:heart"><use href="#ai:tabler:heart"></use></svg></span><span class="kisara-context-identity"><strong>KISARA</strong><small>YUIMI LAB</small></span><button class="kisara-context-close" type="button" data-kisara-action="close" aria-label="关闭快捷菜单" title="关闭"><svg width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" data-icon="tabler:x"><use href="#ai:tabler:x"></use></svg></button></header><div class="kisara-context-command-strip" aria-label="浏览器操作"><button type="button" data-kisara-action="back" aria-label="后退" title="后退"><svg width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" data-icon="tabler:arrow-left"><use href="#ai:tabler:arrow-left"></use></svg></button><button type="button" data-kisara-action="forward" aria-label="前进" title="前进"><svg width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" data-icon="tabler:arrow-right"><symbol id="ai:tabler:arrow-right"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-6 6l6-6m-6-6l6 6"/></symbol><use href="#ai:tabler:arrow-right"></use></svg></button><button type="button" data-kisara-action="refresh" aria-label="刷新" title="刷新"><svg width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" data-icon="tabler:refresh"><use href="#ai:tabler:refresh"></use></svg></button><button type="button" data-kisara-action="top" aria-label="回到顶部" title="回到顶部"><svg width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" data-icon="tabler:arrow-up"><symbol id="ai:tabler:arrow-up"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v14m6-8l-6-6m-6 6l6-6"/></symbol><use href="#ai:tabler:arrow-up"></use></svg></button></div><div class="kisara-context-pages" aria-label="站内页面"><a href="/zai-tu-zhong-gallery/" title="HOME" data-astro-prefetch="hover"><svg width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" data-icon="tabler:home-heart"><use href="#ai:tabler:home-heart"></use></svg><span>HOME</span></a><a href="/zai-tu-zhong-gallery/blog/" title="BLOG" data-astro-prefetch="hover"><svg width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" data-icon="tabler:book-2"><use href="#ai:tabler:book-2"></use></svg><span>BLOG</span></a><a href="/zai-tu-zhong-gallery/games/" title="GAME" data-astro-prefetch="hover"><svg width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" data-icon="tabler:device-gamepad-2"><use href="#ai:tabler:device-gamepad-2"></use></svg><span>GAME</span></a><a href="/zai-tu-zhong-gallery/projects/" title="WORKS" data-astro-prefetch="hover"><svg width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" data-icon="tabler:code"><use href="#ai:tabler:code"></use></svg><span>WORKS</span></a><a href="/zai-tu-zhong-gallery/about/" title="ME" data-astro-prefetch="hover"><svg width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" data-icon="tabler:user-heart"><use href="#ai:tabler:user-heart"></use></svg><span>ME</span></a></div><div class="kisara-context-page-actions" aria-label="页面操作"><button type="button" data-kisara-action="copy"><svg width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" data-icon="tabler:link"><use href="#ai:tabler:link"></use></svg><span>复制页面链接</span></button><button type="button" data-kisara-action="copy-title"><svg width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" data-icon="tabler:file-text"><symbol id="ai:tabler:file-text"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2M9 9h1m-1 4h6m-6 4h6"/></g></symbol><use href="#ai:tabler:file-text"></use></svg><span>复制页面标题</span></button></div><div class="kisara-context-theme-switch"><span>外观</span><div aria-label="切换主题"><button type="button" data-theme-select="fuyukawa-kagari" aria-pressed="false" aria-label="切换到 Fuyukawa Kagari 主题" title="Fuyukawa Kagari"><i aria-hidden="true"></i><span>KAGARI</span></button><button type="button" data-theme-select="blank" aria-pressed="false" aria-label="切换到 Blank 主题" title="Blank"><i aria-hidden="true"></i><span>BLANK</span></button><button type="button" data-theme-select="kisara" aria-pressed="true" aria-label="切换到 Kisara 主题" title="Kisara"><i aria-hidden="true"></i><span>KISARA</span></button></div></div><span class="kisara-context-live" data-kisara-context-status role="status" aria-live="polite"><span></span></span></nav><script data-astro-rerun>
+  (() => {
+    window.__yuimiThemeLongPressCleanup?.();
+
+    const lifecycle = new AbortController();
+    const signal = lifecycle.signal;
+    const longPressDelay = 620;
+    const movementTolerance = 10;
+    let pressTimer = 0;
+    let startX = 0;
+    let startY = 0;
+    let startScrollX = 0;
+    let startScrollY = 0;
+    let activePointerId = null;
+    let suppressContextMenuUntil = 0;
+    let suppressClickUntil = 0;
+    let suppressNextClick = false;
+
+    const isTouchPointer = (event) => event.pointerType === "touch";
+    const isEditableTarget = (target) => target instanceof Element
+      && Boolean(target.closest("button, input, textarea, select, option, [contenteditable='true'], [data-no-long-press]"));
+    const isArticleTarget = (target) => document.body?.dataset.yuimiArticlePage === "true"
+      && target instanceof Element
+      && Boolean(target.closest("article"));
+    const isIgnoredTarget = (target) => isEditableTarget(target) || isArticleTarget(target);
+    const isSelectionLocked = () => document.body?.dataset.yuimiSelectionLock === "true";
+
+    const clearPress = () => {
+      if (pressTimer) window.clearTimeout(pressTimer);
+      pressTimer = 0;
+      activePointerId = null;
+    };
+
+    const openThemeMenu = () => {
+      if (activePointerId === null) return;
+      suppressContextMenuUntil = Date.now() + 900;
+      suppressClickUntil = performance.now() + 260;
+      suppressNextClick = true;
+      window.dispatchEvent(new CustomEvent("yuimi:context-menu-request", {
+        detail: {
+          clientX: Math.round(startX),
+          clientY: Math.round(startY),
+          source: "long-press"
+        }
+      }));
+    };
+
+    const beginPress = (pointerId, clientX, clientY, target) => {
+      if (isIgnoredTarget(target)) return;
+      clearPress();
+      activePointerId = pointerId;
+      startX = clientX;
+      startY = clientY;
+      startScrollX = window.scrollX;
+      startScrollY = window.scrollY;
+      pressTimer = window.setTimeout(() => {
+        pressTimer = 0;
+        openThemeMenu();
+      }, longPressDelay);
+    };
+
+    const movePress = (pointerId, clientX, clientY) => {
+      if (pointerId !== activePointerId) return;
+      if (Math.hypot(clientX - startX, clientY - startY) > movementTolerance) clearPress();
+    };
+
+    const endPress = (pointerId) => {
+      if (pointerId === activePointerId) clearPress();
+    };
+
+    const handlePointerDown = (event) => {
+      if (!isTouchPointer(event)) return;
+      beginPress(event.pointerId, event.clientX, event.clientY, event.target);
+    };
+
+    const handlePointerMove = (event) => {
+      movePress(event.pointerId, event.clientX, event.clientY);
+    };
+
+    const handlePointerEnd = (event) => {
+      endPress(event.pointerId);
+    };
+
+    const handleTouchStart = (event) => {
+      if (event.touches.length !== 1) return;
+      const touch = event.touches[0];
+      beginPress(touch.identifier, touch.clientX, touch.clientY, event.target);
+    };
+
+    const handleTouchMove = (event) => {
+      const touch = Array.from(event.touches).find((item) => item.identifier === activePointerId);
+      if (touch) movePress(touch.identifier, touch.clientX, touch.clientY);
+    };
+
+    const handleTouchEnd = (event) => {
+      const touch = Array.from(event.changedTouches).find((item) => item.identifier === activePointerId);
+      if (touch) endPress(touch.identifier);
+    };
+
+    const suppressNativeContextMenu = (event) => {
+      if (Date.now() >= suppressContextMenuUntil) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    };
+
+    const suppressSyntheticClick = (event) => {
+      if (!suppressNextClick || performance.now() >= suppressClickUntil) {
+        suppressNextClick = false;
+        return;
+      }
+      suppressNextClick = false;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    };
+
+    const handleScroll = () => {
+      if (activePointerId === null) return;
+      if (Math.hypot(window.scrollX - startScrollX, window.scrollY - startScrollY) > movementTolerance) clearPress();
+    };
+
+    const preventLockedSelection = (event) => {
+      if (!isSelectionLocked() || isEditableTarget(event.target)) return;
+      event.preventDefault();
+    };
+
+    const preventLockedDrag = (event) => {
+      const target = event.target instanceof Element ? event.target : null;
+      if (isSelectionLocked() && target?.closest("img, picture, canvas, video, svg")) event.preventDefault();
+    };
+
+    if ("PointerEvent" in window) {
+      window.addEventListener("pointerdown", handlePointerDown, { capture: true, passive: true, signal });
+      window.addEventListener("pointermove", handlePointerMove, { capture: true, passive: true, signal });
+      window.addEventListener("pointerup", handlePointerEnd, { capture: true, passive: true, signal });
+      window.addEventListener("pointercancel", handlePointerEnd, { capture: true, passive: true, signal });
+    } else {
+      window.addEventListener("touchstart", handleTouchStart, { capture: true, passive: true, signal });
+      window.addEventListener("touchmove", handleTouchMove, { capture: true, passive: true, signal });
+      window.addEventListener("touchend", handleTouchEnd, { capture: true, passive: true, signal });
+      window.addEventListener("touchcancel", clearPress, { capture: true, passive: true, signal });
+    }
+    window.addEventListener("contextmenu", suppressNativeContextMenu, { capture: true, signal });
+    window.addEventListener("click", suppressSyntheticClick, { capture: true, signal });
+    window.addEventListener("scroll", handleScroll, { passive: true, signal });
+    document.addEventListener("selectstart", preventLockedSelection, { capture: true, signal });
+    document.addEventListener("dragstart", preventLockedDrag, { capture: true, signal });
+    document.addEventListener("visibilitychange", clearPress, { signal });
+
+    if (isSelectionLocked()) {
+      document.querySelectorAll("img, video").forEach((asset) => asset.setAttribute("draggable", "false"));
+    }
+
+    const cleanup = () => {
+      if (pressTimer) window.clearTimeout(pressTimer);
+      pressTimer = 0;
+      lifecycle.abort();
+      if (window.__yuimiThemeLongPressCleanup === cleanup) {
+        window.__yuimiThemeLongPressCleanup = null;
+      }
+    };
+    window.__yuimiThemeLongPressCleanup = cleanup;
+  })();
+</script><script type="module" src="/zai-tu-zhong-gallery/_astro/KisaraLayout.astro_astro_type_script_index_1_lang.CP-Dpc1Q.js"></script></body></html>
