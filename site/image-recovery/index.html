@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="same-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>图片恢复看板 · Along the Way</title>
+  <link rel="stylesheet" href="board.css?v=20270101-1">
+  <script defer src="board.js?v=20270101-1"></script>
+</head>
+<body>
+  <header>
+    <a href="/yang-junhao-adventure/#works">← 作品档案</a>
+    <span>PIGCY / 研究手记</span>
+    <a href="/zai-tu-zhong-gallery/themes/fuyukawa-kagari/blog/novelai-png-resampling/">阅读研究博客 ↗</a>
+  </header>
+  <main>
+    <div class="intro">
+      <div>
+        <small>图像研究　/　PNG 生成记录</small>
+        <h1>图片恢复看板</h1>
+        <p>一张图能告诉我这次保存了什么，能不能再往前追一步？</p>
+        <a class="jump latest" href="#final-study">01.01 结项　25,104 份文件与旧记录复验 ↓</a>
+        <a class="jump" href="#png-study">12.31 专题　453 件 PNG 里读到了什么？ <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="sample" aria-hidden="true"><b>1</b><b>1</b><b>0</b><b>1</b></div>
+    </div>
+
+    <details class="summary">
+      <summary>查看匿名统计与案例 · 12 月 28 日快照</summary>
+    <div role="group" aria-label="按存档筛选">
+      <button aria-pressed="true">全部去重</button>
+      <button aria-pressed="false">主图库</button>
+      <button aria-pressed="false">另一处存档</button>
+    </div>
+    <section aria-live="polite" aria-atomic="true" aria-label="缩放读取统计">
+      <div class="numbers">
+        <div><h2>读回记录的文件</h2><strong id="total">659</strong> 份</div>
+        <div><h2>仅重新取样</h2><strong id="direct">609</strong> 份</div>
+        <div><h2>取样后还需纠错</h2><strong id="corrected">50</strong> 份</div>
+      </div>
+      <div class="bar" aria-hidden="true"></div>
+      <p id="note">两处共 24,651 份不同文件。主图库的 626 份与另一处的 34 份有一份重合，合并时只计一次。</p>
+    </section>
+    <div class="caption"><h2>匿名案例</h2><small>展开查看核验依据</small></div>
+    <details data-source="1" open>
+      <summary><span>仅取样</span>放大两倍，四个像素读一位</summary>
+      <p>这张 1536 × 2688 的 PNG 没有文字块。按 2 × 2 分格，四个透明度最低位中至少三个为 1 才记作 1。逐列读完 768 × 1344 个格子，取出 2,543 字节的压缩记录。包尾校验值和解压长度都吻合，复读一致。</p>
+    </details>
+    <details data-source="2">
+      <summary><span>需纠错</span>正方形图片，中心取样没能通过校验</summary>
+      <p>一份 1280 × 1280 的存档按 5∶4 取样。早期研究在特定缩放和填充条件下留下三种候选包尾，只有一种能和正文一起通过校验。它计入历史纠错记录，不能据此保证只凭一张新图也能读回。</p>
+    </details>
+    <details data-source="2">
+      <summary><span>未计入</span>同一画面的缩略图能沿用结论吗？</summary>
+      <p>缩略图没有独立读出那份记录。即使画面相同，也不能把大图的结果填到缩略图里。这个例子不在上方的恢复数中。</p>
+    </details>
+    <footer>匿名统计按文件内容去重，包含历史条件下的恢复结果，不能用来推算单图恢复成功率。</footer>
+    </details>
+    <article id="final-study" tabindex="-1" aria-labelledby="final-title">
+      <small>结项手记　/　2027.01.01　·　v1</small>
+      <h2 id="final-title">读到的记录，属于哪一次生成？</h2>
+      <p>我把同一文件的不同副本合并，再分开核对文字块和像素里藏着的记录。能读出这一次的参数，离确认最初的配方还有一步。</p>
+      <div class="findings">
+        <div class="outcome">
+          <div class="readout"><strong>25,104</strong> 份</div>
+          <h3>两处登记的独立文件</h3>
+          <p>主库 4,626 份，独立存档 20,508 份，扣掉两边都有的 30 份。其中涉及缩放的文件跨库去重后有 692 份。</p>
+        </div>
+        <div class="unresolved">
+          <h3>不借助历史纠错，读到了多少？</h3>
+          <dl>
+            <div><dt>主库</dt><dd>2,191</dd></div>
+            <div><dt>独立存档</dt><dd>1,291</dd></div>
+          </dl>
+          <p>这里包括工作流和零散参数。另有主库 55 份、独立存档 11 份依赖特定纠错条件，两库不直接相加。</p>
+        </div>
+      </div>
+      <h3>单独复验的 277 份文件</h3>
+      <p>其中 244 份留下了当次生成记录。去掉重复的记录包，还剩 243 个。没有一份能据此新找回首轮提示词或画师串。</p>
+      <div class="slices" aria-hidden="true"><i></i><i></i><i></i></div>
+      <dl class="methods">
+        <div><dt>明文和隐藏层都能读到</dt><dd>187</dd></div>
+        <div><dt>只有隐藏层能读到</dt><dd>57</dd></div>
+        <div><dt>没有读到完整记录</dt><dd>33</dd></div>
+      </dl>
+      <details class="explain">
+        <summary>对照案例　怎样确认找回了上一步？</summary>
+        <p>我另拿自己的 4 张作品做对照，去掉普通文字后，从像素里找回了 3 份不同的旧包。把它们和加工前保存的输入逐字节比对，全部吻合。其中两份记录的输入已经是图生图，所以还不能把它们当作最早的配方。</p>
+      </details>
+      <details class="explain">
+        <summary>动手检查　从哪里开始读一张 PNG？</summary>
+        <p>先保留原件，用副本查文字块。再检查透明度最后一位，遇到放大图，按可能的倍率分格取样。读出标记后核长度、解压、验包尾，换一种读法复核。要确认它来自上一步，还得拿加工前的文件比对。</p>
+        <p><a href="/zai-tu-zhong-gallery/themes/fuyukawa-kagari/blog/novelai-png-resampling/">跟着四格示意图读一遍 ↗</a></p>
+      </details>
+      <p class="scope-note">复验、对照和下方的 453 件专题分别回答不同问题。专题中直接读出 164 件，另有 12 件历史候选。各批结果有重合，请勿累加。</p>
+    </article>
+    <a class="jump" download="PNG-recovery-20270101.csv" href="summary.csv">下载匿名汇总表 · CSV ↓</a>
+    <article id="png-study" tabindex="-1" aria-labelledby="study-title">
+      <small>匿名专题　/　2026.12.31</small>
+      <h2 id="study-title">453 件 PNG 里读到了什么？</h2>
+      <p>我逐一检查了 454 个文件位置，其中两份内容完全相同，合并后按 453 件统计。</p>
+      <div class="findings">
+        <div class="outcome">
+          <div class="readout"><strong>164</strong> 件 <span>36.2%</span></div>
+          <h3>单凭图片就能读出生成记录或参数</h3>
+          <p>其中 152 件有 NovelAI 记录，7 件有 ComfyUI 工作流，另有 5 件保存了其他生成参数。</p>
+        </div>
+        <div class="unresolved">
+          <h3>其余 289 件缺少哪些证据？</h3>
+          <dl>
+            <div><dt>本轮未检出可确认的记录</dt><dd>224</dd></div>
+            <div><dt>只有来源说明或文件属性</dt><dd>43</dd></div>
+            <div><dt>依赖旧档纠错的候选</dt><dd>12</dd></div>
+            <div><dt>数据受损或疑似有残留</dt><dd>10</dd></div>
+          </dl>
+        </div>
+      </div>
+      <h3>152 件 NovelAI 图片的读取方式</h3>
+      <div class="distribution" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <dl class="methods">
+        <div><dt>明文和隐藏记录都有</dt><dd>105</dd></div>
+        <div><dt>仅有隐藏记录</dt><dd>13</dd></div>
+        <div><dt>按 2 × 2 像素取样</dt><dd>33</dd></div>
+        <div><dt>按 3 × 3 像素取样</dt><dd>1</dd></div>
+      </dl>
+      <details class="explain" open>
+        <summary>图片放大后，怎么把记录读回来？</summary>
+        <p>有些 PNG 把文字直接存进文件，有些把信息藏在像素透明度的最后一位。上面 118 件能直接读到隐藏记录，其中 105 件还保留了明文，每件只算一次。</p>
+        <p>另外 34 件要先把像素分组。比如一张图的宽和高都放大到两倍，原来的一个像素就占了四格。如果四格里有三格或四格写着 1，就把这一位读作 1。三倍图则看九格。把这些位按列读完，还要核对记录长度、解压和校验结果。</p>
+      </details>
+      <details class="explain">
+        <summary>为什么 12 件候选没有算进 164 件？</summary>
+        <p>这些图片的透明度数据受损。借助旧档里的纠错记录可以找到候选内容，但只凭现在的图片还无法独立确认。其他图片没读到记录，也不能据此判断有人删过信息。</p>
+      </details>
+      <p class="scope-note">本专题与 12 月 28 日快照有重合，两次结果不能相加。152 件 NovelAI 记录中，有 151 件未在本次比对的旧档中找到。仅凭这次比对，无法确定净新增数量。</p>
+    </article>
+  </main>
+</body>
+</html>

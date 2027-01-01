@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="384" viewBox="0 0 960 384" role="img" aria-labelledby="title desc">
+  <title id="title">从四个像素读出一位</title>
+  <desc id="desc">左边有三个一，结果是一。右边有两个一，未达到三个，结果是零。</desc>
+  <defs>
+    <pattern id="paper" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.5" fill="#cedfe9"/>
+    </pattern>
+    <g id="one">
+      <rect width="90" height="90" rx="12" fill="#336eab"/>
+      <path d="M33 34l13-10v42m-14 0h28" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+    <g id="zero">
+      <rect x="1.5" y="1.5" width="87" height="87" rx="11" fill="#f5faff" stroke="#afc9df" stroke-width="3"/>
+      <ellipse cx="45" cy="45" rx="16" ry="22" fill="none" stroke="#496685" stroke-width="8"/>
+    </g>
+    <g id="sample">
+      <use href="#one"/>
+      <use href="#zero" x="100"/>
+      <use href="#one" y="100"/>
+      <path d="M217 95h62m-19-20 20 20-20 20" fill="none" stroke="#c65e80" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </defs>
+  <rect width="960" height="384" rx="20" fill="#f1f8fc"/>
+  <rect width="960" height="384" rx="20" fill="url(#paper)"/>
+  <path d="M480 58v268" stroke="#abc5d9" stroke-width="3" stroke-dasharray="7 9"/>
+  <g transform="translate(44 97)">
+    <use href="#sample"/>
+    <use href="#one" x="100" y="100"/>
+    <use href="#one" x="305" y="50"/>
+  </g>
+  <g transform="translate(524 97)">
+    <use href="#sample"/>
+    <use href="#zero" x="100" y="100"/>
+    <use href="#zero" x="305" y="50"/>
+  </g>
+</svg>

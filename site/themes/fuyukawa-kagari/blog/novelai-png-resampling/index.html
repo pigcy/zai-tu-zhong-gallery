@@ -1,0 +1,475 @@
+<!DOCTYPE html><html data-pages-base="/zai-tu-zhong-gallery" lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><script data-astro-rerun>
+  (() => {
+    window.__yuimiPerformanceProfileCleanup?.();
+
+    const lifecycle = new AbortController();
+    const root = document.documentElement;
+    const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    let resizeTimer = 0;
+
+    const applyProfile = () => {
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const coarsePointer = window.matchMedia("(pointer: coarse)").matches;
+      const compactViewport = window.matchMedia("(max-width: 820px)").matches;
+      const mobile = coarsePointer || compactViewport;
+      const memory = Number(navigator.deviceMemory) || 0;
+      const cores = Number(navigator.hardwareConcurrency) || 0;
+      const effectiveType = String(connection?.effectiveType || "").toLowerCase();
+      const constrainedNetwork = Boolean(connection?.saveData) || /(^|-)2g$/.test(effectiveType);
+      const constrainedDevice = mobile && ((memory > 0 && memory <= 2) || (cores > 0 && cores <= 2));
+      const profile = reducedMotion || constrainedNetwork || constrainedDevice
+        ? "lite"
+        : mobile
+          ? "mobile"
+          : "full";
+
+      root.dataset.yuimiPerformance = profile;
+      root.dataset.yuimiPointer = coarsePointer ? "coarse" : "fine";
+    };
+
+    const applyVisibility = () => {
+      root.dataset.yuimiVisibility = document.visibilityState;
+    };
+
+    const scheduleProfileRefresh = () => {
+      if (resizeTimer) window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        resizeTimer = 0;
+        applyProfile();
+      }, 180);
+    };
+
+    applyProfile();
+    applyVisibility();
+    window.addEventListener("resize", scheduleProfileRefresh, { passive: true, signal: lifecycle.signal });
+    window.addEventListener("orientationchange", scheduleProfileRefresh, { passive: true, signal: lifecycle.signal });
+    document.addEventListener("visibilitychange", applyVisibility, { signal: lifecycle.signal });
+    connection?.addEventListener?.("change", applyProfile, { signal: lifecycle.signal });
+
+    const cleanup = () => {
+      if (resizeTimer) window.clearTimeout(resizeTimer);
+      resizeTimer = 0;
+      lifecycle.abort();
+      if (window.__yuimiPerformanceProfileCleanup === cleanup) {
+        window.__yuimiPerformanceProfileCleanup = null;
+      }
+    };
+    window.__yuimiPerformanceProfileCleanup = cleanup;
+  })();
+</script><meta name="description" content="从一张放大的 PNG 讲起。复验 277 份文件，244 份读到了当次生成记录。怎么判断一份记录是不是最初的配方？"><meta name="author" content="杨钧皓 / PIGCY"><meta name="creator" content="杨钧皓 / PIGCY"><meta name="publisher" content="Along the Way"><meta name="keywords" content="杨钧皓, PIGCY, Along the Way, 个人博客, 二次元, 技术开发, Astro, NovelAI, PNG, 提示词, 图像处理, 图片恢复, 元数据复原"><meta name="application-name" content="Along the Way"><meta property="og:locale" content="zh_CN"><meta property="og:type" content="article"><meta property="og:site_name" content="Along the Way"><meta property="og:title" content="放大后的 PNG 里没有文字块，我是怎么读到提示词的？ | Along the Way"><meta property="og:description" content="从一张放大的 PNG 讲起。复验 277 份文件，244 份读到了当次生成记录。怎么判断一份记录是不是最初的配方？"><meta property="og:image" content="https://pigcy.github.io/zai-tu-zhong-gallery/blog-assets/novelai-png-resampling/cover.svg"><meta property="og:image:alt" content="放大后的 PNG 里没有文字块，我是怎么读到提示词的？ 封面"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="放大后的 PNG 里没有文字块，我是怎么读到提示词的？ | Along the Way"><meta name="twitter:description" content="从一张放大的 PNG 讲起。复验 277 份文件，244 份读到了当次生成记录。怎么判断一份记录是不是最初的配方？"><meta name="twitter:image" content="https://pigcy.github.io/zai-tu-zhong-gallery/blog-assets/novelai-png-resampling/cover.svg"><meta property="article:author" content="https://pigcy.github.io/zai-tu-zhong-gallery/themes/fuyukawa-kagari/about/"><meta property="article:published_time" content="2026-12-28T00:00:00.000Z"><meta property="article:modified_time" content="2027-01-01T00:00:00.000Z"><meta property="article:section" content="tech"><meta property="article:tag" content="NovelAI"><meta property="article:tag" content="PNG"><meta property="article:tag" content="提示词"><meta property="article:tag" content="图像处理"><meta property="article:tag" content="图片恢复"><meta property="article:tag" content="元数据复原"><link rel="author" href="https://pigcy.github.io/zai-tu-zhong-gallery/themes/fuyukawa-kagari/about/"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://pigcy.github.io/zai-tu-zhong-gallery/#person","name":"杨钧皓","alternateName":["PIGCY"],"url":"https://pigcy.github.io/zai-tu-zhong-gallery/about/","image":"https://pigcy.github.io/zai-tu-zhong-gallery/themes/kisara/assets/profile.webp","description":"二次元技术宅 / 兴趣驱动型折腾人，喜欢研究有意思的小东西，也喜欢把开发记录做得清透一点。","sameAs":["https://github.com/pigcy","https://space.bilibili.com/399977149/"]},{"@type":"WebPage","@id":"https://pigcy.github.io/zai-tu-zhong-gallery/blog/novelai-png-resampling/#webpage","url":"https://pigcy.github.io/zai-tu-zhong-gallery/blog/novelai-png-resampling/","name":"放大后的 PNG 里没有文字块，我是怎么读到提示词的？ | Along the Way","description":"从一张放大的 PNG 讲起。复验 277 份文件，244 份读到了当次生成记录。怎么判断一份记录是不是最初的配方？","inLanguage":"zh-CN","isPartOf":{"@id":"https://pigcy.github.io/zai-tu-zhong-gallery/#website"},"author":{"@id":"https://pigcy.github.io/zai-tu-zhong-gallery/#person"},"mainEntity":{"@id":"https://pigcy.github.io/zai-tu-zhong-gallery/blog/novelai-png-resampling/#article"}},{"@type":"BlogPosting","@id":"https://pigcy.github.io/zai-tu-zhong-gallery/blog/novelai-png-resampling/#article","url":"https://pigcy.github.io/zai-tu-zhong-gallery/blog/novelai-png-resampling/","headline":"放大后的 PNG 里没有文字块，我是怎么读到提示词的？","description":"从一张放大的 PNG 讲起。复验 277 份文件，244 份读到了当次生成记录。怎么判断一份记录是不是最初的配方？","datePublished":"2026-12-28T00:00:00.000Z","dateModified":"2027-01-01T00:00:00.000Z","inLanguage":"zh-CN","articleSection":"tech","keywords":"NovelAI, PNG, 提示词, 图像处理, 图片恢复, 元数据复原","image":"https://pigcy.github.io/zai-tu-zhong-gallery/blog-assets/novelai-png-resampling/cover.svg","mainEntityOfPage":{"@id":"https://pigcy.github.io/zai-tu-zhong-gallery/blog/novelai-png-resampling/#webpage"},"isPartOf":{"@id":"https://pigcy.github.io/zai-tu-zhong-gallery/#website"},"author":{"@id":"https://pigcy.github.io/zai-tu-zhong-gallery/#person"},"publisher":{"@id":"https://pigcy.github.io/zai-tu-zhong-gallery/#person"}}]}</script><meta name="theme-color" content="#f6fbfa"><script>(function(){const config = {"currentTheme":"fuyukawa-kagari","honorPreference":true,"defaultTheme":"kisara","storageKey":"yuimi-theme-id-v2","themes":[{"id":"fuyukawa-kagari","label":"Fuyukawa Kagari","routePrefix":"/zai-tu-zhong-gallery/themes/fuyukawa-kagari"},{"id":"blank","label":"Blank","routePrefix":"/zai-tu-zhong-gallery/themes/blank"},{"id":"kisara","label":"Kisara","routePrefix":"/zai-tu-zhong-gallery/themes/kisara"}]};
+
+  (() => {
+    const themeIds = config.themes.map((theme) => theme.id);
+    const pagesBase = document.documentElement.dataset.pagesBase ?? "";
+
+    const readPreference = () => {
+      try {
+        return window.localStorage.getItem(config.storageKey);
+      } catch {
+        return null;
+      }
+    };
+
+    const writePreference = (themeId) => {
+      try {
+        window.localStorage.setItem(config.storageKey, themeId);
+      } catch {
+        // Direct themed routes still work when storage is unavailable.
+      }
+    };
+
+    const clearPreference = () => {
+      try {
+        window.localStorage.removeItem(config.storageKey);
+      } catch {
+        // Ignore unavailable storage and continue with the default theme.
+      }
+    };
+
+    const canonicalPath = (pathname) => {
+      const normalized = pathname && pathname.startsWith("/") ? pathname : `/${pathname || ""}`;
+      const prefixed = [...config.themes]
+        .filter((theme) => theme.routePrefix)
+        .sort((a, b) => b.routePrefix.length - a.routePrefix.length);
+
+      for (const theme of prefixed) {
+        if (normalized === theme.routePrefix || normalized === `${theme.routePrefix}/`) return "/";
+        if (normalized.startsWith(`${theme.routePrefix}/`)) {
+          return normalized.slice(theme.routePrefix.length) || "/";
+        }
+      }
+
+      return (pagesBase && normalized.startsWith(`${pagesBase}/`)
+        ? normalized.slice(pagesBase.length)
+        : normalized) || "/";
+    };
+
+    const pathForTheme = (themeId, pathname) => {
+      const target = config.themes.find((theme) => theme.id === themeId)
+        || config.themes.find((theme) => theme.id === config.defaultTheme);
+      const path = canonicalPath(pathname);
+      if (target?.id === config.defaultTheme && !pagesBase) return path;
+      if (!target || !target.routePrefix) return path;
+      return path === "/" ? `${target.routePrefix}/` : `${target.routePrefix}${path}`;
+    };
+
+    let storedTheme = readPreference();
+    if (storedTheme && !themeIds.includes(storedTheme)) {
+      clearPreference();
+      storedTheme = null;
+    }
+
+    const isHistoryTraversal = (() => {
+      try {
+        return window.performance.getEntriesByType("navigation")[0]?.type === "back_forward";
+      } catch {
+        return false;
+      }
+    })();
+
+    const isExplicitThemeRoute = config.currentTheme !== config.defaultTheme;
+    if (isExplicitThemeRoute) {
+      writePreference(config.currentTheme);
+    } else if (isHistoryTraversal) {
+      writePreference(config.currentTheme);
+    } else if (config.honorPreference && storedTheme && storedTheme !== config.currentTheme) {
+      const destination = pathForTheme(storedTheme, window.location.pathname)
+        + window.location.search
+        + window.location.hash;
+      window.location.replace(destination);
+      return;
+    } else if (config.honorPreference) {
+      writePreference(config.currentTheme);
+    }
+
+    document.documentElement.dataset.theme = config.currentTheme;
+    window.__yuimiTheme = {
+      current: config.currentTheme,
+      themes: config.themes,
+      pathFor: (themeId, pathname = window.location.pathname) => pathForTheme(themeId, pathname),
+      select: (themeId, pathname = window.location.pathname) => {
+        const targetTheme = themeIds.includes(themeId) ? themeId : config.defaultTheme;
+        writePreference(targetTheme);
+        if (targetTheme === config.currentTheme) return false;
+
+        const destination = pathForTheme(targetTheme, pathname)
+          + window.location.search
+          + window.location.hash;
+        window.location.assign(destination);
+        return true;
+      }
+    };
+
+    window.addEventListener("pageshow", (event) => {
+      if (!event.persisted) return;
+      writePreference(config.currentTheme);
+      document.documentElement.dataset.theme = config.currentTheme;
+      if (window.__yuimiTheme) window.__yuimiTheme.current = config.currentTheme;
+    });
+  })();
+})();</script><link rel="icon" type="image/png" href="/zai-tu-zhong-gallery/themes/fuyukawa-kagari/assets/pig-favicon.png"><link rel="apple-touch-icon" href="/zai-tu-zhong-gallery/themes/fuyukawa-kagari/assets/pig-apple-touch.png"><title>放大后的 PNG 里没有文字块，我是怎么读到提示词的？ | Along the Way</title><link rel="stylesheet" href="/zai-tu-zhong-gallery/_astro/refresh-pages.CaemDzH2.css"><link rel="stylesheet" href="/zai-tu-zhong-gallery/_astro/manga-pages.fMzxa-pG.css"><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/zai-tu-zhong-gallery/_astro/ClientRouter.astro_astro_type_script_index_0_lang.C_qd0siN.js"></script><script>
+  (() => {
+    const renderSignal = () => {
+      const heart = [
+        "  **   ** ",
+        " **** ****",
+        "***********",
+        " ********* ",
+        "  *******  ",
+        "   *****   ",
+        "    ***    ",
+        "     *     "
+      ];
+      const key = [
+        "  .----.    ",
+        " /      \\   ",
+        "|  ()  |=====>",
+        " \\____/     ",
+        "    ||      ",
+        "====||===   ",
+        "    ||      ",
+        "    ||      "
+      ];
+      const art = heart
+        .map((line, index) => `${line.padEnd(18, " ")}${key[index]}`)
+        .join("\n");
+
+      console.log(
+        "%c" + art,
+        "color:#ff6b9d;font-family:monospace;font-size:13px;line-height:1.15;font-weight:700;"
+      );
+      console.log(
+        "%cYUIMI LAB  /  HIDDEN SIGNAL 01",
+        "color:#8fa7ff;font-family:monospace;font-size:12px;font-weight:700;letter-spacing:1px;"
+      );
+      console.log(
+        "%c♥ 记录心动，⚿ 保存好奇。你已经找到控制台里的小房间。",
+        "color:#f3b6ca;font-size:12px;"
+      );
+      console.log(
+        "%c愿每次打开网页，都能捡到一点灵感。输入 yuimiSignal() 可以再次呼出。",
+        "color:#aeb8d8;font-size:11px;"
+      );
+    };
+
+    window.yuimiSignal = renderSignal;
+    if (window.__yuimiConsoleEasterEggShown) return;
+    window.__yuimiConsoleEasterEggShown = true;
+    renderSignal();
+  })();
+</script><style>.nearby-notes[data-astro-cid-34fuol5t]{overflow-wrap:anywhere;border-top:1px dashed;gap:.8rem;margin-top:2.5rem;padding-top:1.25rem;font-size:.94rem;display:grid}.nearby-notes[data-astro-cid-34fuol5t] a[data-astro-cid-34fuol5t][rel=next]{text-align:right}
+@keyframes astroFadeInOut{0%{opacity:1}to{opacity:0}}@keyframes astroFadeIn{0%{opacity:0;mix-blend-mode:plus-lighter}to{opacity:1;mix-blend-mode:plus-lighter}}@keyframes astroFadeOut{0%{opacity:1;mix-blend-mode:plus-lighter}to{opacity:0;mix-blend-mode:plus-lighter}}@keyframes astroSlideFromRight{0%{transform:translate(100%)}}@keyframes astroSlideFromLeft{0%{transform:translate(-100%)}}@keyframes astroSlideToRight{to{transform:translate(100%)}}@keyframes astroSlideToLeft{to{transform:translate(-100%)}}@media (prefers-reduced-motion){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*),[data-astro-transition-scope]{animation:none!important}}
+</style><link rel="stylesheet" href="/zai-tu-zhong-gallery/_astro/BaseLayout.BGFWi8SD.css"><style>.astro-route-announcer{clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;width:1px;height:1px;position:absolute;top:0;left:0;overflow:hidden}
+body[data-yuimi-selection-lock=true],body[data-yuimi-selection-lock=true] :where(*){-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}body[data-yuimi-selection-lock=true] :where(input,textarea,select,option,[contenteditable=true]){-webkit-touch-callout:default;-webkit-user-select:text;user-select:text}body[data-yuimi-selection-lock=true] :where(img,picture,canvas,video,svg){-webkit-user-drag:none}
+</style><script type="module" src="/zai-tu-zhong-gallery/_astro/page.BsjpKRhg.js"></script><link rel="canonical" href="https://pigcy.github.io/zai-tu-zhong-gallery/themes/fuyukawa-kagari/blog/novelai-png-resampling/"><meta property="og:url" content="https://pigcy.github.io/zai-tu-zhong-gallery/themes/fuyukawa-kagari/blog/novelai-png-resampling/"></head><body data-fuyukawa data-pagefind-ignore="true" data-yuimi-article-page="true"><a class="skip-to-content" href="#page-content">跳至正文</a><div class="sakura-rain" aria-hidden="true"><span style="--sakura-left:3%;--sakura-size:9px;--sakura-opacity:0.86;--sakura-duration:18s;--sakura-delay:-2s"><i></i></span><span style="--sakura-left:9.2%;--sakura-size:14px;--sakura-opacity:0.92;--sakura-duration:25s;--sakura-delay:-13s"><i></i></span><span style="--sakura-left:15.4%;--sakura-size:13px;--sakura-opacity:0.98;--sakura-duration:19s;--sakura-delay:-24s"><i></i></span><span style="--sakura-left:21.6%;--sakura-size:12px;--sakura-opacity:0.86;--sakura-duration:26s;--sakura-delay:-6s"><i></i></span><span style="--sakura-left:27.8%;--sakura-size:11px;--sakura-opacity:0.92;--sakura-duration:20s;--sakura-delay:-17s"><i></i></span><span style="--sakura-left:34%;--sakura-size:10px;--sakura-opacity:0.98;--sakura-duration:27s;--sakura-delay:-28s"><i></i></span><span style="--sakura-left:40.2%;--sakura-size:9px;--sakura-opacity:0.86;--sakura-duration:21s;--sakura-delay:-10s"><i></i></span><span style="--sakura-left:46.4%;--sakura-size:14px;--sakura-opacity:0.92;--sakura-duration:28s;--sakura-delay:-21s"><i></i></span><span style="--sakura-left:52.6%;--sakura-size:13px;--sakura-opacity:0.98;--sakura-duration:22s;--sakura-delay:-3s"><i></i></span><span style="--sakura-left:58.800000000000004%;--sakura-size:12px;--sakura-opacity:0.86;--sakura-duration:29s;--sakura-delay:-14s"><i></i></span><span style="--sakura-left:65%;--sakura-size:11px;--sakura-opacity:0.92;--sakura-duration:23s;--sakura-delay:-25s"><i></i></span><span style="--sakura-left:71.2%;--sakura-size:10px;--sakura-opacity:0.98;--sakura-duration:30s;--sakura-delay:-7s"><i></i></span><span style="--sakura-left:77.4%;--sakura-size:9px;--sakura-opacity:0.86;--sakura-duration:24s;--sakura-delay:-18s"><i></i></span><span style="--sakura-left:83.60000000000001%;--sakura-size:14px;--sakura-opacity:0.92;--sakura-duration:18s;--sakura-delay:-29s"><i></i></span><span style="--sakura-left:89.8%;--sakura-size:13px;--sakura-opacity:0.98;--sakura-duration:25s;--sakura-delay:-11s"><i></i></span><span style="--sakura-left:96%;--sakura-size:12px;--sakura-opacity:0.86;--sakura-duration:19s;--sakura-delay:-22s"><i></i></span></div><div data-astro-transition-persist="gallery-paper" class="fuyukawa-home-transition" data-gallery-transition aria-hidden="true" hidden></div><div class="pig-scrollbar" data-pig-scrollbar aria-hidden="true"><div class="pig-scrollbar-track"><div class="pig-scrollbar-fill"></div></div><div class="pig-scrollbar-pig"><span class="pig-scrollbar-snort">哼~ 哼~</span><img src="/zai-tu-zhong-gallery/themes/fuyukawa-kagari/assets/mini-pig-scroll.webp" alt="" width="56" height="48"></div></div><aside data-astro-transition-persist="yuimi-toy-dock" class="toy-dock" aria-label="Along the Way toy dock"><button class="toy-dock-handle" type="button" aria-label="打开音乐与看板娘工具" title="音乐与看板娘" aria-expanded="false" aria-controls="toy-dock-panel"><svg width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" data-icon="tabler:sparkles"><symbol id="ai:tabler:sparkles"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2-2a2 2 0 0 1-2-2a2 2 0 0 1-2 2m0-12a2 2 0 0 1 2 2a2 2 0 0 1 2-2a2 2 0 0 1-2-2a2 2 0 0 1-2 2M9 18a6 6 0 0 1 6-6a6 6 0 0 1-6-6a6 6 0 0 1-6 6a6 6 0 0 1 6 6"/></symbol><use href="#ai:tabler:sparkles"></use></svg></button><div class="toy-dock-panel" id="toy-dock-panel"><section class="toy-widget live2d-control-widget" aria-label="Live2D 看板娘控制"><div class="toy-widget-title"><span><svg width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" data-icon="tabler:sparkles"><use href="#ai:tabler:sparkles"></use></svg></span><strong>Live2D 控制台</strong></div><p class="live2d-status" data-live2d-status>正在唤醒看板娘...</p><div class="live2d-controls"><button type="button" data-live2d-toggle>隐藏看板娘</button><button type="button" data-live2d-message>说句话</button></div></section><section class="toy-widget music-widget" aria-label="音乐播放器"><div class="toy-widget-title"><span>♫</span><strong>Along the Way Radio</strong></div><div class="music-player-shell"><div class="music-cover-area"><div class="record-player" aria-hidden="true"><div class="record-arm"></div><div class="record-disc"><div class="record-label"><img src="/zai-tu-zhong-gallery/themes/fuyukawa-kagari/assets/pig-brand.webp" alt="" width="42" height="38"></div></div></div><span class="music-cover-caption" data-music-status>待播放</span></div><div class="music-info-area"><span class="music-meta">Yuimi playlist</span><p class="music-track">lofi sakura loop</p><p class="music-note" data-music-note>正在读取歌单...</p></div></div><div class="music-progress"><div class="music-control-label"><span>播放进度</span><strong><span data-music-current>00:00</span> / <span data-music-duration>00:00</span></strong></div><input data-music-seek type="range" min="0" max="100" value="0" step="0.1" aria-label="播放进度"></div><div class="music-bottom-row"><div class="music-controls" aria-label="播放控制"><button type="button" data-music-prev aria-label="上一首" title="上一首"><svg width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" data-icon="tabler:player-skip-forward"><symbol id="ai:tabler:player-skip-forward"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5v14l12-7zm16 0v14"/></symbol><use href="#ai:tabler:player-skip-forward"></use></svg></button><button type="button" data-music-toggle aria-label="播放音乐" title="播放音乐" aria-pressed="false"><svg width="1em" height="1em" viewBox="0 0 24 24" class="music-play-icon" aria-hidden="true" data-icon="tabler:player-play"><symbol id="ai:tabler:player-play"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 4v16l13-8z"/></symbol><use href="#ai:tabler:player-play"></use></svg><svg width="1em" height="1em" viewBox="0 0 24 24" class="music-pause-icon" aria-hidden="true" data-icon="tabler:player-pause"><symbol id="ai:tabler:player-pause"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1zm8 0a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1z"/></symbol><use href="#ai:tabler:player-pause"></use></svg></button><button type="button" data-music-next aria-label="下一首" title="下一首"><svg width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" data-icon="tabler:player-skip-forward"><use href="#ai:tabler:player-skip-forward"></use></svg></button></div><div class="music-volume"><div class="music-control-label"><span>音量</span><strong data-music-volume-label>28%</strong></div><input data-music-volume type="range" min="0" max="1" value="0.28" step="0.01" aria-label="音量"></div></div></section></div></aside><nav class="custom-context-menu" data-context-menu aria-label="&#x5FEB;&#x6377;&#x83DC;&#x5355;"><button type="button" data-context-action="top">&#x2191; &#x56DE;&#x5230;&#x9876;&#x90E8;</button><button type="button" data-context-action="refresh">&#x21BB; &#x5237;&#x65B0;&#x9875;&#x9762;</button><button type="button" data-context-action="home">&#x2302; &#x8FD4;&#x56DE;&#x9996;&#x9875;</button><button type="button" data-context-action="back">&#x2190; &#x540E;&#x9000;</button><button type="button" data-context-action="forward">&#x2192; &#x524D;&#x8FDB;</button><button type="button" data-context-action="copy">&#x29C9; &#x590D;&#x5236;&#x94FE;&#x63A5;</button><button type="button" data-context-action="title">T &#x590D;&#x5236;&#x6807;&#x9898;</button><button type="button" data-context-action="sakura" aria-pressed="true">&#x273F; 樱花雨：开</button><button type="button" data-context-action="music-autoplay" aria-pressed="false">♫ 进站续播：关</button><div class="context-theme-group" aria-label="选择前端主题"><span class="context-theme-label">THEME</span><button type="button" data-theme-select="fuyukawa-kagari" aria-pressed="true"><span class="context-theme-mark" aria-hidden="true">●</span>Fuyukawa Kagari</button><button type="button" data-theme-select="blank" aria-pressed="false"><span class="context-theme-mark" aria-hidden="true">○</span>Blank</button><button type="button" data-theme-select="kisara" aria-pressed="false"><span class="context-theme-mark" aria-hidden="true">○</span>Kisara</button></div></nav><button class="theme-quick-switch" type="button" data-theme-select="kisara" aria-label="切换到 Kisara 主题" title="切换到 Kisara 主题"><svg width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" data-icon="tabler:palette"><symbol id="ai:tabler:palette"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 21a9 9 0 0 1 0-18c4.97 0 9 3.582 9 8c0 1.06-.474 2.078-1.318 2.828S17.693 15 16.5 15H14a2 2 0 0 0-1 3.75A1.3 1.3 0 0 1 12 21"/><path d="M7.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0-2 0m4-3a1 1 0 1 0 2 0a1 1 0 1 0-2 0m4 3a1 1 0 1 0 2 0a1 1 0 1 0-2 0"/></g></symbol><use href="#ai:tabler:palette"></use></svg></button><div class="site-shell"><header class="site-header" aria-label="Primary"><a class="brand" href="/zai-tu-zhong-gallery/themes/fuyukawa-kagari/" aria-label="Along the Way home"><img src="/zai-tu-zhong-gallery/themes/fuyukawa-kagari/assets/pig-brand.webp" alt="" width="40" height="36"><span>Along the Way</span></a><nav class="nav-links" aria-label="Main navigation"><a class="photo-directory" href="/zai-tu-zhong-gallery/themes/fuyukawa-kagari/gallery/"><svg class="photo-directory-wave" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><path id="photo-directory-wave-crest" d="M0 0 C22 0 29 26 50 26 C71 26 79 9 100 9 V138 H0 Z"></path></defs><use href="#photo-directory-wave-crest"></use><use href="#photo-directory-wave-crest"></use><use href="#photo-directory-wave-crest"></use></svg><span class="photo-directory-label">精选影像</span><span class="photo-directory-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></span></a><a href="/zai-tu-zhong-gallery/themes/fuyukawa-kagari/" aria-label="HOME: front page"><span class="nav-icon" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" data-icon="tabler:home-heart"><symbol id="ai:tabler:home-heart"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m21 12l-9-9l-9 9h2v7a2 2 0 0 0 2 2h6"/><path d="M9 21v-6a2 2 0 0 1 2-2h2c.39 0 .754.112 1.061.304M19 21.5l2.518-2.58a1.74 1.74 0 0 0 0-2.413a1.627 1.627 0 0 0-2.346 0l-.168.172l-.168-.172a1.627 1.627 0 0 0-2.346 0a1.74 1.74 0 0 0 0 2.412l2.51 2.59z"/></g></symbol><use href="#ai:tabler:home-heart"></use></svg></span><span class="nav-label">HOME</span><span class="nav-hint">front page</span></a><a href="/zai-tu-zhong-gallery/themes/fuyukawa-kagari/blog/" aria-label="BLOG: notes" aria-current="page"><span class="nav-icon" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" data-icon="tabler:book-2"><symbol id="ai:tabler:book-2"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M19 4v16H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M19 16H7a2 2 0 0 0-2 2M9 8h6"/></g></symbol><use href="#ai:tabler:book-2"></use></svg></span><span class="nav-label">BLOG</span><span class="nav-hint">notes</span></a><a href="/zai-tu-zhong-gallery/themes/fuyukawa-kagari/games/" aria-label="GAME: playroom"><span class="nav-icon" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" data-icon="tabler:device-gamepad-2"><symbol id="ai:tabler:device-gamepad-2"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 5h3.5a5 5 0 0 1 0 10H10l-4.015 4.227a2.3 2.3 0 0 1-3.923-2.035l1.634-8.173A5 5 0 0 1 8.6 5z"/><path d="m14 15l4.07 4.284a2.3 2.3 0 0 0 3.925-2.023l-1.6-8.232M8 9v2m-1-1h2m5 0h2"/></g></symbol><use href="#ai:tabler:device-gamepad-2"></use></svg></span><span class="nav-label">GAME</span><span class="nav-hint">playroom</span></a><a href="/zai-tu-zhong-gallery/themes/fuyukawa-kagari/projects/" aria-label="WORKS: projects"><span class="nav-icon" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" data-icon="tabler:code"><symbol id="ai:tabler:code"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m7 8l-4 4l4 4m10-8l4 4l-4 4M14 4l-4 16"/></symbol><use href="#ai:tabler:code"></use></svg></span><span class="nav-label">WORKS</span><span class="nav-hint">projects</span></a><a href="/zai-tu-zhong-gallery/themes/fuyukawa-kagari/about/" aria-label="ME: profile"><span class="nav-icon" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" data-icon="tabler:user-heart"><symbol id="ai:tabler:user-heart"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0-8 0M6 21v-2a4 4 0 0 1 4-4h.5m7.5 7l3.35-3.284a2.143 2.143 0 0 0 .005-3.071a2.24 2.24 0 0 0-3.129-.006l-.224.22l-.223-.22a2.24 2.24 0 0 0-3.128-.006a2.143 2.143 0 0 0-.006 3.071z"/></symbol><use href="#ai:tabler:user-heart"></use></svg></span><span class="nav-label">ME</span><span class="nav-hint">profile</span></a></nav></header><main id="page-content" tabindex="-1"><div class="article-shell"><details class="article-mobile-toc" data-pagefind-ignore><summary><svg width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" data-icon="tabler:book-2"><use href="#ai:tabler:book-2"></use></svg>这篇笔记的目录<svg width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" data-icon="tabler:chevron-down"><symbol id="ai:tabler:chevron-down"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9l6 6l6-6"/></symbol><use href="#ai:tabler:chevron-down"></use></svg></summary><nav aria-label="移动端文章导航"><a class="toc-depth-2" href="#读出的配方是最初那一份吗">读出的配方，是最初那一份吗？#</a><a class="toc-depth-3" href="#各批数字怎么读">各批数字怎么读#</a><a class="toc-depth-2" href="#12-月-28-日的原始笔记">12 月 28 日的原始笔记#</a><a class="toc-depth-2" href="#四个像素我只读一位">四个像素，我只读一位#</a><a class="toc-depth-2" href="#读出开头之后我还要看结尾">读出开头之后，我还要看结尾#</a><a class="toc-depth-2" href="#同一幅画换个文件就得重来">同一幅画，换个文件就得重来#</a><a class="toc-depth-2" href="#659-份文件里有多少只靠重新取样">659 份文件里，有多少只靠重新取样？#</a></nav></details><article class="article" data-pagefind-body><a class="back-link" href="/zai-tu-zhong-gallery/themes/fuyukawa-kagari/blog/"><svg width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" data-icon="tabler:arrow-left"><symbol id="ai:tabler:arrow-left"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12l6 6m-6-6l6-6"/></symbol><use href="#ai:tabler:arrow-left"></use></svg>回到笔记存档</a><header class="article-header"><div class="meta-row"><span>技术开发</span><time datetime="2026-12-28T00:00:00.000Z">2026/12/28</time></div><h1>放大后的 PNG 里没有文字块，我是怎么读到提示词的？</h1><p>从一张放大的 PNG 讲起。复验 277 份文件，244 份读到了当次生成记录。怎么判断一份记录是不是最初的配方？</p><div class="tag-row" aria-label="Tags"><span>#NovelAI</span><span>#PNG</span><span>#提示词</span><span>#图像处理</span><span>#图片恢复</span><span>#元数据复原</span></div></header><div class="prose"><h2 id="读出的配方是最初那一份吗">读出的配方，是最初那一份吗？<a class="heading-anchor" aria-label="复制标题链接" href="#读出的配方是最初那一份吗">#</a></h2>
+<p><strong>2027 年 1 月 1 日 · 元数据复原结项手记 v1</strong></p>
+<p>12 月 28 日，我从一张放大的 PNG 里读回了 2,543 字节。后来我又多问了一句，这份记录写的是哪一步？</p>
+<p>我把两批待复验的文件合并去重，留下 277 份。其中 187 份在普通文字块和隐藏层都能读到记录，57 份只能从隐藏层读到，另外 33 份没读到完整记录。前两类合起来有 <strong>244 份当次记录</strong>，压缩包去重后有 243 个。这次没能多找回一份首轮提示词或画师串。</p>
+<p>我又拿自己的 4 张作品做对照。去掉普通文字后，光看像素，还能找回 3 个不同的旧包。因为手上有加工前的文件，我能把每个字节对一遍。三个包都对上了，可其中两个包记的已经是图生图。顺着它们往回走一步，离起点还有多远，我并不知道。</p>
+<h3 id="各批数字怎么读">各批数字怎么读<a class="heading-anchor" aria-label="复制标题链接" href="#各批数字怎么读">#</a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>登记范围</th><th align="right">独立文件</th><th align="right">无需历史纠错就能读到记录或参数</th><th align="right">依赖特定纠错条件</th></tr></thead><tbody><tr><td>主库</td><td align="right">4,626</td><td align="right">2,191</td><td align="right">55</td></tr><tr><td>独立存档</td><td align="right">20,508</td><td align="right">1,291</td><td align="right">11</td></tr></tbody></table>
+<p>两库有 30 份相同文件，合并后共 <strong>25,104 份</strong>，其中涉及缩放的有 692 份。能读到的内容有时只是一行参数，或者一份工作流。两列结果都不能直接换算成完整配方的恢复率。</p>
+<p>12 月 31 日的专题单独统计了 453 份 PNG。164 份读到了记录或参数，另有 12 份只能借助历史条件列作候选，没算进 164 份。专题、复验和下面的历史快照都有各自的取样范围，这些数字不能再往总数里加。</p>
+<p><a href="/zai-tu-zhong-gallery/image-recovery/#final-study">查看匿名统计和复验案例</a></p>
+<h2 id="12-月-28-日的原始笔记">12 月 28 日的原始笔记<a class="heading-anchor" aria-label="复制标题链接" href="#12-月-28-日的原始笔记">#</a></h2>
+<p>下面保留当时的读图步骤和统计。想跟着试一次，可以先复制原件，保留原来的尺寸和透明通道，再对照示意图检查。</p>
+<p>上次写 NovelAI 笔记时，我还在琢磨车窗透进来的那束光该怎么写。这次碰到一张放大过的 PNG，我想翻翻它的提示词，结果连文字块都没找到。</p>
+<p>这张图宽 1536 像素，高 2688 像素。我按它现在的宽高，一列一列读像素的透明度，连一段记录开头该有的标记也没读到。</p>
+<p>我换了个读法。宽和高各除以二，刚好是 768 × 1344。如果原来一个像素的位置，现在占了四个呢？</p>
+<h2 id="四个像素我只读一位">四个像素，我只读一位<a class="heading-anchor" aria-label="复制标题链接" href="#四个像素我只读一位">#</a></h2>
+<p>PNG 有专门放文字的地方，软件可以把生成参数存在那里。有些图还会把压缩过的记录分散写进像素的透明度里。看图的时候很难察觉。比如透明度的数值从 254 变成 255，肉眼几乎看不出区别，写成二进制，最后一位却从 0 变成了 1。</p>
+<p>我这次读的就是这一位。把图从左上角开始分成一个个 2 × 2 的小格，每格看四个数。<strong>至少三个是 1，这格才记 1。</strong> 两个 1、两个 0 呢？我记 0。</p>
+<p><img src="/zai-tu-zhong-gallery/blog-assets/novelai-png-resampling/grid.svg" alt="两个四格示例。左边三个 1 和一个 0，读作 1。右边两个 1 和两个 0，读作 0。"></p>
+<p><em>格子里是我举例用的数字。蓝色表示透明度的最后一位是 1，浅色表示 0。</em></p>
+<p>为什么不直接把图缩回去？假设四个数是 255、255、255 和 251。四个都是奇数，按上面的读法，这一格记 1。可要是先求平均，得到的恰好是 254，最后一位就变成了 0。</p>
+<p>所以我保留原文件，直接在放大后的图上分格读。这样读到的 768 × 1344 是取样网格的大小。</p>
+<h2 id="读出开头之后我还要看结尾">读出开头之后，我还要看结尾<a class="heading-anchor" aria-label="复制标题链接" href="#读出开头之后我还要看结尾">#</a></h2>
+<p>沿着网格逐列往下读，这次开头的标记对上了。接下来记录里写着，压缩正文有 20,344 位。八位凑成一个字节，正好能取出 2,543 字节。</p>
+<p>我把这段数据按 gzip 格式解开，拿解出来的内容核对包尾原有的校验值和长度。两项都对上了。独立读第二遍，得到的压缩包也完全一样。读这张图时，我没改过包里的任何一位。</p>
+<p>里面有一份文生图请求。基础正向提示词有 1,609 个字符，基础负向有 1,009 个字符，另外有一个角色。正向里能数到六处画师标记。假如只看画面，我也许能说出这张图的用色像谁。至于写了哪几个名字、先后怎么排，我得读到那一栏才敢说。</p>
+<p>这也有个限度。压缩包能对上，说明这段数据通过了完整性检查。谁把它写进去的，它跟第一次生成时输入的内容是否一样，光靠这次检查都回答不了。</p>
+<h2 id="同一幅画换个文件就得重来">同一幅画，换个文件就得重来<a class="heading-anchor" aria-label="复制标题链接" href="#同一幅画换个文件就得重来">#</a></h2>
+<p>另一张图是 1280 × 1280。按 5∶4 的比例取样，能找到一份 1024 × 1024 请求的线索。可每格只取中心点，整包校验过不去。</p>
+<p>当时的研究按缩放和边缘填充的假设，留下三种可能的包尾。配上正文以后，只有一种通过了校验。我把它和直接取中心点的结果放在一起比，校验值那一栏相同，记录解压后长度的字段里有一个二进制位不同。</p>
+<p>我把这张记在「缩放后再纠错」里。这个结论只在当时假定的缩放和填充条件下成立，我手头也没有独立原图可以对照。同一幅画还留了一张缩略图，从它自己身上没读出这份记录，所以我没把大图的词填过去。</p>
+<h2 id="659-份文件里有多少只靠重新取样">659 份文件里，有多少只靠重新取样？<a class="heading-anchor" aria-label="复制标题链接" href="#659-份文件里有多少只靠重新取样">#</a></h2>
+<p>截至 2026 年 12 月 28 日 19:55，我把两处存档中涉及缩放的历史恢复记录按是否还要纠错分成两类。凡是借助其他版本才弄清的内容，都不能算作单凭一张图读出来的结果。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>存档</th><th align="right">仅重新取样</th><th align="right">取样后还要纠错</th><th align="right">合计</th></tr></thead><tbody><tr><td>主图库</td><td align="right">584</td><td align="right">42</td><td align="right">626</td></tr><tr><td>另一处存档</td><td align="right">26</td><td align="right">8</td><td align="right">34</td></tr><tr><td>两处合并去重</td><td align="right">609</td><td align="right">50</td><td align="right">659</td></tr></tbody></table>
+<p>626 加 34 得 660，其中有一份文件两边都存了。它属于只需重新取样的那一列，合并时我在这一列扣掉了重复的那份。</p>
+<p>同一套提示词能出好几张图，所以 659 份不同的文件究竟用了多少套词，还得另算。表里只列了读出记录的文件，也没法拿它算单图恢复的成功率。</p>
+<p>回头看开头那张图，最容易让我下错结论的是第一步。我查完文字块，能写下的是「这份 PNG 没有文字块」。后面那 2,543 字节，一直都在它的像素里。</p>
+<p><a href="/zai-tu-zhong-gallery/image-recovery/">回到匿名统计与方法说明</a></p><nav class="nearby-notes" aria-label="相邻笔记" data-pagefind-ignore data-astro-cid-34fuol5t><a rel="prev" href="/zai-tu-zhong-gallery/themes/fuyukawa-kagari/blog/novelai-v5-learning-notes/" data-astro-cid-34fuol5t>← 上一篇　最近学 NovelAI V5，我开始从原图读提示词</a></nav></div><footer class="article-colophon" data-pagefind-ignore><img src="/zai-tu-zhong-gallery/themes/fuyukawa-kagari/assets/manga/hand-note.webp" width="570" height="252" class="manga-art" alt loading="lazy" decoding="async" draggable="false"><div><span class="manga-handwritten">To be continued.</span><p>这一页，先写到这里。</p><a href="/zai-tu-zhong-gallery/themes/fuyukawa-kagari/blog/">再翻一篇笔记 <svg width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" data-icon="tabler:arrow-right"><symbol id="ai:tabler:arrow-right"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-6 6l6-6m-6-6l6 6"/></symbol><use href="#ai:tabler:arrow-right"></use></svg></a></div></footer></article><aside class="article-toc" aria-label="文章导航" data-pagefind-ignore><p>这篇笔记的目录</p><nav><a class="toc-depth-2" href="#读出的配方是最初那一份吗">读出的配方，是最初那一份吗？#</a><a class="toc-depth-3" href="#各批数字怎么读">各批数字怎么读#</a><a class="toc-depth-2" href="#12-月-28-日的原始笔记">12 月 28 日的原始笔记#</a><a class="toc-depth-2" href="#四个像素我只读一位">四个像素，我只读一位#</a><a class="toc-depth-2" href="#读出开头之后我还要看结尾">读出开头之后，我还要看结尾#</a><a class="toc-depth-2" href="#同一幅画换个文件就得重来">同一幅画，换个文件就得重来#</a><a class="toc-depth-2" href="#659-份文件里有多少只靠重新取样">659 份文件里，有多少只靠重新取样？#</a></nav></aside></div></main><footer class="site-footer"><div class="footer-inner"><p class="footer-signature-line">© 2026 杨钧皓 / PIGCY</p><p>这里收着我拍的照片、写下的笔记和做过的作品。</p><p class="footer-status-line">新版上线于 <time datetime="2026-12-01">2026.12.01</time></p><p class="manga-art-credit">插画与漫画：葉佐乃《儚いキミは猛攻をはじめる》 · 冬川篝主题手帖</p></div></footer></div><script data-astro-rerun>
+  (() => {
+    window.__yuimiThemeLongPressCleanup?.();
+
+    const lifecycle = new AbortController();
+    const signal = lifecycle.signal;
+    const longPressDelay = 620;
+    const movementTolerance = 10;
+    let pressTimer = 0;
+    let startX = 0;
+    let startY = 0;
+    let startScrollX = 0;
+    let startScrollY = 0;
+    let activePointerId = null;
+    let suppressContextMenuUntil = 0;
+    let suppressClickUntil = 0;
+    let suppressNextClick = false;
+
+    const isTouchPointer = (event) => event.pointerType === "touch";
+    const isEditableTarget = (target) => target instanceof Element
+      && Boolean(target.closest("button, input, textarea, select, option, [contenteditable='true'], [data-no-long-press]"));
+    const isArticleTarget = (target) => document.body?.dataset.yuimiArticlePage === "true"
+      && target instanceof Element
+      && Boolean(target.closest("article"));
+    const isIgnoredTarget = (target) => isEditableTarget(target) || isArticleTarget(target);
+    const isSelectionLocked = () => document.body?.dataset.yuimiSelectionLock === "true";
+
+    const clearPress = () => {
+      if (pressTimer) window.clearTimeout(pressTimer);
+      pressTimer = 0;
+      activePointerId = null;
+    };
+
+    const openThemeMenu = () => {
+      if (activePointerId === null) return;
+      suppressContextMenuUntil = Date.now() + 900;
+      suppressClickUntil = performance.now() + 260;
+      suppressNextClick = true;
+      window.dispatchEvent(new CustomEvent("yuimi:context-menu-request", {
+        detail: {
+          clientX: Math.round(startX),
+          clientY: Math.round(startY),
+          source: "long-press"
+        }
+      }));
+    };
+
+    const beginPress = (pointerId, clientX, clientY, target) => {
+      if (isIgnoredTarget(target)) return;
+      clearPress();
+      activePointerId = pointerId;
+      startX = clientX;
+      startY = clientY;
+      startScrollX = window.scrollX;
+      startScrollY = window.scrollY;
+      pressTimer = window.setTimeout(() => {
+        pressTimer = 0;
+        openThemeMenu();
+      }, longPressDelay);
+    };
+
+    const movePress = (pointerId, clientX, clientY) => {
+      if (pointerId !== activePointerId) return;
+      if (Math.hypot(clientX - startX, clientY - startY) > movementTolerance) clearPress();
+    };
+
+    const endPress = (pointerId) => {
+      if (pointerId === activePointerId) clearPress();
+    };
+
+    const handlePointerDown = (event) => {
+      if (!isTouchPointer(event)) return;
+      beginPress(event.pointerId, event.clientX, event.clientY, event.target);
+    };
+
+    const handlePointerMove = (event) => {
+      movePress(event.pointerId, event.clientX, event.clientY);
+    };
+
+    const handlePointerEnd = (event) => {
+      endPress(event.pointerId);
+    };
+
+    const handleTouchStart = (event) => {
+      if (event.touches.length !== 1) return;
+      const touch = event.touches[0];
+      beginPress(touch.identifier, touch.clientX, touch.clientY, event.target);
+    };
+
+    const handleTouchMove = (event) => {
+      const touch = Array.from(event.touches).find((item) => item.identifier === activePointerId);
+      if (touch) movePress(touch.identifier, touch.clientX, touch.clientY);
+    };
+
+    const handleTouchEnd = (event) => {
+      const touch = Array.from(event.changedTouches).find((item) => item.identifier === activePointerId);
+      if (touch) endPress(touch.identifier);
+    };
+
+    const suppressNativeContextMenu = (event) => {
+      if (Date.now() >= suppressContextMenuUntil) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    };
+
+    const suppressSyntheticClick = (event) => {
+      if (!suppressNextClick || performance.now() >= suppressClickUntil) {
+        suppressNextClick = false;
+        return;
+      }
+      suppressNextClick = false;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    };
+
+    const handleScroll = () => {
+      if (activePointerId === null) return;
+      if (Math.hypot(window.scrollX - startScrollX, window.scrollY - startScrollY) > movementTolerance) clearPress();
+    };
+
+    const preventLockedSelection = (event) => {
+      if (!isSelectionLocked() || isEditableTarget(event.target)) return;
+      event.preventDefault();
+    };
+
+    const preventLockedDrag = (event) => {
+      const target = event.target instanceof Element ? event.target : null;
+      if (isSelectionLocked() && target?.closest("img, picture, canvas, video, svg")) event.preventDefault();
+    };
+
+    if ("PointerEvent" in window) {
+      window.addEventListener("pointerdown", handlePointerDown, { capture: true, passive: true, signal });
+      window.addEventListener("pointermove", handlePointerMove, { capture: true, passive: true, signal });
+      window.addEventListener("pointerup", handlePointerEnd, { capture: true, passive: true, signal });
+      window.addEventListener("pointercancel", handlePointerEnd, { capture: true, passive: true, signal });
+    } else {
+      window.addEventListener("touchstart", handleTouchStart, { capture: true, passive: true, signal });
+      window.addEventListener("touchmove", handleTouchMove, { capture: true, passive: true, signal });
+      window.addEventListener("touchend", handleTouchEnd, { capture: true, passive: true, signal });
+      window.addEventListener("touchcancel", clearPress, { capture: true, passive: true, signal });
+    }
+    window.addEventListener("contextmenu", suppressNativeContextMenu, { capture: true, signal });
+    window.addEventListener("click", suppressSyntheticClick, { capture: true, signal });
+    window.addEventListener("scroll", handleScroll, { passive: true, signal });
+    document.addEventListener("selectstart", preventLockedSelection, { capture: true, signal });
+    document.addEventListener("dragstart", preventLockedDrag, { capture: true, signal });
+    document.addEventListener("visibilitychange", clearPress, { signal });
+
+    if (isSelectionLocked()) {
+      document.querySelectorAll("img, video").forEach((asset) => asset.setAttribute("draggable", "false"));
+    }
+
+    const cleanup = () => {
+      if (pressTimer) window.clearTimeout(pressTimer);
+      pressTimer = 0;
+      lifecycle.abort();
+      if (window.__yuimiThemeLongPressCleanup === cleanup) {
+        window.__yuimiThemeLongPressCleanup = null;
+      }
+    };
+    window.__yuimiThemeLongPressCleanup = cleanup;
+  })();
+</script><script type="module" src="/zai-tu-zhong-gallery/_astro/MangaRuntime.astro_astro_type_script_index_0_lang.pum4p28g.js"></script><script type="module" src="/zai-tu-zhong-gallery/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DNGv1JKo.js"></script></body></html>
