@@ -21,7 +21,7 @@
         <small>图像研究　/　PNG 生成记录</small>
         <h1>图片恢复看板</h1>
         <p>一张图能告诉我这次保存了什么，能不能再往前追一步？</p>
-        <a class="jump latest" href="#final-study">01.01 结项　25,104 份文件与旧记录复验 ↓</a>
+        <a class="jump latest" href="#final-study">01.01 结项　25,104 份文件与旧记录复验 · R1 ↓</a>
         <a class="jump" href="#png-study">12.31 专题　453 件 PNG 里读到了什么？ <span aria-hidden="true">↓</span></a>
       </div>
       <div class="sample" aria-hidden="true"><b>1</b><b>1</b><b>0</b><b>1</b></div>
@@ -59,24 +59,33 @@
     <footer>匿名统计按文件内容去重，包含历史条件下的恢复结果，不能用来推算单图恢复成功率。</footer>
     </details>
     <article id="final-study" tabindex="-1" aria-labelledby="final-title">
-      <small>结项手记　/　2027.01.01　·　v1</small>
+      <small>结项手记　/　2027.01.01　·　v1 R1</small>
       <h2 id="final-title">读到的记录，属于哪一次生成？</h2>
       <p>我把同一文件的不同副本合并，再分开核对文字块和像素里藏着的记录。能读出这一次的参数，离确认最初的配方还有一步。</p>
       <div class="findings">
         <div class="outcome">
           <div class="readout"><strong>25,104</strong> 份</div>
           <h3>两处登记的独立文件</h3>
-          <p>主库 4,626 份，独立存档 20,508 份，扣掉两边都有的 30 份。其中涉及缩放的文件跨库去重后有 692 份。</p>
+          <p>主库 4,626 份，独立存档 20,508 份，扣掉两边都有的 30 份。涉及缩放取样的有 697 份，主库 664 份，存档 34 份，重合 1 份。</p>
         </div>
         <div class="unresolved">
-          <h3>不借助历史纠错，读到了多少？</h3>
+          <h3>主库里读到了多少记录或参数？</h3>
           <dl>
-            <div><dt>主库</dt><dd>2,191</dd></div>
-            <div><dt>独立存档</dt><dd>1,291</dd></div>
+            <div><dt>无需纠错</dt><dd>2,191</dd></div>
+            <div><dt>纠错后已核实</dt><dd>5</dd></div>
+            <div><dt>合计</dt><dd>2,196</dd></div>
           </dl>
-          <p>这里包括工作流和零散参数。另有主库 55 份、独立存档 11 份依赖特定纠错条件，两库不直接相加。</p>
+          <p>另外 43 份依赖特定条件，12 份历史结果待核，都不计入合计。独立存档有 1,291 份无需纠错，另有 11 份条件纠错。</p>
         </div>
       </div>
+      <h3>这次核实的 5 份文件，能追到哪一步？</h3>
+      <p>逐张检查 RGB 数据后，原先未恢复的 5 份文件读出了 1 份文生图、4 份局部重绘的当次记录。没有新增能确认的首轮配方。这 5 份原本就在主库，和早先新收录的 5 份分开统计。</p>
+      <details class="explain">
+        <summary>查看缩放取样和主库分类</summary>
+        <p>主库 664 份里，617 份仅按比例取样，5 份纠错后已核实，42 份依赖特定条件。取样证据不能证明图片实际经过放大。上方 12 月 28 日快照的 659 份合并了两库，统计范围不同。</p>
+        <p>按文件状态看，主库有 1,384 份文生图、280 份局部重绘，另有 1,610 份未恢复。上次合列的 55 份已拆成 43 份条件纠错和 12 份历史待核。各项可能涉及同一文件，请勿跨表相加。</p>
+      </details>
+      <br>
       <h3>单独复验的 277 份文件</h3>
       <p>其中 244 份留下了当次生成记录。去掉重复的记录包，还剩 243 个。没有一份能据此新找回首轮提示词或画师串。</p>
       <div class="slices" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -96,7 +105,7 @@
       </details>
       <p class="scope-note">复验、对照和下方的 453 件专题分别回答不同问题。专题中直接读出 164 件，另有 12 件历史候选。各批结果有重合，请勿累加。</p>
     </article>
-    <a class="jump" download="PNG-recovery-20270101.csv" href="summary.csv">下载匿名汇总表 · CSV ↓</a>
+    <a class="jump" download="PNG-recovery-20270101-R1.csv" href="summary.csv?v=20270101-r1">下载匿名汇总表 · CSV ↓</a>
     <article id="png-study" tabindex="-1" aria-labelledby="study-title">
       <small>匿名专题　/　2026.12.31</small>
       <h2 id="study-title">453 件 PNG 里读到了什么？</h2>
